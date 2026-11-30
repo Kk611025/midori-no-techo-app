@@ -1,6 +1,6 @@
 /**
  * うちのごはん - Cloudflare Worker 完成版
- * 朝食ゆで卵単品禁止・夕食1人+10円満腹許容・最速AIレース・テーマ統一・予算厳守
+ * 予算ギリギリ〜1人+50円までしっかり使い切り・バランス強化・最速AIレース版
  */
 const ALLOWED_ORIGINS = ["https://kk611025.github.io"];
 
@@ -23,7 +23,9 @@ const STAPLE_RE = /(ご飯|ごはん|白米|雑穀|玄米|むすび|おにぎり
 const SOUP_RE = /(汁|スープ|みそ汁|味噌汁|豚汁|けんちん|ポタージュ|チャウダー|吸い物|すまし)/;
 const DRINK_RE = /^(牛乳|ミルク|豆乳|コーヒー|紅茶|お茶|緑茶|麦茶|ジュース|オレンジジュース|カフェオレ|ヨーグルト|飲むヨーグルト|ホットミルク)$/;
 const PAN_ONIGIRI_RE = /(パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|むすび|おにぎり|そうめん)/;
-const SIMPLE_EGG_RE = /^(ゆで卵|ゆでたまご|ゆで玉子|温泉卵|温泉たまご|半熟卵|味玉|煮卵|生卵|卵かけご飯|目玉焼き)$/;
+const HEAVY_MORNING_RE = /(ラーメン|中華麺|焼きそば|焼そば|ナポリタン|パスタ|スパゲティ|チャーハン|炒飯|カツ丼|牛丼|カレー)/;
+const SIMPLE_EGG_RE = /(ゆで卵|ゆでたまご|ゆで玉子|温泉卵|温泉たまご|半熟卵|味玉|煮卵|^生卵$|^卵かけご飯$|^目玉焼き$)/;
+const MEAT_FISH_RE = /(肉|鶏|豚|牛|とり|ぶた|うし|チキン|ポーク|ビーフ|ハンバーグ|唐揚げ|から揚げ|からあげ|生姜焼き|照り焼き|焼肉|とんかつ|カツ|ステーキ|ソテー|ベーコン|ウインナー|ソーセージ|ハム|肉じゃが|麻婆|回鍋肉|青椒肉絲|酢豚|餃子|焼売|ロールキャベツ|シチュー|筑前煮|鮭|さけ|シャケ|さば|サバ|ぶり|ブリ|たら|タラ|あじ|アジ|さんま|いわし|まぐろ|かつお|ほっけ|ししゃも|魚|えび|エビ|海老|いか|イカ|たこ|タコ|あさり|ほたて|ムニエル|煮付け|塩焼き|味噌煮|ホイル焼き|南蛮)/;
 const MAIN_RE = /(ハンバーグ|唐揚げ|から揚げ|からあげ|照り焼き|生姜焼き|焼き鮭|塩焼き|煮付け|味噌煮|ホイル焼き|ムニエル|ステーキ|ソテー|カツ|フライ|天ぷら|肉じゃが|麻婆|炒め|回鍋肉|青椒肉絲|酢豚|餃子|焼売|オムレツ|卵焼き|だし巻き|目玉焼きとウインナー|ベーコンエッグ|ハムエッグ|納豆|焼肉|ロールキャベツ|シチュー|筑前煮|ぶり大根)/;
 
 const SAVING_FALLBACK = {
@@ -41,17 +43,17 @@ const SAVING_FALLBACK = {
     }
   ],
   breakfastMain: {
-    course: "main", name: "だし巻き卵", minutes: 10, cost_for_4: 180,
-    ingredients: [{ name: "卵 4個", amount: "" }, { name: "だしの素 小さじ1", amount: "" }, { name: "醤油 小さじ1", amount: "" }, { name: "砂糖 小さじ1", amount: "" }],
+    course: "main", name: "目玉焼きとウインナー", minutes: 10, cost_for_4: 280,
+    ingredients: [{ name: "卵 4個", amount: "" }, { name: "ウインナー 8本", amount: "" }, { name: "サラダ油 小さじ1", amount: "" }],
     steps: [
-      "ボウルに卵を割り入れ、水80mlにだしの素・醤油・砂糖を溶かしたものを加えてよく混ぜる。",
-      "卵焼き器に油を薄くひいて中火で温め、卵液の1/3を流して半熟のうちに奥から手前へ巻く。",
-      "残りの卵液を2回に分けて流し入れ、巻いた卵の下にも液を潜り込ませながら焼き上げる。",
-      "巻きすやペーパーで1分包んで形を整えてから切り分ける。"
+      "ウインナーに斜めの浅い切り込みを2〜3本入れ、油をひいたフライパンで中火で転がしながら2分焼く。",
+      "ウインナーを端に寄せ、空いた場所に卵を割り入れる。",
+      "水を大さじ1ほど入れてすぐ蓋をし、弱火で3〜4分蒸し焼きにする。",
+      "好みの半熟具合で取り出して盛り付ける。"
     ],
-    tip: "1回目は少し強めの火で一気に形を作り、2〜3回目は中火で丁寧に巻くとお店のように仕上がります。", source_url: ""
+    tip: "切り込みを入れると破裂せず香ばしくなり、少量の水で蒸すと白身がふっくら焼けます。", source_url: ""
   },
-  main: [
+  meatFishMain: [
     {
       course: "main", name: "鶏むね肉の照り焼き", minutes: 15, cost_for_4: 380,
       ingredients: [{ name: "鶏むね肉 500g", amount: "" }, { name: "片栗粉 大さじ2", amount: "" }, { name: "醤油 大さじ2", amount: "" }, { name: "みりん 大さじ2", amount: "" }],
@@ -61,53 +63,64 @@ const SAVING_FALLBACK = {
         "キッチンペーパーで余分な油を拭き取ってから弱火にし、混ぜたたれを回し入れる。",
         "全体にツヤよくたれが絡むまで1分ほどフライパンを揺すりながら焼き上げる。"
       ],
-      tip: "そぎ切り＋片栗粉の効果で肉汁が閉じ込められ、安いむね肉でもお腹いっぱい満足できる柔らかさになります。", source_url: ""
+      tip: "そぎ切り＋片栗粉の効果で肉汁が閉じ込められ、お腹いっぱい満足できる柔らかさになります。", source_url: ""
     },
     {
-      course: "main", name: "もやしと卵のあんかけ炒め", minutes: 10, cost_for_4: 150,
-      ingredients: [{ name: "もやし 1袋", amount: "" }, { name: "卵 3個", amount: "" }, { name: "醤油 大さじ1.5", amount: "" }, { name: "片栗粉 小さじ2", amount: "" }],
+      course: "main", name: "豚こまとキャベツの味噌炒め", minutes: 15, cost_for_4: 420,
+      ingredients: [{ name: "豚こま肉 220g", amount: "" }, { name: "キャベツ 1/4個", amount: "" }, { name: "ピーマン 2個", amount: "" }, { name: "味噌 大さじ2", amount: "" }],
       steps: [
-        "卵を溶きほぐし、小皿に水大さじ3・醤油・片栗粉を混ぜてあんを作る。",
-        "フライパンに油を熱して中火でもやしを1分半ほど手早く炒め皿に盛る。",
-        "溶き卵を半熟状にふんわり焼いて、炒めたもやしの上に乗せる。",
-        "あんを弱めの中火で混ぜながら30秒煮詰めてとろみをつけ、卵の上にかける。"
+        "キャベツは一口大のざく切り、ピーマンは乱切りにし、小皿に味噌・みりん大さじ1・砂糖小さじ1を混ぜておく。",
+        "フライパンに油を熱して強めの中火で豚肉を炒め、8割火が通ったらキャベツとピーマンを加えて1分半手早く炒める。",
+        "一度火を弱め、混ぜておいた味噌だれを全体に広げて中火で30秒ほど絡める。",
+        "全体に味が馴染んだらお皿に盛り付ける。"
       ],
-      tip: "もやしは炒めすぎないことと、あんは入れる直前にもう一度混ぜるのがダマにならないコツです。", source_url: ""
+      tip: "キャベツを強火で短時間炒めるとシャキシャキ食感が残り水っぽくなりません。", source_url: ""
+    },
+    {
+      course: "main", name: "さばの塩焼き", minutes: 15, cost_for_4: 440,
+      ingredients: [{ name: "さば切り身 4切れ", amount: "" }, { name: "大根おろし 適量", amount: "" }],
+      steps: [
+        "さばは表面の余分な水気をキッチンペーパーでしっかり拭き取り、皮目に浅く切れ目を入れる。",
+        "魚焼きグリル（またはクッキングシートを敷いたフライパン）を中火で温め、皮目を上にして6〜7分焼く。",
+        "こんがり焼き色がついたら裏返し、弱めの中火で4〜5分中まで火が通るまで焼く。",
+        "お皿に盛り付け、水気を軽く切った大根おろしを添える。"
+      ],
+      tip: "焼く前に表面の水気をしっかり拭くことで生臭さがなくなり、皮までパリッと香ばしく焼けます。", source_url: ""
     }
   ],
   soup: {
     "和食": {
-      course: "soup", name: "もやしとねぎの味噌汁", minutes: 10, cost_for_4: 100,
-      ingredients: [{ name: "もやし 1/2袋", amount: "" }, { name: "長ねぎ 1/3本", amount: "" }, { name: "だしの素 小さじ2", amount: "" }, { name: "味噌 大さじ3", amount: "" }],
+      course: "soup", name: "わかめと豆腐の味噌汁", minutes: 10, cost_for_4: 120,
+      ingredients: [{ name: "豆腐 1/2丁", amount: "" }, { name: "乾燥わかめ 大さじ1", amount: "" }, { name: "だしの素 小さじ2", amount: "" }, { name: "味噌 大さじ4", amount: "" }],
       steps: [
-        "もやしは水でさっと洗い、長ねぎは薄い小口切りにする。",
-        "鍋に水800ml・だしの素・もやしを入れて中火で沸かし、弱めの中火で2分煮る。",
+        "豆腐は1.5cm角のさいの目に切っておく。",
+        "鍋に水800mlとだしの素を入れて中火で沸かし、豆腐と乾燥わかめを加えて弱めの中火で2分温める。",
         "一度火を止め、お玉に味噌を取って汁で溶き入れる。",
-        "刻んだ長ねぎを加えて弱火にかけ、沸騰する直前で火を止める。"
+        "再び弱火にかけ、お鍋のフチがふつふつした瞬間（沸騰直前）に火を止める。"
       ],
-      tip: "味噌を入れたあとに沸騰させると風味が飛ぶため、必ず沸騰直前で火を止めましょう。", source_url: ""
+      tip: "豆腐を煮すぎないことと、味噌を入れたあとに沸騰させないのが秘訣です。", source_url: ""
     },
     "洋食": {
-      course: "soup", name: "玉ねぎとキャベツのコンソメスープ", minutes: 10, cost_for_4: 110,
-      ingredients: [{ name: "玉ねぎ 1/2個", amount: "" }, { name: "キャベツ 2枚", amount: "" }, { name: "固形コンソメ 2個", amount: "" }],
+      course: "soup", name: "キャベツとベーコンのコンソメスープ", minutes: 15, cost_for_4: 180,
+      ingredients: [{ name: "キャベツ 3枚", amount: "" }, { name: "ベーコン 2枚", amount: "" }, { name: "固形コンソメ 2個", amount: "" }],
       steps: [
-        "玉ねぎは薄切り、キャベツは食べやすい一口大に切る。",
-        "鍋に少量の油を熱して野菜を中火で1分ほどさっと炒める。",
-        "水800mlとコンソメを加えて沸騰したら弱火で5〜6分煮て野菜を柔らかくする。",
+        "キャベツは食べやすい一口大、ベーコンは1cm幅に切る。",
+        "鍋に少量の油を熱してベーコンとキャベツを中火で1分ほどさっと炒める。",
+        "水800mlとコンソメを加えて沸騰したら弱火で6〜7分煮て野菜を柔らかくする。",
         "味を見て塩・黒こしょう少々で味を調える。"
       ],
-      tip: "野菜を最初に軽く炒めてから煮ることで、甘みとコクのあるスープになります。", source_url: ""
+      tip: "具材を最初に軽く炒めてから煮ることで、ベーコンのコクと野菜の甘みがしっかり出ます。", source_url: ""
     },
     "中華": {
-      course: "soup", name: "わかめとねぎの中華スープ", minutes: 5, cost_for_4: 80,
-      ingredients: [{ name: "乾燥わかめ 大さじ1", amount: "" }, { name: "長ねぎ 1/3本", amount: "" }, { name: "鶏ガラスープの素 小さじ3", amount: "" }],
+      course: "soup", name: "玉ねぎと卵の中華スープ", minutes: 10, cost_for_4: 140,
+      ingredients: [{ name: "玉ねぎ 1/2個", amount: "" }, { name: "卵 2個", amount: "" }, { name: "鶏ガラスープの素 小さじ4", amount: "" }],
       steps: [
-        "長ねぎは根元を落とし、端から2〜3mm幅の薄い小口切りにする。",
-        "鍋に水800mlと鶏ガラスープの素を入れて中火で沸騰させる。",
-        "弱火にして乾燥わかめと長ねぎを加え、1分ほど温めて火を止める。",
+        "玉ねぎは薄切りにし、卵はボウルでよく溶きほぐしておく。",
+        "鍋に水800mlと鶏ガラスープの素・玉ねぎを入れて中火で3〜4分煮る。",
+        "スープがしっかり沸騰した状態で溶き卵を細く回し入れ、5秒待ってから大きく一混ぜして火を止める。",
         "仕上げにごま油を2〜3滴垂らして香りを立てる。"
       ],
-      tip: "乾燥わかめは湯に入れると大きく増えるため入れすぎないのがちょうど良いコツです。", source_url: ""
+      tip: "卵を入れた直後に混ぜず5秒待つと濁らない綺麗なかき玉になります。", source_url: ""
     }
   }
 };
@@ -179,26 +192,44 @@ function getFallbackSoup(theme) {
   return SAVING_FALLBACK.soup["和食"];
 }
 
+function shareMainIngredient(nameA, nameB) {
+  const keys = ["卵", "たまご", "もやし", "豆腐", "キャベツ", "じゃがいも", "大根", "鮭", "さば", "鶏", "豚", "牛"];
+  return keys.some(k => nameA.includes(k) && nameB.includes(k));
+}
+
 function checkMeal(inputDishes, people, perPersonBudget, dayNum = 1, mealName = "dinner", theme = "和食") {
   const byCourse = {};
   for (const d of inputDishes) {
     if (!d || !d.course) continue;
+    if (mealName === "breakfast" && d.course === "staple" && HEAVY_MORNING_RE.test(d.name)) continue;
     if (mealName === "dinner" && d.course === "staple" && PAN_ONIGIRI_RE.test(d.name)) continue;
-    if (mealName === "breakfast" && d.course === "main" && SIMPLE_EGG_RE.test(d.name)) continue;
+    if (d.course === "main" && SIMPLE_EGG_RE.test(d.name)) continue;
+    if ((mealName === "lunch" || mealName === "dinner") && d.course === "main" && !MEAT_FISH_RE.test(d.name)) continue;
     if (!byCourse[d.course]) byCourse[d.course] = clone(d);
   }
+
   if (!byCourse.staple) byCourse.staple = clone(SAVING_FALLBACK.staple[0]);
   if (!byCourse.main) {
     byCourse.main = mealName === "breakfast"
       ? clone(SAVING_FALLBACK.breakfastMain)
-      : clone(SAVING_FALLBACK.main[(dayNum - 1) % SAVING_FALLBACK.main.length]);
+      : clone(SAVING_FALLBACK.meatFishMain[(dayNum - 1) % SAVING_FALLBACK.meatFishMain.length]);
   }
   if (!byCourse.soup) byCourse.soup = clone(getFallbackSoup(theme));
 
+  if (byCourse.side && (byCourse.side.name === byCourse.main.name || shareMainIngredient(byCourse.side.name, byCourse.main.name))) {
+    delete byCourse.side;
+  }
+  if (byCourse.kobachi && (
+    byCourse.kobachi.name === byCourse.main.name ||
+    byCourse.kobachi.name === byCourse.side?.name ||
+    shareMainIngredient(byCourse.kobachi.name, byCourse.main.name)
+  )) {
+    delete byCourse.kobachi;
+  }
+
   const dishes = ["staple", "main", "side", "soup", "kobachi"].map(c => byCourse[c]).filter(Boolean);
-  // 夕食のみ1人あたり+10円まで許容（朝昼は予算厳守）
-  const extraPerPerson = mealName === "dinner" ? 10 : 0;
-  const budget = (Math.max(0, Number(perPersonBudget) || 0) + extraPerPerson) * people;
+  // 朝・昼・夕すべて1人あたり+50円まで許容（予算を余らせずしっかり食べ切るため）
+  const budget = (Math.max(0, Number(perPersonBudget) || 0) + 50) * people;
   const totalCost = () => costOf(dishes, people);
 
   for (const course of ["kobachi", "side"]) {
@@ -211,9 +242,9 @@ function checkMeal(inputDishes, people, perPersonBudget, dayNum = 1, mealName = 
     const idx = dishes.findIndex(d => d.course === course);
     const fb = course === "soup"
       ? getFallbackSoup(theme)
-      : course === "main" && mealName === "breakfast"
-        ? SAVING_FALLBACK.breakfastMain
-        : SAVING_FALLBACK[course][(dayNum - 1) % SAVING_FALLBACK[course].length];
+      : course === "main"
+        ? (mealName === "breakfast" ? SAVING_FALLBACK.breakfastMain : SAVING_FALLBACK.meatFishMain[0])
+        : SAVING_FALLBACK.staple[0];
     if (idx >= 0 && fb && (Number(dishes[idx].cost_for_4) || 0) > fb.cost_for_4) {
       dishes[idx] = clone(fb);
     }
@@ -294,30 +325,12 @@ async function runSingleCandidate(env, task, prompt, maxTokens) {
 }
 
 async function callAI(env, prompt, maxTokens) {
-  const allCands = [];
-  const raceStarters = [];
-
-  if (env.GROQ_API_KEY) {
-    raceStarters.push({ provider: "groq", model: MODELS_GROQ[0], mode: "chat" });
-    MODELS_GROQ.slice(1).forEach(m => allCands.push({ provider: "groq", model: m, mode: "chat" }));
-  }
-  if (env.MISTRAL_API_KEY) {
-    raceStarters.push({ provider: "mistral", model: MODELS_MISTRAL[0], mode: "chat" });
-    MODELS_MISTRAL.slice(1).forEach(m => allCands.push({ provider: "mistral", model: m, mode: "chat" }));
-  }
-  if (env.OPENROUTER_API_KEY) {
-    raceStarters.push({ provider: "openrouter", model: MODELS_OPENROUTER[0], mode: "chat" });
-    MODELS_OPENROUTER.slice(1).forEach(m => allCands.push({ provider: "openrouter", model: m, mode: "chat" }));
-  }
-  if (env.AI) {
-    raceStarters.push({ provider: "workers_ai", model: MODELS_WORKERS_AI[0], mode: "run" });
-    MODELS_WORKERS_AI.slice(1).forEach(m => allCands.push({ provider: "workers_ai", model: m, mode: "run" }));
-  }
-  if (env.GEMINI_API_KEY) {
-    raceStarters.push({ provider: "google", model: MODELS_GEMMA[0], mode: "gemma" });
-    MODELS_GEMMA.slice(1).forEach(m => allCands.push({ provider: "google", model: m, mode: "gemma" }));
-    MODELS_GEMINI.forEach(m => allCands.push({ provider: "google", model: m, mode: "generateContent" }));
-  }
+  const allCands = [], raceStarters = [];
+  if (env.GROQ_API_KEY) { raceStarters.push({ provider: "groq", model: MODELS_GROQ[0], mode: "chat" }); MODELS_GROQ.slice(1).forEach(m => allCands.push({ provider: "groq", model: m, mode: "chat" })); }
+  if (env.MISTRAL_API_KEY) { raceStarters.push({ provider: "mistral", model: MODELS_MISTRAL[0], mode: "chat" }); MODELS_MISTRAL.slice(1).forEach(m => allCands.push({ provider: "mistral", model: m, mode: "chat" })); }
+  if (env.OPENROUTER_API_KEY) { raceStarters.push({ provider: "openrouter", model: MODELS_OPENROUTER[0], mode: "chat" }); MODELS_OPENROUTER.slice(1).forEach(m => allCands.push({ provider: "openrouter", model: m, mode: "chat" })); }
+  if (env.AI) { raceStarters.push({ provider: "workers_ai", model: MODELS_WORKERS_AI[0], mode: "run" }); MODELS_WORKERS_AI.slice(1).forEach(m => allCands.push({ provider: "workers_ai", model: m, mode: "run" })); }
+  if (env.GEMINI_API_KEY) { raceStarters.push({ provider: "google", model: MODELS_GEMMA[0], mode: "gemma" }); MODELS_GEMMA.slice(1).forEach(m => allCands.push({ provider: "google", model: m, mode: "gemma" })); MODELS_GEMINI.forEach(m => allCands.push({ provider: "google", model: m, mode: "generateContent" })); }
 
   const errors = [];
   if (lastWinner) {
@@ -353,25 +366,29 @@ async function callAI(env, prompt, maxTokens) {
 
 function buildCompactPrompt(body, context) {
   const { days, people, budgets, theme, avoid, existing, previous, pantry, expiry } = context;
-  const max4B = Math.floor(budgets.breakfast * 4);
-  const max4L = Math.floor(budgets.lunch * 4);
-  const max4D = Math.floor((budgets.dinner + 10) * 4); // 夕食は1人+10円許容
+  const base4B = Math.floor(budgets.breakfast * 4), max4B = Math.floor((budgets.breakfast + 50) * 4);
+  const base4L = Math.floor(budgets.lunch * 4), max4L = Math.floor((budgets.lunch + 50) * 4);
+  const base4D = Math.floor(budgets.dinner * 4), max4D = Math.floor((budgets.dinner + 50) * 4);
   const lightEx = existing.slice(0, 20).map(r => r.name).join("、"), lightPan = pantry.slice(0, 25).map(p => p.name).join("、");
   const themeInstruction = theme === "auto"
-    ? "1日ごとに「和食」「洋食」「中華」のテーマを決め（例：1日目和食、2日目洋食、3日目中華）、各日の昼食・夕食は必ずその日のテーマで統一し、和洋中がチグハグに混ざらないようにしてください。各日のオブジェクトに \"theme\":\"和食\" 等を入れてください。"
+    ? "1日ごとに「和食」「洋食」「中華」のテーマを決め、各日の昼食・夕食は必ずその日のテーマで統一し、和洋中がチグハグに混ざらないようにしてください。各日のオブジェクトに \"theme\":\"和食\" 等を入れてください。"
     : `すべて【${theme}】のテーマで統一し、主食・主菜・汁物・副菜が【${theme}】でまとまるようにしてください。各日のオブジェクトに \"theme\":\"${theme}\" を入れてください。`;
 
   return `家庭料理AIとして${people}人分の${days}日間の献立を作成。
-【4人分合計の予算上限】朝:${max4B}円以下(厳守)/昼:${max4L}円以下(厳守)/夕:${max4D}円以下(夕食のみ1人+10円分込みで、お腹いっぱい食べ応えのある献立にすること)
+【4人分合計の予算（予算を余らせずギリギリ〜+50円/人までしっかり使うこと！）】
+・朝：目安${base4B}円〜上限${max4B}円（1人+50円までOK）
+・昼：目安${base4L}円〜上限${max4L}円（1人+50円までOK）
+・夕：目安${base4D}円〜上限${max4D}円（1人+50円までOK）
+※ 安く抑えて予算を余らせるのはNGです！上限ギリギリ〜+50円/人までの範囲をしっかり使い切り、満足感のあるボリュームと品数（主食・主菜・汁物＋副菜(d)や小鉢(k)を積極的に追加）にしてください。
 【テーマ統一・バランス（厳守）】
 ・${themeInstruction}
 【各食必須・禁止事項（厳守）】
-・c:"s"(主食)＝ご飯・おにぎり・パン・麺類のみ。クロワッサンやパン類を絶対にc:"m"(主菜)に入れないこと。
+・朝食(b)の主食はご飯・おにぎり・パン（トースト等）のみ。ラーメン・焼きそば・パスタ・チャーハン等の重い麺/炒飯は朝絶対禁止！
 ・夕食(d)の主食にパン・トースト・クロワッサン・おにぎり・サンドイッチは禁止！必ず温かいご飯・麺・丼等でしっかりお腹いっぱいになる主食にすること。
-・朝食(b)の主菜(m)に「ゆで卵」「温泉卵」「生卵」「目玉焼き単品」等の手抜き卵だけを出すのは禁止！必ず「目玉焼きとウインナー」「ベーコンエッグ」「だし巻き卵」「焼き鮭」「納豆と焼き海苔」等のおかず料理にすること。
-・c:"m"(主菜)＝肉・魚・卵・豆腐のおかず1品（夕食はご飯が進むボリュームおかず＋副菜を優先）
+・昼食(l)と夕食(d)の主菜(m)は必ず「肉料理」または「魚料理」にすること！卵だけ・豆腐だけ・ゆで卵・野菜だけは昼夕の主菜禁止。
+・ゆで卵・温泉卵・生卵・目玉焼き単品は全時間帯で禁止！朝食の主菜は「目玉焼きとウインナー」「ベーコンエッグ」「だし巻き卵」「焼き鮭」「納豆と焼き海苔」等のおかずにすること。
+・1食の中で主菜と副菜・小鉢の料理名やメイン食材（もやし、卵、キャベツ等）を絶対にかぶらせないこと！
 ・c:"p"(汁物)＝味噌汁やスープ等のみ！牛乳・お茶・ジュース等の飲み物は絶対に入れないこと。
-・朝は15分以内。予算余裕時はc:"d"(副菜),c:"k"(小鉢)追加。
 【初めて作る人にもわかりやすい作り方・コツ】
 ・s(作り方配列)は切り方・火加減・加熱時間(約○分)・仕上がりの目安まで書いた詳しい4工程前後にすること。
 ・k(ポイント・コツ)は失敗しないコツと美味しくなる理由を丁寧に1〜2文書くこと。

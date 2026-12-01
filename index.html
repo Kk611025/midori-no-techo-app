@@ -29,18 +29,23 @@ button.active,.primary{background:var(--accent);color:white;border-color:var(--a
 button:disabled{opacity:.5;cursor:not-allowed}
 .mini-btn{padding:4px 9px;font-size:11px;border-radius:8px;background:#fff8ea}
 
-/* 自由移動フローティングボタン＆円形メニュー */
-.radial-backdrop{position:fixed;inset:0;z-index:1100;background:rgba(48,40,30,.28);backdrop-filter:blur(2px)}
-.radial-menu{position:fixed;inset:0;z-index:1150;pointer-events:none}
-.radial-item{position:fixed;left:0;top:0;width:58px;height:58px;margin-left:-29px;margin-top:-29px;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;background:#fffdf7;border:2px solid #d5c8b3;box-shadow:0 4px 12px rgba(70,55,35,.22);transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s}
-.radial-item.active{background:var(--terra);color:#fffdf7;border-color:#fff9ef}
-.radial-item .ri-ico{font-size:18px;line-height:1.1}
-.radial-item .ri-lbl{font-size:9px;font-weight:700;margin-top:2px;line-height:1}
-.fab-nav{position:fixed;left:0;top:0;z-index:1200;width:64px;height:64px;padding:0;border-radius:50%;background:var(--accent);color:#fffdf7;border:2.5px dashed #fff9ef;box-shadow:0 5px 15px rgba(65,52,36,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+/* ダイヤル式メニュー＆自由移動ノブ（3秒後自動半透明） */
+.radial-backdrop{position:fixed;inset:0;z-index:1100;background:rgba(34,28,22,.36);backdrop-filter:blur(3px)}
+.radial-menu{position:fixed;left:0;top:0;z-index:1150;width:304px;height:304px;margin-left:-152px;margin-top:-152px;pointer-events:none;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s;transform:scale(.3);opacity:0}
+.radial-menu.show{transform:scale(1);opacity:1}
+.radial-dial-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 24px rgba(35,26,18,.32))}
+.dial-slice{pointer-events:auto;cursor:pointer}
+.dial-slice:hover path{filter:brightness(.95)}
+.dial-slice text{pointer-events:none;user-select:none}
+.fab-nav{position:fixed;left:0;top:0;z-index:1200;width:70px;height:70px;padding:0;border-radius:50%;background:conic-gradient(#657b59 0 72deg,#c77d63 72deg 144deg,#d8a94c 144deg 216deg,#6d8299 216deg 288deg,#8f7a64 288deg 360deg);border:2.5px solid #fffdf7;box-shadow:0 6px 18px rgba(40,32,22,.34);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:opacity .4s ease,transform .15s}
 .fab-nav:active{cursor:grabbing}
-.fab-nav.open{background:var(--terra);transform:scale(.95)}
-.fab-ico{font-size:21px;line-height:1.1}
-.fab-lbl{font-size:9px;font-weight:700;margin-top:2px;line-height:1}
+.fab-nav.idle{opacity:.32}
+.fab-core{width:52px;height:52px;border-radius:50%;background:#302923;color:#fffdf7;border:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+.fab-nav.open{opacity:1!important}
+.fab-nav.open .fab-core{background:var(--terra)}
+.fab-ico{font-size:19px;line-height:1.1}
+.fab-lbl{font-size:9px;font-weight:700;margin-top:2px;line-height:1;letter-spacing:.03em}
+.menu-order-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px dashed #d6c8b2;border-radius:9px;margin:5px 0;background:#fffefa}
 
 section.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 15px 15px;margin:16px 0;box-shadow:3px 4px 0 rgba(112,92,66,.1);scroll-margin-top:14px}
 section.card::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.6deg);width:72px;height:14px;pointer-events:none;background:rgba(167,187,151,.5);border-left:1px dashed rgba(255,255,255,.7);border-right:1px dashed rgba(255,255,255,.7)}
@@ -107,6 +112,15 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 .taste-steps{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7}
 .recipe-scrap-card{background:#fffdf5;border:1px solid #e5d9c3;border-radius:13px;padding:13px;margin:11px 0;box-shadow:2px 3px 0 rgba(95,75,45,.09)}
 .recipe-scrap-card::before{content:"📎";float:right;font-size:18px}
+.idx-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+.idx-tab{padding:6px 10px;font-size:12px;border-radius:8px 8px 3px 3px;background:#f5efe2;border:1px solid #d9cbb5;border-bottom:2px solid #c5b49a;box-shadow:none}
+.idx-tab.active{background:var(--terra);color:#fffdf7;border-color:var(--terra)}
+.idx-toc{max-height:360px;overflow-y:auto;border:1px dashed #d6c8b2;border-radius:10px;padding:6px 8px;background:#fffefb}
+.idx-item{border-bottom:1px dashed #e6dccb;padding:6px 2px}
+.idx-item:last-child{border-bottom:none}
+.idx-item summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;list-style:none;font-size:14px;font-weight:700}
+.idx-item summary::-webkit-details-marker{display:none}
+.idx-detail{margin-top:7px;padding:8px;background:#faf6ec;border-radius:8px;font-size:12.5px;line-height:1.65}
 .shop-group-title{font-size:12px;font-weight:700;color:var(--accent);margin:12px 0 4px;padding:3px 9px;background:var(--soft);border-radius:6px;display:inline-block}
 .shop-item{border-bottom:1px dashed #dfd4c1;padding:7px 2px}
 .shop-item.done .shop-name,.shop-item.done .shop-amt{text-decoration:line-through;opacity:.5}
@@ -117,6 +131,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 .shop-amt{font-size:13px;font-weight:700;color:var(--terra);white-space:nowrap}
 .shop-right{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .shop-buy-box{background:#faf6ec;border:1px dashed #d6c8b2;border-radius:9px;padding:9px;margin-top:6px}
+.season-col{background:#fffaf0!important;border-color:#e5d5b5!important}
 </style>
 </head>
 <body>
@@ -143,6 +158,8 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <div class="calendar-legend small">日付をタップすると、その日の献立へ自動で移動します。</div>
   </section>
 
+  <section class="card season-col" id="homeSeasonColumn"></section>
+
   <section class="card expiry-alert-card">
     <div class="row" style="justify-content:space-between"><h2>⚠️ 賞味期限が近い食材</h2><button class="mini-btn" onclick="showTab('inventory')">在庫を管理</button></div>
     <div id="homeExpiryAlert"></div>
@@ -155,7 +172,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     </button>
     <button type="button" class="shortcut-card" onclick="showTab('recipe')">
       <span class="shortcut-badge terra"><svg viewBox="0 0 24 24" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/></svg></span>
-      <span class="shortcut-label">レシピ帳</span><span class="shortcut-sub">早見表＆登録</span>
+      <span class="shortcut-label">レシピ帳</span><span class="shortcut-sub">系統目次＆登録</span>
     </button>
     <button type="button" class="shortcut-card" onclick="showTab('bento')">
       <span class="shortcut-badge mustard"><svg viewBox="0 0 24 24" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M12 6v13M3 12h9"/></svg></span>
@@ -183,6 +200,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 
 <div id="mealPage" class="hidden">
   <h2 class="page-title">🍽 献立作成</h2>
+  <section class="card season-col" id="mealSeasonColumn"></section>
   <section class="card">
     <h2>献立の条件</h2>
     <label>何人分？（1〜40人・10人分もOK）</label><input type="number" id="mealPeople" min="1" max="40" value="4">
@@ -231,6 +249,18 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 
 <div id="recipePage" class="hidden">
   <h2 class="page-title">📖 レシピ帳</h2>
+
+  <section class="card" id="recipeIndexCard">
+    <div class="row" style="justify-content:space-between">
+      <h2>📚 系統別レシピ目次（百科）</h2>
+      <span class="tag" id="catalogCount">0品</span>
+    </div>
+    <p class="small">上の系統インデックスをタップすると料理の目次が開きます。料理名をタップで材料・詳しい作り方・コツが見られます。</p>
+    <div class="idx-tabs" id="catalogTabs"></div>
+    <input id="catalogSearch" placeholder="この系統の中から料理名・食材で絞り込む（例：大根、チーズ、えび）">
+    <div class="idx-toc" id="catalogList" style="margin-top:8px"></div>
+  </section>
+
   <section class="card taste-guide" id="tasteGuide">
     <div class="row" style="justify-content:space-between"><h2>📌 たれ・味付け早見表</h2><span class="tag">タグから選ぶ</span></div>
     <p class="small">カテゴリーや料理名タグをタップ（またはキーワード検索）すると、細かい作り方と人数別の分量が開きます。</p>
@@ -249,8 +279,8 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
   </section>
 
   <section class="card">
-    <h2>レシピを検索</h2>
-    <input id="recipeSearch" placeholder="料理名・食材・キーワード">
+    <h2>マイレシピ検索</h2>
+    <input id="recipeSearch" placeholder="登録した料理名・食材・キーワード">
     <button class="primary full" id="searchRecipe">検索する</button>
     <div class="row" style="margin-top:8px">
       <button onclick="searchWebRecipe('Google')">Googleで検索</button>
@@ -281,7 +311,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
   </section>
 
   <section class="card">
-    <div class="row" style="justify-content:space-between"><h2>登録済みレシピ</h2><button id="loadPresetRecipes">📚 定番レシピを追加</button></div>
+    <div class="row" style="justify-content:space-between"><h2>登録済みマイレシピ</h2><button id="loadPresetRecipes">📚 基本料理を一括追加</button></div>
     <div id="recipeList"></div>
   </section>
 
@@ -377,11 +407,24 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
   </section>
   <section class="card">
     <h2>AI連携の設定（任意）</h2>
-    <p class="small">未設定でも、内蔵の家庭料理と登録レシピから高速に献立を作成できます。</p>
+    <p class="small">未設定でも、内蔵の家庭料理百科と登録レシピから高速に献立を作成できます。</p>
     <label>AI連携URL（Cloudflare Worker URL）</label><input type="url" id="aiEndpoint" placeholder="https://〇〇.workers.dev">
     <label>接続コード</label><input type="password" id="aiAccessCode">
     <button class="primary full" id="saveAiEndpoint">接続設定を保存</button>
     <div id="aiEndpointStatus" class="notice">AI接続は未設定です。</div>
+  </section>
+  <section class="card">
+    <h2>🎛 メニューの位置・順番</h2>
+    <label>ダイヤルを開いた時の表示位置</label>
+    <select id="menuAnchorSelect">
+      <option value="near">ボタンの近くで開く（自動調整）</option>
+      <option value="center">いつも画面の中央に開く</option>
+      <option value="bottom">いつも画面の下寄りに開く</option>
+      <option value="top">いつも画面の上寄りに開く</option>
+    </select>
+    <label>メニューの順番（時計回りに12時の位置から並びます）</label>
+    <div id="menuOrderList"></div>
+    <button class="full" id="resetMenuOrder">初期の順番に戻す</button>
   </section>
 </div>
 </main>
@@ -389,8 +432,10 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 <div id="radialBackdrop" class="radial-backdrop hidden"></div>
 <div id="radialMenu" class="radial-menu hidden" aria-label="メニュー"></div>
 <button id="fabNav" class="fab-nav" type="button" aria-label="メニューを開く">
-  <span class="fab-ico" id="fabIco">🏠</span>
-  <span class="fab-lbl" id="fabLbl">メニュー</span>
+  <span class="fab-core">
+    <span class="fab-ico" id="fabIco">🏠</span>
+    <span class="fab-lbl" id="fabLbl">ホーム</span>
+  </span>
 </button>
 
 <script>
@@ -423,7 +468,7 @@ const formatYen=v=>Math.round(Number(v||0)).toLocaleString("ja-JP")+"円";
 const dateKey=date=>{const d=new Date(date);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const persistAll=()=>{saveData(STORAGE.recipes,recipes);saveData(STORAGE.inventory,inventory);saveData(STORAGE.variations,variations);saveData(STORAGE.mealPlans,mealPlans);saveData(STORAGE.shopping,shopping);saveData(STORAGE.purchases,purchases);saveData(STORAGE.bentoHistory,bentoHistory);saveData(STORAGE.cookingHistory,cookingHistory);};
 
-/* 自由移動＆円形展開メニュー */
+/* ダイヤル式メニュー＆位置・順番カスタマイズ＆3秒後自動半透明 */
 const TABS_META=[
   {id:"home",ico:"🏠",lbl:"ホーム"},{id:"meal",ico:"🍽",lbl:"献立"},
   {id:"calendar",ico:"📅",lbl:"カレン"},{id:"recipe",ico:"📖",lbl:"レシピ"},
@@ -431,79 +476,84 @@ const TABS_META=[
   {id:"cost",ico:"💰",lbl:"食材費"},{id:"bento",ico:"🍱",lbl:"お弁当"},
   {id:"history",ico:"📚",lbl:"履歴"},{id:"settings",ico:"⚙️",lbl:"設定"}
 ];
-let currentTab="home",radialOpen=false;
-function clampFab(x,y){
-  return{x:Math.min(Math.max(10,x),Math.max(10,window.innerWidth-74)),y:Math.min(Math.max(10,y),Math.max(10,window.innerHeight-74))};
+let currentTab="home",radialOpen=false,fabIdleTimer=null;
+let menuAnchor=localStorage.getItem("uchiMenuAnchor")||"near";
+let menuOrder=loadData("uchiMenuOrder",null);
+
+function getOrderedTabs(){
+  if(!Array.isArray(menuOrder)||!menuOrder.length)return TABS_META;
+  const list=menuOrder.map(id=>TABS_META.find(t=>t.id===id)).filter(Boolean);
+  TABS_META.forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(t);});
+  return list;
 }
-let fabPos=(()=>{const saved=loadData("uchiFabPos",null);return saved&&typeof saved.x==="number"?clampFab(saved.x,saved.y):clampFab(window.innerWidth-80,window.innerHeight-90);})();
-function applyFabPos(pos=fabPos){
-  const f=document.getElementById("fabNav");if(!f)return;
-  f.style.left=pos.x+"px";f.style.top=pos.y+"px";
+function renderMenuOrderSettings(){
+  const sel=document.getElementById("menuAnchorSelect");if(sel)sel.value=menuAnchor;
+  const box=document.getElementById("menuOrderList");if(!box)return;
+  const tabs=getOrderedTabs();
+  box.innerHTML=tabs.map((t,i)=>`<div class="menu-order-row"><span><strong>${i+1}.</strong> ${t.ico} ${t.lbl}</span><div class="row" style="gap:4px"><button type="button" class="mini-btn" onclick="moveMenuOrder(${i},-1)" ${i===0?"disabled":""}>⬆</button><button type="button" class="mini-btn" onclick="moveMenuOrder(${i},1)" ${i===tabs.length-1?"disabled":""}>⬇</button></div></div>`).join("");
 }
+function moveMenuOrder(idx,dir){
+  const tabs=getOrderedTabs().map(t=>t.id),ni=idx+dir;if(ni<0||ni>=tabs.length)return;
+  [tabs[idx],tabs[ni]]=[tabs[ni],tabs[idx]];menuOrder=tabs;saveData("uchiMenuOrder",menuOrder);renderMenuOrderSettings();
+}
+document.getElementById("menuAnchorSelect")?.addEventListener("change",e=>{menuAnchor=e.target.value;localStorage.setItem("uchiMenuAnchor",menuAnchor);});
+document.getElementById("resetMenuOrder")?.addEventListener("click",()=>{menuOrder=null;localStorage.removeItem("uchiMenuOrder");renderMenuOrderSettings();alert("メニューの順番を初期状態に戻しました！");});
+
+function clampFab(x,y){return{x:Math.min(Math.max(10,x),Math.max(10,window.innerWidth-80)),y:Math.min(Math.max(10,y),Math.max(10,window.innerHeight-80))};}
+let fabPos=(()=>{const s=loadData("uchiFabPos",null);return s&&typeof s.x==="number"?clampFab(s.x,s.y):clampFab(window.innerWidth-84,window.innerHeight-94);})();
+function applyFabPos(pos=fabPos){const f=document.getElementById("fabNav");if(f){f.style.left=pos.x+"px";f.style.top=pos.y+"px";}}
 function updateFabDisplay(){
-  const f=document.getElementById("fabNav"),ico=document.getElementById("fabIco"),lbl=document.getElementById("fabLbl");
-  const cur=TABS_META.find(t=>t.id===currentTab)||TABS_META[0];
-  if(f)f.classList.toggle("open",radialOpen);
-  if(ico)ico.textContent=radialOpen?"✕":cur.ico;
-  if(lbl)lbl.textContent=radialOpen?"閉じる":cur.lbl;
+  const f=document.getElementById("fabNav"),ico=document.getElementById("fabIco"),lbl=document.getElementById("fabLbl"),cur=TABS_META.find(t=>t.id===currentTab)||TABS_META[0];
+  if(f)f.classList.toggle("open",radialOpen);if(ico)ico.textContent=radialOpen?"✕":cur.ico;if(lbl)lbl.textContent=radialOpen?"閉じる":cur.lbl;
+}
+function wakeFab(){
+  const f=document.getElementById("fabNav");if(!f)return;f.classList.remove("idle");clearTimeout(fabIdleTimer);
+  if(!radialOpen)fabIdleTimer=setTimeout(()=>{if(!radialOpen)f.classList.add("idle");},3000);
 }
 function openRadial(){
-  const menu=document.getElementById("radialMenu"),bd=document.getElementById("radialBackdrop");
-  if(!menu||!bd)return;
-  radialOpen=true;updateFabDisplay();
-  const bx=fabPos.x+32,by=fabPos.y+32;
-  const R=Math.max(92,Math.min(126,Math.floor((Math.min(window.innerWidth,window.innerHeight)-88)/2)));
-  const pad=R+36;
-  const cx=window.innerWidth<=pad*2?window.innerWidth/2:Math.min(Math.max(pad,bx),window.innerWidth-pad);
-  const cy=window.innerHeight<=pad*2?window.innerHeight/2:Math.min(Math.max(pad,by),window.innerHeight-pad);
-  applyFabPos({x:cx-32,y:cy-32});
-  menu.innerHTML=TABS_META.map(t=>`<button type="button" class="radial-item${t.id===currentTab?" active":""}" data-rtab="${t.id}" style="transform:translate(${cx}px,${cy}px) scale(.25);opacity:0"><span class="ri-ico">${t.ico}</span><span class="ri-lbl">${t.lbl}</span></button>`).join("");
+  const menu=document.getElementById("radialMenu"),bd=document.getElementById("radialBackdrop");if(!menu||!bd)return;
+  radialOpen=true;clearTimeout(fabIdleTimer);document.getElementById("fabNav")?.classList.remove("idle");updateFabDisplay();
+  const vw=window.innerWidth,vh=window.innerHeight,pad=160;let cx=fabPos.x+35,cy=fabPos.y+35;
+  if(menuAnchor==="center"){cx=vw/2;cy=vh/2;}else if(menuAnchor==="bottom"){cx=vw/2;cy=vh-165;}else if(menuAnchor==="top"){cx=vw/2;cy=165;}
+  cx=vw<=pad*2?vw/2:Math.min(Math.max(pad,cx),vw-pad);cy=vh<=pad*2?vh/2:Math.min(Math.max(pad,cy),vh-pad);
+  applyFabPos({x:cx-35,y:cy-35});menu.style.left=cx+"px";menu.style.top=cy+"px";
+  const tabs=getOrderedTabs(),n=tabs.length,step=Math.PI*2/n,startOffset=-Math.PI/2-step/2,R_OUT=146,R_IN=48,R_MID=99,palette=["#eef2e6","#f7efe1","#e9eef3","#f6eae4","#f2ecd6"];
+  const slices=tabs.map((t,i)=>{
+    const a0=startOffset+i*step,a1=a0+step,am=(a0+a1)/2;
+    const x1=(R_OUT*Math.cos(a0)).toFixed(2),y1=(R_OUT*Math.sin(a0)).toFixed(2),x2=(R_OUT*Math.cos(a1)).toFixed(2),y2=(R_OUT*Math.sin(a1)).toFixed(2);
+    const x3=(R_IN*Math.cos(a1)).toFixed(2),y3=(R_IN*Math.sin(a1)).toFixed(2),x4=(R_IN*Math.cos(a0)).toFixed(2),y4=(R_IN*Math.sin(a0)).toFixed(2);
+    const lx=(R_MID*Math.cos(am)).toFixed(2),ly=Number((R_MID*Math.sin(am)).toFixed(2)),isAct=t.id===currentTab,fill=isAct?"#c77d63":palette[i%palette.length],txt=isAct?"#fffdf7":"#3d352e";
+    return`<g class="dial-slice" data-rtab="${t.id}"><path d="M ${x1} ${y1} A ${R_OUT} ${R_OUT} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${R_IN} ${R_IN} 0 0 0 ${x4} ${y4} Z" fill="${fill}" stroke="#fffdf7" stroke-width="2.5"/><text x="${lx}" y="${ly-6}" text-anchor="middle" dominant-baseline="central" font-size="18">${t.ico}</text><text x="${lx}" y="${ly+12}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="${txt}">${t.lbl}</text></g>`;
+  }).join("");
+  menu.innerHTML=`<svg class="radial-dial-svg" viewBox="-152 -152 304 304"><circle cx="0" cy="0" r="149" fill="none" stroke="rgba(255,253,247,.75)" stroke-width="2"/>${slices}<circle cx="0" cy="0" r="141" fill="none" stroke="rgba(90,75,55,.2)" stroke-width="2" stroke-dasharray="1.5 6.5"/><circle cx="0" cy="0" r="51" fill="none" stroke="rgba(90,75,55,.25)" stroke-width="1.5"/></svg>`;
   bd.classList.remove("hidden");menu.classList.remove("hidden");
-  menu.querySelectorAll(".radial-item").forEach((btn,i)=>{
-    btn.addEventListener("click",()=>showTab(btn.dataset.rtab));
-    const ang=-Math.PI/2+(i*(Math.PI*2/TABS_META.length));
-    const tx=Math.round(cx+R*Math.cos(ang)),ty=Math.round(cy+R*Math.sin(ang));
-    requestAnimationFrame(()=>{btn.style.transform=`translate(${tx}px,${ty}px) scale(1)`;btn.style.opacity="1";});
-  });
+  menu.querySelectorAll(".dial-slice").forEach(el=>el.addEventListener("click",()=>showTab(el.dataset.rtab)));
+  requestAnimationFrame(()=>menu.classList.add("show"));
 }
 function closeRadial(){
   radialOpen=false;updateFabDisplay();applyFabPos(fabPos);
-  document.getElementById("radialMenu")?.classList.add("hidden");
-  document.getElementById("radialBackdrop")?.classList.add("hidden");
+  const menu=document.getElementById("radialMenu");if(menu){menu.classList.remove("show");menu.classList.add("hidden");}
+  document.getElementById("radialBackdrop")?.classList.add("hidden");wakeFab();
 }
 (function initFab(){
-  const fab=document.getElementById("fabNav"),bd=document.getElementById("radialBackdrop");
-  if(!fab)return;
-  applyFabPos();updateFabDisplay();
+  const fab=document.getElementById("fabNav"),bd=document.getElementById("radialBackdrop");if(!fab)return;
+  applyFabPos();updateFabDisplay();renderMenuOrderSettings();wakeFab();
   let drag=false,moved=false,sx=0,sy=0,ox=0,oy=0;
-  fab.addEventListener("pointerdown",e=>{
-    drag=true;moved=false;sx=e.clientX;sy=e.clientY;ox=fabPos.x;oy=fabPos.y;
-    fab.setPointerCapture?.(e.pointerId);
-  });
-  fab.addEventListener("pointermove",e=>{
-    if(!drag)return;
-    const dx=e.clientX-sx,dy=e.clientY-sy;
-    if(Math.hypot(dx,dy)>6)moved=true;
-    if(moved){if(radialOpen)closeRadial();fabPos=clampFab(ox+dx,oy+dy);applyFabPos();}
-  });
-  const end=()=>{
-    if(!drag)return;drag=false;
-    if(moved)saveData("uchiFabPos",fabPos);
-    else radialOpen?closeRadial():openRadial();
-  };
-  fab.addEventListener("pointerup",end);fab.addEventListener("pointercancel",end);
-  bd?.addEventListener("click",closeRadial);
+  fab.addEventListener("pointerdown",e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;ox=fabPos.x;oy=fabPos.y;fab.setPointerCapture?.(e.pointerId);clearTimeout(fabIdleTimer);fab.classList.remove("idle");});
+  fab.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>6)moved=true;if(moved){if(radialOpen)closeRadial();clearTimeout(fabIdleTimer);fab.classList.remove("idle");fabPos=clampFab(ox+dx,oy+dy);applyFabPos();}});
+  const end=()=>{if(!drag)return;drag=false;if(moved){saveData("uchiFabPos",fabPos);wakeFab();}else radialOpen?closeRadial():openRadial();};
+  fab.addEventListener("pointerup",end);fab.addEventListener("pointercancel",end);bd?.addEventListener("click",closeRadial);
   window.addEventListener("resize",()=>{fabPos=clampFab(fabPos.x,fabPos.y);if(radialOpen)closeRadial();else applyFabPos();});
 })();
 
-const STAPLE_RE=/(ご飯|ごはん|白米|雑穀|玄米|むすび|おにぎり|パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|ホットケーキ|パンケーキ|うどん|そば|蕎麦|パスタ|スパゲティ|麺|ラーメン|チャーハン|炒飯|ピラフ|ドリア|雑炊|おかゆ|丼|カレーライス|オムライス|焼きそば|そうめん)/;
-const SOUP_RE=/(汁|スープ|みそ汁|味噌汁|豚汁|けんちん|ポタージュ|チャウダー|吸い物|すまし)/;
+const STAPLE_RE=/(ご飯|ごはん|白米|雑穀|玄米|むすび|おにぎり|おこわ|赤飯|炊き込み|パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|うどん|そば|蕎麦|パスタ|スパゲティ|スパゲッティ|ペペロンチーノ|カルボナーラ|ボロネーゼ|ミートソース|ナポリタン|麺|ラーメン|チャーハン|炒飯|ピラフ|ドリア|雑炊|おかゆ|七草がゆ|丼|カレーライス|オムライス|焼きそば|そうめん|ほうとう|ちゃんぽん|皿うどん)/;
+const SOUP_RE=/(汁|スープ|みそ汁|味噌汁|豚汁|けんちん|ポタージュ|チャウダー|吸い物|すまし|雑煮|だご汁|のっぺい|肉吸い|ミネストローネ)/;
 const DRINK_RE=/^(牛乳|ミルク|豆乳|コーヒー|紅茶|お茶|緑茶|麦茶|ジュース|オレンジジュース|カフェオレ|ヨーグルト|飲むヨーグルト|ホットミルク)$/;
-const PAN_ONIGIRI_RE=/(パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|むすび|おにぎり|そうめん)/;
-const HEAVY_MORNING_RE=/(ラーメン|中華麺|焼きそば|焼そば|ナポリタン|パスタ|スパゲティ|チャーハン|炒飯|カツ丼|牛丼|カレー)/;
+const PAN_ONIGIRI_RE=/(パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|むすび|おにぎり|そうめん|恵方巻)/;
+const HEAVY_MORNING_RE=/(ラーメン|中華麺|焼きそば|焼そば|ナポリタン|パスタ|スパゲティ|カルボナーラ|ミートソース|ペペロンチーノ|チャーハン|炒飯|カツ丼|牛丼|カレー|ちゃんぽん|皿うどん|ドリア|ラザニア|グラタン)/;
 const SIMPLE_EGG_RE=/(ゆで卵|ゆでたまご|ゆで玉子|温泉卵|温泉たまご|半熟卵|味玉|煮卵|^生卵$|^卵かけご飯$|^目玉焼き$)/;
-const MEAT_FISH_RE=/(肉|鶏|豚|牛|とり|ぶた|うし|チキン|ポーク|ビーフ|ハンバーグ|唐揚げ|から揚げ|からあげ|生姜焼き|照り焼き|焼肉|とんかつ|カツ|ステーキ|ソテー|ベーコン|ウインナー|ソーセージ|ハム|肉じゃが|麻婆|回鍋肉|青椒肉絲|酢豚|餃子|焼売|ロールキャベツ|シチュー|筑前煮|鮭|さけ|シャケ|さば|サバ|ぶり|ブリ|たら|タラ|あじ|アジ|さんま|いわし|まぐろ|かつお|ほっけ|ししゃも|魚|えび|エビ|海老|いか|イカ|たこ|タコ|あさり|ほたて|ムニエル|煮付け|塩焼き|味噌煮|ホイル焼き|南蛮)/;
-const MAIN_RE=/(ハンバーグ|唐揚げ|から揚げ|からあげ|照り焼き|生姜焼き|焼き鮭|塩焼き|煮付け|味噌煮|ホイル焼き|ムニエル|ステーキ|ソテー|カツ|フライ|天ぷら|肉じゃが|麻婆|炒め|回鍋肉|青椒肉絲|酢豚|餃子|焼売|オムレツ|卵焼き|だし巻き|目玉焼きとウインナー|ベーコンエッグ|ハムエッグ|納豆|焼肉|ロールキャベツ|シチュー|筑前煮|ぶり大根)/;
+const MEAT_FISH_RE=/(肉|鶏|豚|牛|とり|ぶた|うし|チキン|ポーク|ビーフ|ミート|ハンバーグ|唐揚げ|から揚げ|からあげ|生姜焼き|照り焼き|焼肉|とんかつ|カツ|ステーキ|ソテー|ベーコン|ウインナー|ソーセージ|ハム|肉じゃが|麻婆|回鍋肉|青椒肉絲|酢豚|餃子|焼売|ロールキャベツ|シチュー|筑前煮|鮭|サーモン|さけ|シャケ|さば|サバ|ぶり|ブリ|たら|タラ|あじ|アジ|さんま|いわし|まぐろ|かつお|ほっけ|ししゃも|魚|シーフード|えび|エビ|海老|いか|イカ|たこ|タコ|あさり|はまぐり|かき|牡蠣|ほたて|うなぎ|鯛|ツナ|カニ|ムニエル|煮付け|塩焼き|味噌煮|ホイル焼き|南蛮|水炊き|もつ鍋|すき焼き|角煮|とり天|山賊焼き|手羽|チャンプルー|ラザニア|ボロネーゼ)/;
+const MAIN_RE=/(ハンバーグ|グラタン|ラザニア|唐揚げ|から揚げ|からあげ|照り焼き|生姜焼き|焼き鮭|塩焼き|煮付け|味噌煮|ホイル焼き|ムニエル|ステーキ|ソテー|カツ|フライ|天ぷら|肉じゃが|麻婆|炒め|回鍋肉|青椒肉絲|酢豚|餃子|焼売|オムレツ|卵焼き|だし巻き|目玉焼きとウインナー|ベーコンエッグ|ハムエッグ|納豆|焼肉|ロールキャベツ|シチュー|筑前煮|ぶり大根|チャンプルー|とり天|南蛮)/;
 
 function fixRecipeCategory(name,cat){
   const n=String(name||"");
@@ -513,105 +563,437 @@ function fixRecipeCategory(name,cat){
   if(cat==="主食"&&(!STAPLE_RE.test(n)||MAIN_RE.test(n)))return"主菜";
   return cat||"副菜";
 }
-function inferTheme(r){
-  if(Array.isArray(r.themes)&&r.themes.length)return r.themes;
-  const t=(r.name||"")+" "+(r.ingredients||"");
-  if(/白ごはん|ご飯/.test(r.name||""))return["和食","洋食","中華"];
-  if(/(パン|トースト|パスタ|ナポリタン|ハンバーグ|ムニエル|ウインナー|ベーコン|コンソメ|バター|チーズ|コールスロー|ポテト)/.test(t))return["洋食"];
-  if(/(チャーハン|麻婆|中華|ナムル|ごま油|鶏ガラスープ|オイスター|あんかけ)/.test(t))return["中華"];
-  return["和食"];
+
+function buildRichSteps(styleCode,name,ingStr){
+  const mainIng=(ingStr.split(",")[0]||name).replace(/\s+\S+$/,"");
+  const templates={
+    S:[`${mainIng}などの具材は火が通りやすい同じ大きさに切り、合わせ調味料を小皿で混ぜておく。`,`フライパンに油大さじ1を熱して中火で温め、お肉や固い野菜から先に2分ほど炒める。`,`残りの野菜を加えて強めの中火で1〜2分、シャキッとしんなりするまで手早く炒め合わせる。`,`一度弱火にして混ぜた調味料を回し入れ、中火に戻して全体にツヤよく絡まったら火を止める。`],
+    N:[`具材を一口大に切り、根菜類・こんにゃく・青魚は下ゆでや熱湯をかけてアク・臭みを取っておく。`,`鍋にだし汁（または水）と調味料を入れて中火にかけ、具材を並べて沸騰したらアクを取る。`,`落とし蓋（アルミホイル等）をして弱めの中火にし、具材に竹串がスッと刺さるまで10〜15分煮る。`,`最後に蓋を外して少し火を強め、煮汁を回しかけながら照りよく味を含ませて火を止める。`],
+    A:[`材料は食べやすい大きさに切り、油はねを防ぐためキッチンペーパーでしっかり水気を拭く。`,`下味を揉み込んで10分置いたあと、揚げる直前に小麦粉や片栗粉（またはパン粉）を全体にまぶす。`,`フライパンや鍋に油を2〜3cm入れて中火（170℃・菜箸から細かい泡が出る状態）に温め、3〜4分揚げる。`,`きつね色になり音が軽くなったら最後30秒だけ強火にしてカラッと仕上げ、網に上げて油を切る。`],
+    M:[`食材は均等に火が通るよう厚みを揃え、臭みや水分が出やすい肉・魚は軽く塩を振って10分置き水気を拭く。`,`耐熱皿やクッキングシートに野菜を敷いてメイン食材と調味料を乗せ、ふんわり包むかラップをする。`,`湯気の立った蒸し器（または水を2cm張って沸かした蓋付きフライパン）で弱めの中火で8〜12分蒸す。`,`竹串を刺して透明な汁が出る（中まで火が通った）のを確認し、仕上げに薬味やたれをかける。`],
+    P:[`野菜は食べやすい大きさ（白菜はざく切り・ねぎは斜め切り）に切り、お肉や魚介は一口大に揃える。`,`鍋にスープのだしと調味料を入れて中火にかけ、煮えにくい根菜類や肉のつみれ等から先に入れる。`,`沸騰したらアクを丁寧に取り、残りの肉・魚・葉物・豆腐を彩りよく並べて蓋をし弱めの中火で5〜8分煮る。`,`全体に火が通ったら好みの薬味を散らし、熱いまま食卓へ運ぶ。`],
+    J:[`具材は一口大や薄切りなど、汁と一緒にスプーンや箸で食べやすい大きさに切り揃えておく。`,`鍋に水とだし（またはスープの素）と煮えにくい野菜を入れて中火で沸かし、柔らかくなるまで3〜5分煮る。`,`豆腐・わかめ・葉物など火の通りやすい具材を加えて1分ほど温める。`,`味噌を使う場合は一度火を止めて溶き入れ、沸騰する直前（鍋のフチがふつふつした瞬間）に火を止める。`],
+    G:[`お米を研いで最初の水はすぐ捨て、2〜3回やさしくすすいだあと目盛り通りの水を入れて30分浸水させる。`,`具材がある場合は小さめに刻み、炊き込み用調味料を先に入れて軽く混ぜてから、具材を混ぜずに上に広げる。`,`通常の炊飯スイッチを入れて炊き上げ、炊き終わったら10分ほどそのまま蒸らす。`,`底からしゃもじで切るようにふんわりほぐし、混ぜご飯の具がある場合はこのタイミングで混ぜ合わせる。`],
+    D:[`ご飯を炊いて温かい状態にしておく。具材は食べやすい大きさに切り、たれを小皿で混ぜておく。`,`フライパンや小鍋に油または煮汁を温め、中火でお肉や野菜に火を通してからたれを絡めて味を決める。`,`丼に温かいご飯をふんわりよそい、煮汁やたれを軽く回しかけておく。`,`熱々の具材をご飯の上に彩りよく盛り付け、刻みねぎ・海苔・卵などを乗せて完成。`],
+    Y:[`食材の余分な水気をペーパーでしっかり拭き取り、厚い部分には浅く切れ目を入れて下味を馴染ませる。`,`フライパンに油をひいて中火でよく温め、盛り付ける面（皮目等）を下にして並べ3〜4分触らず焼く。`,`焼き目がついたら裏返し、弱めの中火（厚いお肉は蓋をして3〜5分蒸し焼き）にして中まで火を通す。`,`余分な脂をペーパーで軽く拭いてからたれやバターを絡め、お皿に盛り付ける。`],
+    K:[`野菜は食べやすい大きさに切り、塩もみ・電子レンジ（600Wで1分半〜2分）・短時間の塩ゆでで下ごしらえする。`,`加熱した野菜は冷水に取るかザルで冷まし、清潔なペーパー等で包んでぎゅっと水気を絞る。`,`ボウルに醤油・酢・ごま油・マヨネーズなどの合わせ調味料を先によく混ぜ合わせておく。`,`食べる直前に水気を絞った具材を加えてふんわり和え、味が薄まらないうちに盛り付ける。`],
+    B:[`具材を一口大に切り、フライパンにバター（または油）を熱して中火で具材を炒めて塩こしょうする。`,`ホワイトソース系は小麦粉を振り入れて粉っぽさがなくなるまで炒めてから牛乳を少しずつ混ぜとろみをつけ、ミート系はトマト缶やケチャップを加えて煮詰める。`,`耐熱皿に具材（ドリアは下にバターライス、ラザニアは茹でたシートと交互、グラタンは茹でマカロニ等）を入れソースとチーズをたっぷり乗せる。`,`予熱したトースターまたは220℃のオーブンで、表面にこんがりきつね色の焼き目がつくまで8〜12分焼く。`],
+    R:[`大きめの鍋にたっぷりのお湯を沸かし（パスタは湯1Lに塩小さじ1.5）、麺を表示時間より少し短めに茹で始める。`,`麺を茹でている間に具材を切り、フライパンに油やオリーブオイルを熱して中火で具材を炒めてソースを準備する。`,`茹で上がった麺をザルで湯切りし（パスタは茹で汁を大さじ2〜3残す）、フライパンに加えて手早くソースと絡める。`,`麺がソースを吸ってツヤが出たらすぐお皿に盛り、刻みねぎやパセリ・粉チーズ等を散らす。`]
+  };
+  return (templates[styleCode]||templates.S).join("\n");
 }
 
-const PRESET_RECIPES=[
-  {name:"白ごはん",category:"主食",themes:["和食","洋食","中華"],protein:"none",people:4,time:5,budget:160,mealSlot:["breakfast","lunch","dinner"],ingredients:"お米 2.5合",steps:"ボウルにお米を入れ最初の水はぬか臭を防ぐためすぐ捨てる。\n指を立て20回ほどやさしく研ぎ、水を換えて2〜3回すすぐ。\n目盛り通りの水を入れて30分浸水してから炊飯し、炊き上がったら10分蒸らしてほぐす。",memo:"最初の水を素早く捨てることと30分浸水で芯なくふっくら炊けます。"},
-  {name:"わかめご飯",category:"主食",themes:["和食"],protein:"none",people:4,time:10,budget:190,mealSlot:["breakfast","lunch","dinner"],ingredients:"お米 2.5合\n乾燥わかめ 大さじ2\n塩 小さじ1",steps:"乾燥わかめを水で5分戻し、ペーパーで水気を絞って細かく刻む。\n温かいご飯に塩を振り、わかめを加えて切るように混ぜる。",memo:"わかめの水気をしっかり絞るとご飯がベチャッとしません。"},
-  {name:"バタートースト",category:"主食",themes:["洋食"],protein:"none",people:4,time:5,budget:160,mealSlot:["breakfast"],ingredients:"食パン 4枚\nバター 15g",steps:"トースターを1分予熱し、食パンに浅く格子状の切り込みを入れきつね色まで約3分焼く。\n焼きたての熱いうちにバターを全体に塗る。",memo:"焼き目をつけてから塗ると香りが飛ばずサクッと仕上がります。"},
-  {name:"焼うどん",category:"主食",themes:["和食"],protein:"meat",people:4,time:15,budget:340,mealSlot:["lunch"],ingredients:"うどん 4玉\n豚こま肉 120g\nキャベツ 3枚\n醤油 大さじ2\nサラダ油 大さじ1",steps:"キャベツはざく切り、豚肉は一口大に切り、うどんは袋のまま600Wで1分半温める。\nフライパンに油を熱して中火で豚肉を炒め、色が変わったらキャベツを1分炒める。\nうどんを加えて混ぜ、鍋肌から醤油を回し入れて香ばしく炒める。",memo:"うどんを事前にレンジで温めるとほぐれやすく切れません。"},
-  {name:"ナポリタン",category:"主食",themes:["洋食"],protein:"meat",people:4,time:20,budget:400,mealSlot:["lunch","dinner"],ingredients:"スパゲティ 360g\nウインナー 6本\n玉ねぎ 1個\nピーマン 2個\nケチャップ 大さじ6",steps:"玉ねぎは薄切り、ピーマンは輪切り、ウインナーは斜め切りにし麺を茹でる。\nフライパンで中火でウインナーと玉ねぎを炒め、しんなりしたらピーマンを加える。\n具材を寄せケチャップを30秒炒めて酸味を飛ばし、麺と茹で汁大さじ2を絡める。",memo:"ケチャップを先に軽く炒めるとお店のような甘みとコクが出ます。"},
-  {name:"卵チャーハン",category:"主食",themes:["中華"],protein:"egg",people:4,time:15,budget:260,mealSlot:["lunch","dinner"],ingredients:"お米 2合\n卵 4個\n長ねぎ 1/2本\n醤油 大さじ1.5\nごま油 大さじ1",steps:"長ねぎは小口切り、卵は溶きほぐしておく。\nフライパンにごま油を熱して強めの中火にし、溶き卵を流してすぐ温かいご飯を乗せ切るように炒める。\nパラッとしたら長ねぎと塩こしょうを加え、鍋肌から醤油を垂らしさっと混ぜる。",memo:"卵が固まる前にご飯を乗せて混ぜるとご飯一粒ずつが卵で包まれます。"},
+/* レシピ百科 Part1（ご飯もの・丼・牛肉・豚肉） */
+const CATALOG_PART1=`
+白ごはん|主食|ご飯もの,和食,洋食,中華|5|160|none|G|お米 2.5合|最初の水はすぐ捨て30分浸水させると芯なくふっくら甘く炊けます
+わかめご飯|主食|ご飯もの,和食|10|190|none|G|お米 2.5合,乾燥わかめ 大さじ2,塩 小さじ1|わかめの水気をしっかり絞ってから混ぜるとご飯がベチャッとしません
+雑穀ご飯|主食|ご飯もの,和食|5|210|none|G|お米 2.5合,雑穀ミックス 大さじ3|浸水時間を少し長め（40分）にすると雑穀まで柔らかく炊けます
+梅しそご飯|主食|ご飯もの,季節料理,和食|10|240|none|G|お米 2.5合,梅干し 2個,大葉 5枚,ごま 大さじ1|叩いた梅と刻み大葉を蒸らし後に混ぜると香りが引き立ちます
+とうもろこしご飯|主食|ご飯もの,季節料理,和食|15|280|none|G|お米 2.5合,コーン缶 1缶,塩 小さじ1,バター 10g|炊く時に塩を一緒に入れ、炊き上がりにバターを混ぜると絶品です
+栗ご飯|主食|ご飯もの,季節料理,和食|25|480|none|G|お米 2.5合,むき栗 150g,料理酒 大さじ2,塩 小さじ1|酒と塩だけでシンプルに炊くと栗の甘い風味が引き立ちます
+さつまいもご飯|主食|ご飯もの,季節料理,和食|15|280|none|G|お米 2.5合,さつまいも 1本,塩 小さじ1,ごま 大さじ1|角切りの芋を水にさらしてから上に乗せて炊くとホクホクです
+きのこ炊き込みご飯|主食|ご飯もの,季節料理,和食|15|320|none|G|お米 2.5合,しめじ 1パック,えのき 1パック,油揚げ 1枚,醤油 大さじ2,みりん 大さじ2|きのこから水分が出るので水加減をほんの少し控えめにします
+筍ご飯|主食|ご飯もの,季節料理,和食|20|420|none|G|お米 2.5合,ゆでたけのこ 150g,油揚げ 1枚,醤油 大さじ2,みりん 大さじ2,だしの素 小さじ1|調味料を入れてから水を規定量まで注ぐと失敗しません
+鯛めし|主食|ご飯もの,魚介,郷土料理,季節料理,和食|25|620|fish|G|お米 2.5合,たい切り身 2切れ,料理酒 大さじ2,醤油 大さじ2,生姜 1かけ|鯛に塩を振って軽く焼いてから炊き込むと臭みゼロで香り最高です
+はらこ飯|主食|ご飯もの,魚介,郷土料理,季節料理,和食|25|680|fish|G|お米 2.5合,鮭切り身 3切れ,醤油 大さじ3,みりん 大さじ2|鮭を煮た煮汁でご飯を炊き、ほぐした鮭を乗せる宮城の郷土ご飯です
+深川めし|主食|ご飯もの,魚介,郷土料理,和食|20|450|fish|G|お米 2.5合,あさり水煮 1缶,長ねぎ 1本,醤油 大さじ2,みりん 大さじ2,生姜 1かけ|あさりの缶汁も使って炊き込むと貝の旨みがご飯全体に染み込みます
+かしわ飯|主食|ご飯もの,鶏肉,郷土料理,和食|20|380|meat|G|お米 2.5合,鶏もも肉 200g,ごぼう 1/2本,にんじん 1/2本,醤油 大さじ3,砂糖 大さじ1.5|具材を甘辛く炒め煮にしてから炊いたご飯に混ぜ込む九州の定番です
+七草がゆ|主食|ご飯もの,季節料理,和食|20|220|none|G|お米 1合,七草セット 1パック,塩 小さじ1/2|お米から弱火でコトコト炊き、最後に刻んだ七草をさっと混ぜます
+お赤飯風|主食|ご飯もの,季節料理,和食|25|360|none|G|お米 2.5合,ゆであずき缶 1/2缶,塩 小さじ1,ごま 大さじ1|ゆであずきを汁ごと少し加えて炊くと普通のお米でもお祝いご飯になります
+ちらし寿司|主食|ご飯もの,卵,魚介,季節料理,和食|25|560|fish|G|お米 2.5合,鮭切り身 2切れ,卵 2個,酢 大さじ4,砂糖 大さじ2.5,塩 小さじ1|すし酢は熱いご飯に回しかけ、うちわで扇ぎながら混ぜるとツヤが出ます
+恵方巻風太巻き|主食|ご飯もの,卵,季節料理,和食|25|480|egg|G|お米 2合,焼き海苔 4枚,卵 3個,きゅうり 1本,ちくわ 4本,酢 大さじ3|巻きすの奥2cmを空けてご飯を広げると具材が飛び出さず綺麗に巻けます
+オムライス|主食|ご飯もの,鶏肉,卵,洋食|20|420|egg|S|お米 2合,鶏もも肉 150g,玉ねぎ 1/2個,卵 4個,ケチャップ 大さじ5,バター 15g|チキンライスを盛ったあと、半熟に焼いた卵を上からふんわり被せます
+ドライカレー|主食|ご飯もの,豚肉,洋食|20|420|meat|S|お米 2.5合,合いびき肉 250g,玉ねぎ 1個,にんじん 1/2本,カレー粉 大さじ1.5,ケチャップ 大さじ2|水分を飛ばしながら炒めると野菜の甘みとスパイスの香りが凝縮します
+ケチャップバターピラフ|主食|ご飯もの,豚肉,洋食|15|340|meat|G|お米 2.5合,ウインナー 6本,コーン缶 1/2缶,玉ねぎ 1/2個,バター 15g,コンソメ 1個|お米と一緒にコンソメと具材を入れて炊飯器に任せるだけで簡単です
+ガーリックライス|主食|ご飯もの,牛肉,洋食|15|480|meat|S|お米 2合,牛切り落とし 150g,にんにく 2かけ,醤油 大さじ1.5,バター 15g|弱火でじっくりにんにくの香りを油に移してから肉とご飯を炒めます
+卵チャーハン|主食|ご飯もの,卵,中華|15|260|egg|S|お米 2合,卵 4個,長ねぎ 1/2本,醤油 大さじ1.5,ごま油 大さじ1|溶き卵が固まる前に温かいご飯を乗せて混ぜるとパラッと仕上がります
+高菜チャーハン|主食|ご飯もの,豚肉,卵,郷土料理,中華|15|340|meat|S|お米 2合,豚こま肉 100g,高菜漬け 80g,卵 3個,ごま油 大さじ1|高菜の塩気があるので醤油は香り付け程度に少しだけにするのがコツです
+キムチチャーハン|主食|ご飯もの,豚肉,卵,中華|15|360|meat|S|お米 2合,豚バラ肉 120g,白菜キムチ 150g,卵 3個,ごま油 大さじ1|キムチは先に少し炒めて水分と酸味を飛ばすと味が決まります
+ビビンバ風混ぜご飯|主食|ご飯もの,牛肉,卵,中華|20|480|meat|D|お米 2合,牛切り落とし 200g,もやし 1袋,ほうれん草 1束,焼肉のたれ 大さじ3,卵 4個|ナムルと甘辛牛肉をご飯に乗せ、よく混ぜながらいただくと絶品です
+牛丼|主食|丼もの,ご飯もの,牛肉,和食|15|480|meat|D|お米 2合,牛切り落とし 250g,玉ねぎ 1個,醤油 大さじ3,みりん 大さじ3,砂糖 大さじ1.5|玉ねぎを煮てから牛肉を入れ、強火でさっと火を通すと肉が硬くなりません
+親子丼|主食|丼もの,ご飯もの,鶏肉,卵,和食|15|380|meat|D|お米 2合,鶏もも肉 250g,玉ねぎ 1個,卵 4個,めんつゆ 大さじ5|卵は2回に分けて回し入れ、2回目は火を止めて余熱で仕上げるとトロトロです
+かつ丼|主食|丼もの,ご飯もの,豚肉,卵,揚げ物,和食|25|560|meat|D|お米 2合,豚ロース肉 4枚,卵 4個,玉ねぎ 1個,めんつゆ 大さじ5,パン粉 適量|揚げたカツをだしで軽く煮てから卵でとじるとサクッと感も残ります
+豚丼|主食|丼もの,ご飯もの,豚肉,郷土料理,和食|15|440|meat|D|お米 2合,豚バラ肉 300g,醤油 大さじ3,みりん 大さじ2,砂糖 大さじ1.5|帯広名物の豚丼は豚肉をこんがり焼いて甘辛だれを煮絡めるのが本場風です
+焼き鳥丼|主食|丼もの,ご飯もの,鶏肉,和食|15|400|meat|D|お米 2合,鶏もも肉 300g,長ねぎ 1本,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 大さじ1.5|ねぎに少し焦げ目がつくまで焼くと香ばしい焼き鳥屋さんの味になります
+鶏そぼろ丼|主食|丼もの,ご飯もの,鶏肉,卵,和食|15|340|meat|D|お米 2合,鶏ひき肉 250g,卵 4個,醤油 大さじ2.5,みりん 大さじ2,砂糖 大さじ1.5|ひき肉は火をつける前に調味料と混ぜてから炒めると細かい綺麗なそぼろになります
+天丼|主食|丼もの,ご飯もの,魚介,揚げ物,和食|25|520|fish|D|お米 2合,えび 8尾,かぼちゃ 1/8個,小麦粉 大さじ4,めんつゆ 大さじ4|衣は冷たい水で混ぜすぎず、揚げたてを温めためんつゆにサッとくぐらせます
+うな丼風|主食|丼もの,ご飯もの,魚介,季節料理,和食|10|720|fish|D|お米 2合,うなぎ蒲焼 2尾,料理酒 大さじ2|フライパンに蒲焼を乗せて酒を振って蓋をし2分蒸し焼きにするとふっくら復活します
+ひつまぶし風|主食|丼もの,ご飯もの,魚介,郷土料理,和食|15|740|fish|D|お米 2合,うなぎ蒲焼 2尾,焼き海苔 2枚,長ねぎ 1/2本,だしの素 小さじ2|最初はそのまま、次は薬味、最後は温かいだしをかけて3度楽しめます
+海鮮漬け丼|主食|丼もの,ご飯もの,魚介,和食|10|640|fish|D|お米 2合,まぐろ刺身 250g,醤油 大さじ3,みりん 大さじ2,わさび 適量|みりんをレンジで煮切ってから醤油と合わせ、お刺身を15分漬けます
+中華丼|主食|丼もの,ご飯もの,豚肉,魚介,中華|20|460|meat|D|お米 2合,豚こま肉 150g,白菜 3枚,にんじん 1/3本,うずら卵 8個,鶏ガラスープの素 小さじ2,片栗粉 大さじ1.5|野菜を炒めてスープで煮たら、水溶き片栗粉でしっかりめのとろみをつけます
+麻婆丼|主食|丼もの,ご飯もの,豚肉,中華|15|380|meat|D|お米 2合,木綿豆腐 2丁,豚ひき肉 180g,長ねぎ 1本,味噌 大さじ1.5,醤油 大さじ1,片栗粉 大さじ1|ご飯にかけるので少しとろみを強めにつけると食べやすいです
+天津飯|主食|丼もの,ご飯もの,卵,中華|15|320|egg|D|お米 2合,卵 4個,カニカマ 1パック,醤油 大さじ1.5,酢 大さじ1,片栗粉 大さじ1|卵は油多めの中火で一気に焼いてご飯に乗せ、甘酢あんをとろりとかけます
+ロコモコ丼|主食|丼もの,ご飯もの,牛肉,卵,洋食|25|560|meat|D|お米 2合,合いびき肉 300g,卵 4個,ケチャップ 大さじ3,ソース 大さじ2,レタス 3枚|ハンバーグを焼いたあとのフライパンでケチャップとソースを煮詰めると絶品です
+ハヤシライス|主食|ご飯もの,牛肉,洋食|25|560|meat|N|お米 2.5合,牛切り落とし 250g,玉ねぎ 1.5個,しめじ 1パック,ケチャップ 大さじ4,ソース 大さじ2,小麦粉 大さじ2|炒めた牛肉と玉ねぎに小麦粉を絡めてから水を加えるとルーなしでも濃厚です
+鶏飯（けいはん）|主食|ご飯もの,鶏肉,卵,郷土料理,和食|25|440|meat|G|お米 2合,鶏むね肉 250g,卵 3個,焼き海苔 2枚,だしの素 小さじ2,醤油 大さじ2|奄美大島の郷土料理。ほぐした蒸し鶏と錦糸卵をご飯に乗せ熱々だしをかけます
 
-  {name:"納豆と焼き海苔",category:"主菜",themes:["和食"],protein:"soy",people:4,time:5,budget:150,mealSlot:["breakfast"],ingredients:"納豆 4パック\n焼き海苔 4袋\n長ねぎ 適量",steps:"長ねぎは薄い小口切りにする。\n納豆はたれを入れる前に20〜30回混ぜて粘りを出し、たれとねぎを混ぜて海苔を添える。",memo:"たれを入れる前に混ぜておくと空気を含んでふんわり美味しくなります。"},
-  {name:"だし巻き卵",category:"主菜",themes:["和食"],protein:"egg",people:4,time:10,budget:180,mealSlot:["breakfast","bento"],ingredients:"卵 4個\nだしの素 小さじ1\n醤油 小さじ1\n砂糖 小さじ1",steps:"ボウルに卵と水80mlに溶かした調味料を入れてよく混ぜる。\n卵焼き器を中火で温め卵液の1/3を流して半熟のうちに奥から手前へ巻く。\n残りを2回に分けて流し、卵の下にも液を潜り込ませながら巻き上げる。",memo:"1回目は少し強めの火で形を作り、2〜3回目は中火で丁寧に巻くのがコツです。"},
-  {name:"目玉焼きとウインナー",category:"主菜",themes:["洋食"],protein:"egg",people:4,time:10,budget:280,mealSlot:["breakfast"],ingredients:"卵 4個\nウインナー 8本\nサラダ油 小さじ1",steps:"ウインナーに斜めの浅い切り込みを入れ、油をひいたフライパンで中火で転がしながら2分焼く。\n端に寄せ空いた場所に卵を割り入れ、水大さじ1を入れて蓋をし弱火で3〜4分蒸し焼きにする。",memo:"切り込みで破裂を防ぎ、少量の水で蒸すと白身がふっくら焼けます。"},
-  {name:"スクランブルエッグとベーコン",category:"主菜",themes:["洋食"],protein:"egg",people:4,time:10,budget:260,mealSlot:["breakfast"],ingredients:"卵 4個\nベーコン 4枚\nバター 10g\n塩 少々",steps:"ベーコンは2cm幅に切り、卵は塩少しを加えて溶きほぐす。\nフライパンでベーコンを中火でカリッと焼きお皿に盛る。\nバターを溶かし溶き卵を入れ、木べらで外側からゆっくり混ぜ半熟で火を止める。",memo:"半熟のトロッとした状態で火を止めると余熱でちょうど良く仕上がります。"},
-  {name:"焼き鮭",category:"主菜",themes:["和食"],protein:"fish",people:4,time:15,budget:500,mealSlot:["breakfast","dinner","bento"],ingredients:"鮭切り身 4切れ",steps:"鮭は焼く10分前に冷蔵庫から出し、表面の水気をペーパーでしっかり拭く。\nグリルまたはフライパンにシートを敷き中火で5〜6分焼き、裏返して弱めの中火で4〜5分焼く。",memo:"水気を拭いてから焼くと生臭さがなくなり皮までパリッと香ばしく焼けます。"},
-  {name:"白身魚のバタームニエル",category:"主菜",themes:["洋食"],protein:"fish",people:4,time:15,budget:520,mealSlot:["lunch","dinner"],ingredients:"たら切り身 4切れ\n小麦粉 大さじ2\nバター 20g\n塩 少々",steps:"たらに塩こしょうを振って10分置き、水気を拭いて小麦粉を薄くまぶす。\n油大さじ1を熱して中火で盛り付ける面から3分焼き、裏返してバターを加えさらに3分焼く。",memo:"水気を拭いて小麦粉をまぶすと身が崩れずバターの香りが引き立ちます。"},
-  {name:"鶏むね肉の照り焼き",category:"主菜",themes:["和食"],protein:"meat",people:4,time:15,budget:380,mealSlot:["lunch","dinner","bento"],ingredients:"鶏むね肉 500g\n片栗粉 大さじ2\n醤油 大さじ2\nみりん 大さじ2\n砂糖 大さじ1",steps:"鶏むね肉は1cm厚のそぎ切りにして片栗粉を薄くまぶす。調味料を小皿で混ぜる。\n油を熱したフライパンに並べて中火で片面2分半ずつ両面焼く。\n余分な油を拭き弱火にし、たれを回し入れてツヤが出るまで1分ほど絡める。",memo:"そぎ切り＋片栗粉の効果で肉汁が閉じ込められ、むね肉でもしっとり柔らかです。"},
-  {name:"豚の生姜焼き",category:"主菜",themes:["和食"],protein:"meat",people:4,time:15,budget:560,mealSlot:["lunch","dinner"],ingredients:"豚ロース肉 400g\n玉ねぎ 1個\n醤油 大さじ2.5\nみりん 大さじ2\n生姜 1かけ",steps:"玉ねぎは5mm幅のくし切りにし、醤油・みりん・すりおろし生姜を混ぜる。\n油を熱したフライパンで中火で豚肉を広げ焼き、色が変わったら玉ねぎを加え2分炒める。\n弱めの中火にしてたれを回し入れツヤよく絡んだら火を止める。",memo:"豚肉にうっすら小麦粉を振って焼くとたれがよく絡みお肉も固くなりません。"},
-  {name:"豚こまとキャベツの味噌炒め",category:"主菜",themes:["中華"],protein:"meat",people:4,time:15,budget:420,mealSlot:["lunch","dinner"],ingredients:"豚こま肉 220g\nキャベツ 1/4個\nピーマン 2個\n味噌 大さじ2\nみりん 大さじ1",steps:"キャベツはざく切り、ピーマンは乱切りにし、味噌・みりん・砂糖小さじ1を混ぜる。\n油を熱したフライパンで強めの中火で豚肉を炒め、8割火が通ったら野菜を加え1分半炒める。\n弱火にして味噌だれを広げ、中火で30秒ほど絡める。",memo:"キャベツを強火で短時間炒めるとシャキシャキ食感が残り水っぽくなりません。"},
-  {name:"さばの味噌煮",category:"主菜",themes:["和食"],protein:"fish",people:4,time:20,budget:500,mealSlot:["dinner"],ingredients:"さば切り身 4切れ\n料理酒 大さじ6\n味噌 大さじ2\nみりん 大さじ1\n砂糖 大さじ1",steps:"さばの皮目に切れ目を入れ、熱湯をさっと回しかけて水気を拭く（臭み取り）。\nフライパンに水100ml・酒・みりん・砂糖を沸かし、さばを並べて落とし蓋をし中火で7分煮る。\n煮汁を少し取って味噌を溶き入れ、蓋を外して煮汁をかけながら3分煮詰める。",memo:"熱湯をかけて霜降りすると青魚の臭みが抜け、味噌を最後に加えると香りが立ちます。"},
-  {name:"麻婆豆腐",category:"主菜",themes:["中華"],protein:"meat",people:4,time:20,budget:360,mealSlot:["lunch","dinner"],ingredients:"木綿豆腐 2丁\n豚ひき肉 180g\n長ねぎ 1本\n味噌 大さじ1.5\n醤油 大さじ1\n片栗粉 大さじ1",steps:"豆腐は2cm角に切り沸騰湯で2分下ゆでしてザルに上げる。長ねぎはみじん切りにする。\nごま油でひき肉を中火で炒め、長ねぎ・味噌・醤油・鶏ガラスープの素小さじ1・水150mlを加え沸かす。\n豆腐を入れ弱めの中火で3分煮て、火を止めて水溶き片栗粉を混ぜ再び中火で30秒沸かす。",memo:"一度火を止めて水溶き片栗粉を混ぜ、再びしっかり沸かすとダマにならず冷めても水っぽくなりません。"},
-  {name:"和風おろしハンバーグ",category:"主菜",themes:["洋食","和食"],protein:"meat",people:4,time:30,budget:620,mealSlot:["dinner"],ingredients:"合いびき肉 380g\n玉ねぎ 1個\nパン粉 大さじ4\n卵 1個\n大根 1/4本\nポン酢 適量",steps:"玉ねぎをみじん切りにし透き通るまで炒め冷ます。大根はすりおろす。\nひき肉と塩小さじ1/2を粘りが出るまで練り、玉ねぎ・牛乳大さじ2に浸したパン粉・卵を混ぜ4等分し中央をへこませる。\n油をひいたフライパンで中火で2分焼き、裏返して水大さじ3を入れ蓋をして弱火で7分蒸し焼きにし大根おろしとポン酢をかける。",memo:"最初にお肉と塩だけをしっかり練り中央をへこませると肉汁が逃げずふっくら焼けます。"},
+牛すじ煮込み|主菜|牛肉,煮物,和食|40|580|meat|N|牛すじ肉 350g,大根 1/3本,こんにゃく 1枚,味噌 大さじ3,醤油 大さじ2,砂糖 大さじ2|牛すじは一度茹でこぼしてから煮るとアクが抜けて柔らかく臭みもありません
+ビーフシチュー|主菜|牛肉,煮物,洋食,季節料理|35|680|meat|N|牛バラ肉 350g,じゃがいも 3個,にんじん 1本,玉ねぎ 1個,シチュールウ 1/2箱|お肉の表面を強火で焼き固めてから煮込むと旨みが閉じ込められます
+肉豆腐|主菜|牛肉,煮物,和食|20|480|meat|N|牛切り落とし 250g,木綿豆腐 2丁,長ねぎ 1本,醤油 大さじ3,みりん 大さじ3,砂糖 大さじ1.5|豆腐から水分が出るので煮汁は少し濃いめに作るとちょうどよくなります
+牛すき焼き|主菜|牛肉,鍋,煮物,和食|20|680|meat|P|牛ロース薄切り 350g,白菜 1/4個,長ねぎ 2本,豆腐 1丁,醤油 大さじ4,砂糖 大さじ3,卵 4個|最初に油でネギとお肉をさっと焼いてから割り下を加えると香り最高です
+牛肉とごぼうのしぐれ煮|主菜|牛肉,煮物,和食|20|520|meat|N|牛切り落とし 250g,ごぼう 1本,生姜 1かけ,醤油 大さじ3,みりん 大さじ3,砂糖 大さじ1.5|生姜を千切りにしてたっぷり入れるとご飯が止まらない常備菜になります
+チンジャオロース|主菜|牛肉,炒め物,中華|15|520|meat|S|牛こま肉 250g,ピーマン 5個,たけのこ水煮 150g,醤油 大さじ2,オイスターソース 大さじ1,片栗粉 大さじ1|細切り肉に下味と片栗粉を揉み込んで強火で炒めると驚くほど柔らかいです
+牛肉とブロッコリーのオイスター炒め|主菜|牛肉,炒め物,中華|15|520|meat|S|牛切り落とし 250g,ブロッコリー 1株,オイスターソース 大さじ2,料理酒 大さじ1,片栗粉 大さじ1|ブロッコリーをレンジで1分半加熱してから合わせると色鮮やかに仕上がります
+牛肉の甘辛プルコギ|主菜|牛肉,炒め物,中華|15|520|meat|S|牛切り落とし 300g,玉ねぎ 1個,ニラ 1束,焼肉のたれ 大さじ4,ごま油 大さじ1|たれを10分揉み込んでから野菜と一緒に強火で炒めると味がしっかり染みます
+牛肉のサイコロステーキ|主菜|牛肉,洋食|15|680|meat|Y|牛ステーキ用肉 350g,にんにく 1かけ,バター 15g,醤油 大さじ1.5,塩 少々|お肉を常温に戻してから強めの中火で面ごとにこんがり焼くのが柔らかさのコツです
+牛肉とアスパラのバター醤油炒め|主菜|牛肉,炒め物,洋食,季節料理|12|500|meat|S|牛切り落とし 250g,アスパラガス 1束,バター 15g,醤油 大さじ1.5|アスパラは根元の硬い皮をピーラーでむいてから斜め切りにすると食べやすいです
+牛しゃぶしゃぶ鍋|主菜|牛肉,鍋,和食|15|680|meat|P|牛しゃぶしゃぶ用 350g,白菜 1/4個,長ねぎ 1本,豆腐 1丁,だしの素 小さじ2,ポン酢 適量|お湯は沸騰させすぎずフツフツ状態でさっとくぐらせるとお肉が縮みません
+博多もつ鍋|主菜|牛肉,鍋,郷土料理,和食|20|640|meat|P|牛もつ 300g,キャベツ 1/2個,ニラ 1束,豆腐 1丁,だしの素 小さじ2,醤油 大さじ3,にんにく 2かけ|にんにくと唐辛子を効かせた醤油スープに山盛りのキャベツとニラが相性抜群です
+ビーフストロガノフ|主菜|牛肉,炒め物,洋食|20|580|meat|S|牛切り落とし 250g,玉ねぎ 1個,しめじ 1パック,小麦粉 大さじ2,バター 20g,コンソメ 1個,ケチャップ 大さじ2|小麦粉を振った牛肉と玉ねぎを炒め、牛乳200mlを少しずつ加えてとろみをつけます
+肉じゃが（牛肉）|主菜|牛肉,煮物,和食|30|580|meat|N|牛切り落とし 250g,じゃがいも 4個,玉ねぎ 1個,にんじん 1本,醤油 大さじ3,砂糖 大さじ2|関西風の牛肉じゃがはコクが出て、火を止めて少し冷ますと芋に味が染みます
+牛カルビ炒め|主菜|牛肉,炒め物,中華|15|560|meat|S|牛バラ肉 300g,玉ねぎ 1個,ピーマン 2個,焼肉のたれ 大さじ4,ごま油 小さじ2|お肉を強火でこんがり焼いてから野菜を合わせてたれをジュッと絡めます
+和風おろしハンバーグ|主菜|牛肉,豚肉,洋食,和食|30|620|meat|Y|合いびき肉 380g,玉ねぎ 1個,パン粉 大さじ4,卵 1個,大根 1/4本,ポン酢 適量|最初にお肉と塩だけをしっかり練り中央をへこませると肉汁が逃げずふっくら焼けます
+煮込みハンバーグ|主菜|牛肉,豚肉,煮物,洋食|30|640|meat|N|合いびき肉 380g,玉ねぎ 1個,しめじ 1パック,ケチャップ 大さじ4,ソース 大さじ2,コンソメ 1個|表面に焼き色をつけてからソースで10分煮込むので中まで確実に火が通り失敗しません
+メンチカツ|主菜|牛肉,豚肉,揚げ物,洋食|25|540|meat|A|合いびき肉 300g,玉ねぎ 1個,キャベツ 2枚,小麦粉 大さじ3,卵 1個,パン粉 適量|タネをよく冷やしてから衣をつけると割れずに肉汁たっぷりに揚がります
+ピーマンの肉詰め|主菜|牛肉,豚肉,季節料理,和食|25|480|meat|Y|合いびき肉 250g,ピーマン 6個,玉ねぎ 1/2個,小麦粉 大さじ2,ケチャップ 大さじ3|ピーマンの内側に小麦粉を振ってからタネをぎっしり詰めると焼いても剥がれません
+レンコンの挟み焼き|主菜|豚肉,季節料理,和食|20|460|meat|Y|豚ひき肉 250g,れんこん 200g,片栗粉 大さじ2,醤油 大さじ2,みりん 大さじ2|れんこんの穴に片栗粉を振ってからタネを挟むとシャキシャキ食感で絶品です
 
-  {name:"わかめの中華スープ",category:"汁物",themes:["中華"],protein:"none",people:4,time:5,budget:80,mealSlot:["breakfast","lunch","dinner"],ingredients:"乾燥わかめ 大さじ1\n長ねぎ 1/3本\n鶏ガラスープの素 小さじ3",steps:"長ねぎは薄い小口切りにする。\n鍋に水800mlと鶏ガラスープの素を入れて中火で沸かす。\n弱火にしてわかめとねぎを加え1分温め、仕上げにごま油数滴を垂らす。",memo:"わかめは湯に入れると大きく増えるため入れすぎないのがコツです。"},
-  {name:"わかめと豆腐の味噌汁",category:"汁物",themes:["和食"],protein:"soy",people:4,time:10,budget:120,mealSlot:["breakfast","lunch","dinner"],ingredients:"豆腐 1/2丁\n乾燥わかめ 大さじ1\nだしの素 小さじ2\n味噌 大さじ4",steps:"豆腐を1.5cm角に切る。\n鍋に水800mlとだしの素を沸かし、豆腐とわかめを加えて弱めの中火で2分温める。\n一度火を止めて味噌を溶き入れ、沸騰直前まで温めて火を止める。",memo:"豆腐を煮すぎないことと味噌を入れたあと沸騰させないのが秘訣です。"},
-  {name:"玉ねぎと卵の中華スープ",category:"汁物",themes:["中華"],protein:"egg",people:4,time:10,budget:140,mealSlot:["breakfast","lunch","dinner"],ingredients:"玉ねぎ 1/2個\n卵 2個\n鶏ガラスープの素 小さじ4",steps:"玉ねぎは薄切り、卵はよく溶きほぐす。\n鍋に水800ml・鶏ガラスープの素・玉ねぎを入れて中火で3〜4分煮る。\n沸騰した状態で溶き卵を細く回し入れ、5秒待って一混ぜし火を止める。",memo:"卵を入れた直後に混ぜず5秒待つと濁らない綺麗なかき玉になります。"},
-  {name:"キャベツとベーコンのコンソメスープ",category:"汁物",themes:["洋食"],protein:"none",people:4,time:15,budget:180,mealSlot:["breakfast","lunch","dinner"],ingredients:"キャベツ 3枚\nベーコン 2枚\n固形コンソメ 2個",steps:"キャベツは一口大、ベーコンは1cm幅に切る。\n鍋に油を熱してベーコンとキャベツを中火で1分さっと炒める。\n水800mlとコンソメを加えて沸騰したら弱火で6〜7分煮て塩こしょうで調える。",memo:"具材をさっと炒めてから煮るとベーコンのコクと野菜の甘みが出ます。"},
-  {name:"具だくさん豚汁",category:"汁物",themes:["和食"],protein:"meat",people:4,time:20,budget:300,mealSlot:["lunch","dinner"],ingredients:"豚こま肉 100g\n大根 1/6本\nにんじん 1/2本\nごぼう 1/2本\n味噌 大さじ4",steps:"大根・にんじんはいちょう切り、ごぼうはささがきにし水にさらす。\n鍋にごま油を熱して豚肉と根菜を2分炒め、水800mlとだしの素小さじ2を加え10分煮る。\n野菜が柔らかくなったら弱火にして味噌を溶き入れる。",memo:"具材を先に炒めてから煮ることでお肉と野菜の旨みが汁に溶け出します。"},
+豚の生姜焼き|主菜|豚肉,炒め物,和食|15|520|meat|Y|豚ロース肉 400g,玉ねぎ 1個,醤油 大さじ2.5,みりん 大さじ2,生姜 1かけ|豚肉にうっすら小麦粉を振って焼くとたれがしっかり絡んで固くなりません
+豚の角煮|主菜|豚肉,煮物,郷土料理,和食|45|680|meat|N|豚バラブロック 500g,大根 1/3本,卵 4個,醤油 大さじ4,砂糖 大さじ3,料理酒 大さじ4|下ゆでのあとゆで汁は捨てて新しく煮汁を作ると脂っこくなくトロトロになります
+豚バラ大根|主菜|豚肉,煮物,和食|25|460|meat|N|豚バラ肉 250g,大根 1/3本,醤油 大さじ3,みりん 大さじ2,砂糖 大さじ1.5|大根を1.5cm厚さの半月切りにしレンジで4分温めておくと煮込み時間が半分になります
+回鍋肉|主菜|豚肉,炒め物,中華,季節料理|15|440|meat|S|豚バラ肉 250g,キャベツ 1/3個,ピーマン 3個,味噌 大さじ2,醤油 大さじ1,砂糖 大さじ1|春キャベツは強火で1分さっと炒めるだけにしてシャキシャキ感を残します
+酢豚|主菜|豚肉,揚げ物,炒め物,中華|25|520|meat|A|豚こま肉 300g,玉ねぎ 1個,ピーマン 3個,にんじん 1/2本,ケチャップ 大さじ3,酢 大さじ3,砂糖 大さじ2|豚こまを一口大にぎゅっと丸めて揚げると節約できて柔らかい酢豚になります
+とんかつ|主菜|豚肉,揚げ物,和食|25|580|meat|A|豚ロースとんかつ用 4枚,小麦粉 大さじ3,卵 1個,パン粉 適量,ソース 適量|筋切りをしてから衣をつけ、170℃の中火でじっくり揚げるとサクッとジューシーです
+味噌カツ|主菜|豚肉,揚げ物,郷土料理,和食|25|620|meat|A|豚ロースとんかつ用 4枚,味噌 大さじ3,砂糖 大さじ2,みりん 大さじ2,キャベツ 4枚|名古屋名物。甘味噌だれをたっぷりかけるとご飯が進みます
+豚こまのミルフィーユカツ|主菜|豚肉,揚げ物,洋食|20|480|meat|A|豚こま肉 350g,スライスチーズ 4枚,小麦粉 大さじ3,卵 1個,パン粉 適量|薄切り肉を重ねてチーズを挟み衣をつけると高価なロース肉に負けない柔らかさです
+豚キムチ炒め|主菜|豚肉,炒め物,中華|15|420|meat|S|豚バラ肉 250g,白菜キムチ 200g,ニラ 1束,ごま油 大さじ1,醤油 小さじ1|豚肉をカリッと焼いてからキムチを加えると酸味が和らぎコクが出ます
+豚肉の梅しそロールカツ|主菜|豚肉,揚げ物,季節料理,和食|20|500|meat|A|豚ロース薄切り 350g,梅干し 4個,大葉 8枚,小麦粉 大さじ3,パン粉 適量|大葉と叩いた梅を巻いて揚げると梅雨〜夏場でもさっぱり食べられます
+豚の冷しゃぶ|主菜|豚肉,季節料理,和食|15|440|meat|M|豚しゃぶしゃぶ用 350g,レタス 4枚,きゅうり 1本,トマト 2個,ポン酢 適量|沸騰直前の湯に酒を少し入れてさっと茹で、冷水には取らずザルで冷ますと柔らかです
+豚と白菜のミルフィーユ鍋|主菜|豚肉,鍋,季節料理,和食|20|480|meat|P|豚バラ薄切り 300g,白菜 1/4個,だしの素 小さじ2,料理酒 大さじ2,ポン酢 適量|白菜と豚肉を交互に重ねて5cm幅に切り、鍋のフチからきっちり詰めると見た目も豪華です
+豚のポークチャップ|主菜|豚肉,洋食|15|480|meat|Y|豚ロース肉 4枚,玉ねぎ 1個,ケチャップ 大さじ4,ソース 大さじ2,バター 10g|ケチャップとソースを混ぜた甘酸っぱいたれで子どもが大好きな洋食になります
+ロールキャベツ|主菜|豚肉,煮物,洋食|35|520|meat|N|合いびき肉 300g,キャベツ 8枚,玉ねぎ 1個,コンソメ 2個,トマト缶 1/2缶|キャベツの芯をそぎ落としてからレンジで2分温めると破れずに綺麗に巻けます
+豚肉とアスパラの肉巻き|主菜|豚肉,季節料理,和食|15|440|meat|Y|豚バラ薄切り 300g,アスパラガス 2束,醤油 大さじ2,みりん 大さじ2|巻き終わりを下にして焼き始めると途中で肉が剥がれず綺麗に焼けます
+豚と冬瓜のあんかけ煮|主菜|豚肉,煮物,季節料理,和食|25|400|meat|N|豚こま肉 200g,冬瓜 1/4個,生姜 1かけ,だしの素 小さじ2,醤油 大さじ2,片栗粉 大さじ1|冬瓜が透き通るまで煮てからとろみをつけると夏の疲れに優しい一皿になります
+焼き餃子|主菜|豚肉,中華|30|420|meat|Y|豚ひき肉 250g,キャベツ 4枚,ニラ 1/2束,餃子の皮 30枚,ごま油 大さじ1|焼く時はお湯を餃子の1/3の高さまで入れて蓋をし蒸し焼きにするとパリッと羽根ができます
+浜松餃子風|主菜|豚肉,郷土料理,中華|30|440|meat|Y|豚ひき肉 250g,キャベツ 5枚,もやし 1袋,餃子の皮 30枚,ごま油 大さじ1|円形に並べて焼き、真ん中に茹でたもやしをたっぷりと乗せるのが浜松スタイルです
+焼売（シュウマイ）|主菜|豚肉,蒸し料理,中華|25|420|meat|M|豚ひき肉 300g,玉ねぎ 1個,焼売の皮 24枚,片栗粉 大さじ2,醤油 大さじ1.5|蒸すときはフライパンにキャベツやクッキングシートを敷くとくっつきません
+豚の蒸ししゃぶ|主菜|豚肉,蒸し料理,和食|15|440|meat|M|豚しゃぶしゃぶ用 300g,もやし 1袋,キャベツ 4枚,料理酒 大さじ2,ポン酢 適量|野菜の上に豚肉を広げて酒を振り蓋をして5分蒸すだけで栄養満点です
+豚こまともやしの生姜炒め|主菜|豚肉,炒め物,和食|12|280|meat|S|豚こま肉 200g,もやし 1袋,醤油 大さじ2,みりん 大さじ1,生姜 1かけ|もやしを入れたあとは強火で手早く炒めると水っぽくならずシャキッと仕上がります
+豚こまとキャベツの味噌炒め|主菜|豚肉,炒め物,中華|15|420|meat|S|豚こま肉 220g,キャベツ 1/4個,ピーマン 2個,味噌 大さじ2,みりん 大さじ1|キャベツを強火で短時間炒めるとシャキシャキ食感が残り水っぽくなりません
+豚なすの味噌炒め|主菜|豚肉,炒め物,季節料理,和食|15|440|meat|S|豚バラ肉 200g,なす 4本,ピーマン 2個,味噌 大さじ2,砂糖 大さじ1,みりん 大さじ1|なすは皮に斜めの切れ目を入れ油を少し多めに絡めてから焼くと綺麗な紫になります
+ゴーヤチャンプルー|主菜|豚肉,卵,炒め物,郷土料理,季節料理,和食|15|420|meat|S|豚バラ肉 150g,ゴーヤ 1本,木綿豆腐 1丁,卵 2個,醤油 大さじ1.5,かつお節 1袋|沖縄の定番。ゴーヤはワタをしっかり取って塩砂糖を揉むと苦味がマイルドになります
+`;
 
-  {name:"もやしのナムル",category:"副菜",themes:["中華"],protein:"none",people:4,time:8,budget:80,mealSlot:["breakfast","lunch","dinner"],ingredients:"もやし 1袋\nごま油 大さじ1\n鶏ガラスープの素 小さじ1",steps:"もやしを耐熱ボウルに入れラップし600Wで2分半加熱する。\nザルで冷ましペーパーでぎゅっと水気を絞ってから、ごま油・鶏ガラスープの素・ごまを和える。",memo:"水気をしっかり絞ると時間が経っても味が薄まりません。"},
-  {name:"ほうれん草のごま和え",category:"副菜",themes:["和食"],protein:"none",people:4,time:10,budget:180,mealSlot:["breakfast","lunch","dinner","bento"],ingredients:"ほうれん草 1束\nごま 大さじ2\n醤油 大さじ1\n砂糖 小さじ2",steps:"塩少しを入れた湯でほうれん草を計1分茹で、冷水に取ってぎゅっと水気を絞る。\n3〜4cmに切って軽くもう一度絞り、すりごま・醤油・砂糖を混ぜたボウルで和える。",memo:"水気を2回絞るのが色鮮やかで水っぽくしないコツです。"},
-  {name:"キャベツのコールスロー",category:"副菜",themes:["洋食"],protein:"none",people:4,time:10,budget:160,mealSlot:["lunch","dinner"],ingredients:"キャベツ 1/4個\nコーン缶 1/2缶\nマヨネーズ 大さじ3\n酢 大さじ1",steps:"キャベツは千切りにし塩小さじ1/2を揉み込み10分置いてしっかり水気を絞る。\n水気を切ったコーンとキャベツ・マヨネーズ・酢・砂糖小さじ1を混ぜる。",memo:"塩もみ後の水気絞りをしっかりやると翌日もシャキッと美味しいままです。"},
-  {name:"じゃがいもの塩バター炒め",category:"副菜",themes:["洋食","和食"],protein:"none",people:4,time:15,budget:180,mealSlot:["lunch","dinner","bento"],ingredients:"じゃがいも 3個\nバター 15g\n塩 少々",steps:"じゃがいもは細切りにし水に5分さらして水気を切り、600Wで3分加熱する。\nフライパンにバターを溶かし中火で2分ずつ両面を焼き塩こしょうを振る。",memo:"先にレンジで火を通しておくと短時間でホクホク＆表面カリッと仕上がります。"},
+/* レシピ百科 Part2（鶏肉・卵・魚介・グラタン/ラザニア/ドリア・麺類・スパゲティ） */
+const CATALOG_PART2=`
+鶏むね肉の照り焼き|主菜|鶏肉,和食|15|380|meat|Y|鶏むね肉 500g,片栗粉 大さじ2,醤油 大さじ2,みりん 大さじ2,砂糖 大さじ1|そぎ切り＋片栗粉の効果で安いむね肉でも驚くほどしっとり柔らかくなります
+鶏もも肉の照り焼き|主菜|鶏肉,和食|20|520|meat|Y|鶏もも肉 500g,醤油 大さじ2,みりん 大さじ2,料理酒 大さじ2,砂糖 大さじ1|皮目から触らずこんがり焼いてからたれを絡めるとパリッと照りが出ます
+鶏の唐揚げ|主菜|鶏肉,揚げ物,和食|25|480|meat|A|鶏もも肉 500g,醤油 大さじ2.5,料理酒 大さじ1.5,生姜 1かけ,にんにく 1かけ,片栗粉 大さじ5|二度揚げ（最後30秒だけ強火）にすると冷めてもカリッとジューシーです
+鶏むね肉のから揚げ|主菜|鶏肉,揚げ物,和食|25|400|meat|A|鶏むね肉 500g,醤油 大さじ2,料理酒 大さじ1,マヨネーズ 大さじ1,片栗粉 大さじ5|下味にマヨネーズを少し混ぜるとパサつかずふんわり柔らかく揚がります
+チキン南蛮|主菜|鶏肉,卵,揚げ物,郷土料理,和食|25|540|meat|A|鶏もも肉 450g,卵 2個,玉ねぎ 1/4個,酢 大さじ2,醤油 大さじ2,砂糖 大さじ2,マヨネーズ 大さじ4|宮崎名物。揚げたてを甘酢にくぐらせ、ゆで卵マヨソースをたっぷりかけます
+とり天|主菜|鶏肉,揚げ物,郷土料理,和食|20|440|meat|A|鶏むね肉 450g,小麦粉 大さじ5,片栗粉 大さじ1,卵 1個,ポン酢 適量|大分名物。冷たい水で作った天ぷら衣で揚げ、からしポン酢でいただきます
+山賊焼き|主菜|鶏肉,揚げ物,郷土料理,和食|25|500|meat|A|鶏もも肉 500g,醤油 大さじ3,料理酒 大さじ2,にんにく 2かけ,生姜 1かけ,片栗粉 大さじ5|長野名物。にんにく醤油に漬けた一枚肉に片栗粉をつけて豪快に揚げます
+手羽先の甘辛唐揚げ|主菜|鶏肉,揚げ物,郷土料理,和食|25|460|meat|A|鶏手羽先 10本,醤油 大さじ2.5,みりん 大さじ2,砂糖 大さじ1.5,塩・こしょう 少々|名古屋名物。カリッと揚げて甘辛だれを絡め、黒こしょうを多めに振ります
+油淋鶏（ユーリンチー）|主菜|鶏肉,揚げ物,中華|25|480|meat|A|鶏もも肉 500g,長ねぎ 1本,醤油 大さじ2.5,酢 大さじ2,砂糖 大さじ1.5,ごま油 大さじ1,片栗粉 大さじ4|揚げたてのカリカリ鶏肉に刻み長ねぎたっぷりの甘酢だれをかけます
+チキンカツ|主菜|鶏肉,揚げ物,洋食|25|440|meat|A|鶏むね肉 450g,小麦粉 大さじ3,卵 1個,パン粉 適量,ソース 適量|むね肉を薄く開いて均等の厚さにすると火通りが早く柔らかく揚がります
+鶏ささみのチーズ大葉巻きフライ|主菜|鶏肉,揚げ物,洋食|20|460|meat|A|鶏ささみ 8本,スライスチーズ 4枚,大葉 8枚,パン粉 適量|開いたささみにチーズと大葉を挟み衣をつけてサクッと揚げます
+鶏むね肉のマヨポン炒め|主菜|鶏肉,炒め物,和食|15|380|meat|S|鶏むね肉 500g,マヨネーズ 大さじ2,ポン酢 大さじ3,片栗粉 大さじ2|油の代わりにマヨネーズで焼くとコクと柔らかさが同時に手に入ります
+鶏ちゃん焼き|主菜|鶏肉,炒め物,郷土料理,和食|15|420|meat|S|鶏もも肉 350g,キャベツ 1/3個,味噌 大さじ2.5,醤油 大さじ1,みりん 大さじ1.5,にんにく 1かけ|岐阜の郷土料理。味噌だれを揉み込んだ鶏肉をキャベツと鉄板風に炒めます
+筑前煮（がめ煮）|主菜|鶏肉,煮物,郷土料理,和食,季節料理|30|480|meat|N|鶏もも肉 300g,ごぼう 1本,れんこん 150g,にんじん 1本,こんにゃく 1枚,醤油 大さじ3,みりん 大さじ3,砂糖 大さじ1.5|福岡ではがめ煮と呼ばれます。ごま油で炒めて煮て一度冷ますと味が染みます
+治部煮|主菜|鶏肉,煮物,郷土料理,和食|20|460|meat|N|鶏もも肉 350g,しいたけ 4個,小松菜 1/2束,だしの素 小さじ2,醤油 大さじ2,みりん 大さじ2,小麦粉 大さじ2|金沢名物。鶏肉に小麦粉をまぶして煮ることでお肉がつるんと柔らかくなります
+手羽元のさっぱり煮|主菜|鶏肉,卵,煮物,和食|30|440|meat|N|鶏手羽元 8本,卵 4個,酢 大さじ4,醤油 大さじ4,砂糖 大さじ3|お酢を入れて煮込むことでお肉が骨からホロッと外れるほど柔らかくなります
+鶏肉と大根のうま煮|主菜|鶏肉,煮物,和食,季節料理|25|440|meat|N|鶏もも肉 300g,大根 1/3本,醤油 大さじ2.5,みりん 大さじ2,砂糖 大さじ1|大根を下ゆでまたはレンジ加熱してから煮ると短時間で中まで味が染みます
+鶏と冬瓜のあんかけ煮|主菜|鶏肉,煮物,季節料理,和食|25|400|meat|N|鶏ひき肉 200g,冬瓜 1/4個,だしの素 小さじ2,醤油 大さじ2,片栗粉 大さじ1|冬瓜は緑の皮を薄めにむいて煮ると綺麗な翡翠色に仕上がります
+鶏と白菜のクリーム煮|主菜|鶏肉,煮物,洋食,季節料理|20|460|meat|N|鶏もも肉 300g,白菜 1/4個,しめじ 1パック,バター 20g,小麦粉 大さじ2,コンソメ 1個|炒めた具材に小麦粉を絡めてから牛乳300mlを少しずつ足すとダマになりません
+クリームシチュー|主菜|鶏肉,煮物,洋食,季節料理|30|540|meat|N|鶏もも肉 350g,じゃがいも 3個,にんじん 1本,玉ねぎ 1個,シチュールウ 1/2箱|牛乳は最後に加えて沸騰させないよう弱火で温めると分離せず滑らかです
+チキンカレー|主菜|鶏肉,煮物,ご飯もの,洋食|30|520|meat|N|お米 2.5合,鶏もも肉 350g,玉ねぎ 1.5個,にんじん 1本,じゃがいも 2個,カレールウ 1/2箱|玉ねぎをしっかり炒めて甘みを出してから煮込むとお店のようなコクが出ます
+タンドリーチキン|主菜|鶏肉,洋食|25|480|meat|Y|鶏もも肉 500g,ヨーグルト 100g,ケチャップ 大さじ2,カレー粉 大さじ1.5,にんにく 1かけ|ヨーグルトとカレー粉に20分漬けて焼くとスパイシーで柔らかくなります
+鶏もも肉のトマト煮込み|主菜|鶏肉,煮物,洋食,季節料理|25|520|meat|N|鶏もも肉 400g,トマト缶 1缶,玉ねぎ 1個,しめじ 1パック,コンソメ 2個,にんにく 1かけ|鶏皮をパリッと焼いてからトマト缶で煮込むと酸味がまろやかになります
+ローストチキン風照り焼き|主菜|鶏肉,洋食,季節料理|25|540|meat|Y|鶏もも肉 2枚,醤油 大さじ2.5,みりん 大さじ2,はちみつ 大さじ1,にんにく 1かけ|冬のお祝いにも人気。皮にフォークで穴を開けてじっくり焼くと最高です
+棒々鶏（バンバンジー）|主菜|鶏肉,蒸し料理,中華|20|400|meat|M|鶏むね肉 450g,きゅうり 2本,すりごま 大さじ3,醤油 大さじ2,酢 大さじ1.5,砂糖 大さじ1.5,ごま油 大さじ1|ゆでた鶏むね肉はゆで汁の中でそのまま冷ますと驚くほどしっとり仕上がります
+よだれ鶏|主菜|鶏肉,蒸し料理,中華|20|400|meat|M|鶏むね肉 450g,長ねぎ 1/2本,醤油 大さじ2.5,酢 大さじ2,砂糖 大さじ1.5,ごま油 大さじ1,ラー油 適量|酒蒸しにした鶏肉に刻みねぎたっぷりの甘辛酢だれをかけます
+鶏むね肉のねぎ塩蒸し|主菜|鶏肉,蒸し料理,和食|15|380|meat|M|鶏むね肉 450g,長ねぎ 1本,料理酒 大さじ2,ごま油 大さじ1.5,鶏ガラスープの素 小さじ2|酒を振って5分蒸し、余熱でさらに5分置くのがパサつかないコツです
+しっとり鶏ハム|主菜|鶏肉,蒸し料理,洋食|25|360|meat|M|鶏むね肉 450g,砂糖 小さじ2,塩 小さじ1.5,塩・こしょう 少々|砂糖と塩を揉み込んでラップできつく巻き、沸騰湯に7分入れて放置します
+月見つくね|主菜|鶏肉,卵,季節料理,和食|20|440|meat|Y|鶏ひき肉 350g,長ねぎ 1/2本,卵 4個,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 大さじ1|お月見にもおすすめ。卵黄を絡めながら食べると絶品です
+鶏とカシューナッツの炒め|主菜|鶏肉,炒め物,中華|15|480|meat|S|鶏もも肉 300g,ピーマン 3個,玉ねぎ 1/2個,ナッツ 50g,醤油 大さじ2,オイスターソース 大さじ1|鶏肉に下味と片栗粉を揉み込んで炒めるとたれがツヤよく絡みます
+カオマンガイ風蒸し鶏ご飯|主菜|鶏肉,ご飯もの,蒸し料理,中華|25|440|meat|G|お米 2.5合,鶏もも肉 350g,長ねぎ 1/2本,生姜 1かけ,鶏ガラスープの素 小さじ2,醤油 大さじ2|研いだお米の上に鶏肉と生姜を乗せて一緒に炊くだけで専門店の味になります
+博多水炊き|主菜|鶏肉,鍋,郷土料理,和食|30|580|meat|P|鶏もも肉 400g,キャベツ 1/3個,豆腐 1丁,長ねぎ 1本,だしの素 小さじ2,ポン酢 適量|福岡の定番鍋。鶏肉をしっかり煮出したスープが決め手です
+きりたんぽ鍋|主菜|鶏肉,鍋,ご飯もの,郷土料理,季節料理,和食|30|620|meat|P|鶏もも肉 300g,ごぼう 1本,長ねぎ 2本,舞茸 1パック,お米 2合,醤油 大さじ3,だしの素 小さじ2|秋田名物。潰したご飯（市販きりたんぽ可）を最後にサッと煮ます
 
-  {name:"冷奴",category:"小鉢",themes:["和食"],protein:"soy",people:4,time:5,budget:100,mealSlot:["lunch","dinner"],ingredients:"豆腐 1丁\nかつお節 1袋\n醤油 適量",steps:"豆腐の表面の水気をペーパーで軽く拭き、食べやすい大きさに切る。\n冷やしたお皿に盛り付け、かつお節と醤油をかける。",memo:"水気を軽く拭いておくと醤油が薄まらず美味しくいただけます。"},
-  {name:"きゅうりとわかめの酢の物",category:"小鉢",themes:["和食"],protein:"none",people:4,time:10,budget:140,mealSlot:["dinner"],ingredients:"きゅうり 2本\n乾燥わかめ 大さじ1\n酢 大さじ3\n砂糖 大さじ2\n醤油 大さじ1",steps:"きゅうりは薄切りにし塩を揉み10分置いて水気を絞る。わかめも水で戻し水気を絞る。\n酢・砂糖・醤油を混ぜた三杯酢で具材を和え、冷蔵庫で5分冷やす。",memo:"きゅうりの塩もみと水気絞りをしっかり行うとパリッとした食感になります。"},
-  {name:"ちくわの磯辺焼き",category:"弁当",themes:["和食"],protein:"fish",people:4,time:10,budget:140,mealSlot:["bento"],ingredients:"ちくわ 4本\n青のり 小さじ2\n片栗粉 大さじ1\nマヨネーズ 大さじ1",steps:"ちくわは斜め切りにし、マヨネーズ・青のり・片栗粉・水大さじ1を混ぜた衣に絡める。\n油を薄くひいたフライパンで中火で両面1分半ずつカリッと焼く。",memo:"マヨネーズを衣に混ぜると冷めても柔らかくお弁当にぴったりです。"}
+だし巻き卵|主菜|卵,和食|10|180|egg|Y|卵 4個,だしの素 小さじ1,醤油 小さじ1,砂糖 小さじ1|卵焼き器を中火でよく温め、半熟のうちに手前へ巻きながら3回に分けて焼きます
+厚焼き玉子（甘め）|主菜|卵,和食|10|180|egg|Y|卵 4個,砂糖 大さじ2,塩 小さじ1/3,サラダ油 大さじ1|お弁当にも人気。砂糖が入るので2回目以降は弱火〜中火で丁寧に焼きます
+茶碗蒸し|副菜|卵,蒸し料理,鶏肉,魚介,郷土料理,和食|20|340|egg|M|卵 3個,鶏もも肉 100g,ちくわ 2本,しいたけ 2個,だしの素 小さじ2,醤油 小さじ2|卵1個に対しだし汁150mlが黄金比。弱火で蓋をずらして蒸すとスが入りません
+かに玉（甘酢あん）|主菜|卵,中華|15|280|egg|Y|卵 4個,カニカマ 1パック,長ねぎ 1/2本,ケチャップ 大さじ2,酢 大さじ2,砂糖 大さじ2,片栗粉 大さじ1|多めの油で卵を一気にふんわり焼いて、とろとろ甘酢あんをかけます
+にら玉|主菜|卵,炒め物,中華|10|200|egg|S|卵 4個,ニラ 1束,ごま油 大さじ1,鶏ガラスープの素 小さじ2,醤油 小さじ1|半熟卵にさっと炒めたニラを合わせると色鮮やかでシャキッとします
+トマトと卵の中華炒め|副菜|卵,炒め物,中華|10|240|egg|S|卵 4個,トマト 2個,ごま油 大さじ1,鶏ガラスープの素 小さじ1.5,砂糖 小さじ1|卵を半熟で一度取り出し、トマトを強火で30秒炒めてから戻し合わせます
+もやしと卵のあんかけ炒め|主菜|卵,炒め物,中華|10|180|egg|S|もやし 1袋,卵 3個,醤油 大さじ1.5,片栗粉 小さじ2|もやしは炒めすぎず1分で引き上げ、ツヤツヤ醤油あんをたっぷりかけます
+目玉焼きとウインナー|主菜|卵,豚肉,洋食|10|280|egg|Y|卵 4個,ウインナー 8本,サラダ油 小さじ1|切り込みを入れて焼いたウインナーの横で、少量の水を入れて蓋をし蒸し焼きにします
+スクランブルエッグとベーコン|主菜|卵,豚肉,洋食|10|260|egg|Y|卵 4個,ベーコン 4枚,バター 10g,塩 少々|強火にせず、半熟トロトロで火を止めると余熱で滑らかに仕上がります
+スペイン風オムレツ|副菜|卵,洋食|20|280|egg|Y|卵 4個,じゃがいも 2個,玉ねぎ 1/2個,ベーコン 3枚,塩・こしょう 少々|具材をレンジで柔らかくしてから卵液と混ぜ、弱火で両面じっくり焼きます
+キッシュ風チーズオムレツ|副菜|卵,洋食|20|320|egg|B|卵 4個,ほうれん草 1/2束,ベーコン 3枚,チーズ 50g,バター 10g|耐熱皿に具材と牛乳大さじ4を混ぜた卵液を流し、トースターで焼きます
+明石焼き風だし玉子焼き|副菜|卵,魚介,郷土料理,和食|20|300|egg|Y|卵 4個,たこ 100g,小麦粉 大さじ3,だしの素 小さじ2,長ねぎ 適量|兵庫名物。卵たっぷりの生地で焼き、温かい和風だしにつけていただきます
+キクラゲと卵の炒め物|主菜|卵,豚肉,炒め物,中華|15|380|meat|S|卵 3個,豚バラ肉 150g,きくらげ 15g,小松菜 1/2束,オイスターソース 大さじ1.5|卵を先に半熟炒めにして取り出しておくと見た目も綺麗な中華定番になります
+
+焼き鮭|主菜|魚介,和食|15|500|fish|Y|鮭切り身 4切れ|焼く前に表面の水気をしっかり拭くと臭みが消えて皮までパリッと焼けます
+さばの味噌煮|主菜|魚介,煮物,和食|20|500|fish|N|さば切り身 4切れ,料理酒 大さじ6,味噌 大さじ2,みりん 大さじ1,砂糖 大さじ1|熱湯で霜降りして臭みを取り、味噌は最後に加えて煮詰めると香り最高です
+さばの塩焼き|主菜|魚介,和食|15|440|fish|Y|さば切り身 4切れ,大根 1/4本|皮目に切り込みを入れて中火でこんがり焼き、大根おろしをたっぷり添えます
+ぶり大根|主菜|魚介,煮物,郷土料理,季節料理,和食|30|640|fish|N|ぶり切り身 4切れ,大根 1/3本,醤油 大さじ3,みりん 大さじ3,砂糖 大さじ2,生姜 1かけ|ぶりの霜降りと大根の下ゆでをしてから煮ると臭みなくお店の味になります
+ぶりの照り焼き|主菜|魚介,和食,季節料理|15|600|fish|Y|ぶり切り身 4切れ,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 大さじ1|薄く小麦粉を振ってから焼くとたれがしっかり絡み身がふっくらします
+たらのバタームニエル|主菜|魚介,洋食|15|520|fish|Y|たら切り身 4切れ,小麦粉 大さじ2,バター 20g,塩 少々|塩を振って10分置き出てきた水分を拭いてから小麦粉をまぶすのがコツです
+鮭のちゃんちゃん焼き|主菜|魚介,蒸し料理,郷土料理,季節料理,和食|20|580|fish|M|鮭切り身 4切れ,キャベツ 1/4個,玉ねぎ 1/2個,もやし 1/2袋,味噌 大さじ2.5,バター 20g|北海道名物。野菜の上に鮭を乗せ、味噌バターだれをかけて蒸し焼きにします
+鮭ときのこのホイル焼き|主菜|魚介,蒸し料理,季節料理,和食|20|540|fish|M|鮭切り身 4切れ,しめじ 1パック,玉ねぎ 1/2個,バター 20g,醤油 適量|ホイルに包んでフライパンで12分蒸し焼きにするので洗い物も少なく簡単です
+秋刀魚の塩焼き|主菜|魚介,季節料理,和食|15|480|fish|Y|さんま 4尾,大根 1/4本,塩 適量|焼き始める15分前に塩を振って出てきた水気を拭いてから焼くと身崩れしません
+いわしの梅煮|主菜|魚介,煮物,季節料理,和食|25|400|fish|N|いわし 4尾,梅干し 3個,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 大さじ2,生姜 1かけ|梅干しと生姜を一緒に煮ることで青魚の臭みが消えさっぱり食べられます
+かつおのたたき|主菜|魚介,郷土料理,季節料理,和食|10|620|fish|K|かつお刺身用 300g,玉ねぎ 1/2個,大葉 5枚,にんにく 1かけ,ポン酢 適量|高知の名物。スライス玉ねぎと大葉をたっぷり敷き、にんにくとポン酢でいただきます
+あじの南蛮漬け|主菜|魚介,揚げ物,季節料理,和食|25|480|fish|A|あじ 4尾,玉ねぎ 1/2個,にんじん 1/3本,酢 大さじ4,醤油 大さじ3,砂糖 大さじ2.5|カリッと揚げた魚を熱いうちに甘酢野菜に浸すと骨まで柔らかく味が染みます
+アジフライ|主菜|魚介,揚げ物,和食|25|520|fish|A|あじ開き 4枚,小麦粉 大さじ3,卵 1個,パン粉 適量,ソース 適量|水気を拭いて衣をつけ175℃でカラッと揚げるとサクサク食感になります
+白身魚フライ|主菜|魚介,揚げ物,洋食|20|500|fish|A|たら切り身 4切れ,小麦粉 大さじ3,卵 1個,パン粉 適量,マヨネーズ 大さじ3|パン粉を細かく潰してからつけると軽い食感のサクサクフィッシュフライになります
+カキフライ|主菜|魚介,揚げ物,季節料理,洋食|25|680|fish|A|かき（加熱用） 250g,小麦粉 大さじ3,卵 1個,パン粉 適量,ソース 適量|片栗粉を揉み込んで水洗いすると汚れと臭みが取れ、水気を拭いて揚げます
+エビフライ|主菜|魚介,揚げ物,洋食|25|680|fish|A|えび 12尾,小麦粉 大さじ3,卵 1個,パン粉 適量,マヨネーズ 大さじ3|腹側に数か所切り込みを入れて背を軽く伸ばすとまっすぐ綺麗に揚がります
+エビチリ|主菜|魚介,炒め物,中華|20|640|fish|S|えび 250g,長ねぎ 1本,ケチャップ 大さじ3,鶏ガラスープの素 小さじ1,片栗粉 大さじ1.5,豆板醤 小さじ1/2|えびは片栗粉と塩で洗って臭みを抜き、最後に水溶き片栗粉でツヤよく絡めます
+エビマヨ|主菜|魚介,揚げ物,中華|20|640|fish|A|えび 250g,マヨネーズ 大さじ4,ケチャップ 小さじ2,砂糖 小さじ2,片栗粉 大さじ3|揚げ焼きにしたえびを温かいうちに混ぜたマヨソースに絡めるとお店の味です
+あさりの酒蒸し|副菜|魚介,蒸し料理,和食|10|420|fish|M|あさり 300g,料理酒 大さじ4,バター 10g,長ねぎ 1/3本|砂抜きしたあさりに酒を振って蓋をし中火にかけ、口が開いたらバターを加えます
+白身魚のアクアパッツァ|主菜|魚介,蒸し料理,洋食|20|620|fish|M|たら切り身 4切れ,あさり 150g,ミニトマト 10個,オリーブオイル 大さじ2,にんにく 1かけ|フライパンで魚を焼き、あさりとミニトマトと水100mlを入れて蓋をして蒸し煮にします
+牡蠣とほうれん草のバター炒め|主菜|魚介,炒め物,季節料理,洋食|15|620|fish|S|かき（加熱用） 200g,ほうれん草 1束,バター 20g,醤油 大さじ1.5,小麦粉 大さじ1.5|牡蠣に薄く小麦粉をまぶして焼くと縮みにくく、旨みとバター醤油が絡みます
+いかと大根の煮物|主菜|魚介,煮物,和食|25|480|fish|N|いか 2杯,大根 1/3本,醤油 大さじ3,みりん 大さじ2,砂糖 大さじ1.5|いかは3分だけ先に煮て一度取り出し、大根を煮てから戻すと固くなりません
+いかめし風炊き込み|主食|魚介,ご飯もの,郷土料理,和食|30|540|fish|G|お米 2合,いか 2杯,醤油 大さじ3,みりん 大さじ2,砂糖 大さじ2|北海道名物の味をご飯と一緒に炊飯器で炊き込むと簡単に楽しめます
+ほたてとアスパラのバター炒め|主菜|魚介,炒め物,季節料理,洋食|12|620|fish|S|ほたて 200g,アスパラガス 1束,バター 15g,醤油 大さじ1.5|ほたては強火で片面1分ずつさっと焼くことでプリッとジューシーに仕上がります
+
+チキングラタン|主菜|グラタン・ドリア,鶏肉,洋食|25|480|meat|B|鶏もも肉 250g,マカロニ 120g,玉ねぎ 1個,小麦粉 大さじ3,バター 30g,チーズ 80g,コンソメ 1個|牛乳400mlを少しずつ加えてダマを防ぎ、表面がこんがりするまで焼きます
+エビマカロニグラタン|主菜|グラタン・ドリア,魚介,洋食|25|560|fish|B|えび 200g,マカロニ 120g,玉ねぎ 1個,しめじ 1パック,小麦粉 大さじ3,バター 30g,チーズ 80g|えびは塩水で洗って臭みを取り、焼き色がつくまでトースターで10分焼きます
+ミートソースグラタン|主菜|グラタン・ドリア,牛肉,豚肉,洋食|25|520|meat|B|合いびき肉 250g,マカロニ 120g,玉ねぎ 1個,ケチャップ 大さじ4,ソース 大さじ2,チーズ 80g|挽肉とケチャップで作ったミートソースを茹でたマカロニに乗せてチーズ焼きにします
+かぼちゃのクリームグラタン|主菜|グラタン・ドリア,鶏肉,季節料理,洋食|25|460|meat|B|鶏もも肉 200g,かぼちゃ 1/4個,玉ねぎ 1/2個,バター 25g,小麦粉 大さじ2.5,チーズ 80g|かぼちゃはレンジで3分加熱して甘みを出してからソースと合わせます
+じゃがいもとベーコンのグラタン|主菜|グラタン・ドリア,豚肉,洋食|25|420|meat|B|じゃがいも 4個,ベーコン 4枚,玉ねぎ 1/2個,バター 20g,小麦粉 大さじ2,チーズ 80g|薄切りじゃがいもをレンジで温めてから並べて焼くとホクホク絶品です
+ツナとコーンのグラタン|主菜|グラタン・ドリア,魚介,洋食|20|400|fish|B|ツナ缶 2缶,コーン缶 1/2缶,マカロニ 120g,小麦粉 大さじ2.5,バター 25g,チーズ 80g|包丁いらずで作れる手軽さ。ツナの旨みがホワイトソースによく合います
+サーモンとほうれん草のグラタン|主菜|グラタン・ドリア,魚介,洋食|25|580|fish|B|鮭切り身 3切れ,ほうれん草 1束,マカロニ 100g,バター 25g,小麦粉 大さじ2.5,チーズ 80g|鮭の塩気とほうれん草の緑が映えるごちそうグラタンです
+王道ミートラザニア|主菜|グラタン・ドリア,牛肉,豚肉,洋食|30|620|meat|B|合いびき肉 300g,ラザニアシート 6枚,トマト缶 1缶,玉ねぎ 1個,小麦粉 大さじ2,バター 25g,チーズ 100g|ミートソースとホワイトソースを交互に重ねて焼くと本格イタリアンになります
+餃子の皮で簡単ラザニア|主菜|グラタン・ドリア,牛肉,豚肉,洋食|20|480|meat|B|合いびき肉 250g,餃子の皮 20枚,トマト缶 1缶,玉ねぎ 1/2個,チーズ 80g|ラザニアシートの代わりに餃子の皮を使うと下ゆで不要でモチモチになります
+ナスとミートの重ね焼きラザニア風|主菜|グラタン・ドリア,豚肉,季節料理,洋食|25|480|meat|B|合いびき肉 250g,なす 4本,トマト缶 1缶,チーズ 80g,オリーブオイル 大さじ2|薄切りのなすを焼いてソースと交互に重ねるとヘルシーでジューシーです
+シーフードドリア|主食|グラタン・ドリア,ご飯もの,魚介,洋食|25|560|fish|B|お米 2合,えび 150g,いか 100g,玉ねぎ 1/2個,バター 30g,小麦粉 大さじ2.5,チーズ 80g|ご飯にバターと塩こしょうを混ぜたバターライスを敷いてホワイトソースを乗せます
+チキンドリア|主食|グラタン・ドリア,ご飯もの,鶏肉,洋食|25|460|meat|B|お米 2合,鶏もも肉 200g,玉ねぎ 1個,ケチャップ 大さじ3,バター 25g,小麦粉 大さじ2.5,チーズ 80g|ケチャップライスの上にホワイトソースとチーズを乗せて焼くと大人気です
+ミートドリア|主食|グラタン・ドリア,ご飯もの,牛肉,豚肉,洋食|25|500|meat|B|お米 2合,合いびき肉 250g,玉ねぎ 1個,トマト缶 1/2缶,バター 15g,チーズ 80g|バターライスの上にミートソースとチーズを乗せてこんがり焼き上げます
+カレードリア|主食|グラタン・ドリア,ご飯もの,豚肉,卵,洋食|20|420|meat|B|お米 2合,合いびき肉 200g,玉ねぎ 1/2個,カレールウ 2かけ,卵 2個,チーズ 80g|残りカレーでも作れる絶品ドリア。真ん中に卵を落として焼くとまろやかです
+明太クリームドリア|主食|グラタン・ドリア,ご飯もの,魚介,洋食|20|540|fish|B|お米 2合,明太子 2腹,しめじ 1パック,バター 25g,小麦粉 大さじ2,チーズ 80g|ほぐした明太子を仕上げにホワイトソースへ混ぜるとプチプチ食感が活きます
+
+素うどん|主食|麺類,和食|10|200|none|R|うどん 4玉,長ねぎ 1/2本,だしの素 小さじ2,醤油 大さじ2,みりん 大さじ2|つゆを沸かし茹でたうどんにかけ、刻みねぎをたっぷり乗せます
+きつねうどん|主食|麺類,和食|12|300|soy|R|うどん 4玉,油揚げ 4枚,長ねぎ 1/2本,だしの素 小さじ2,醤油 大さじ2|油揚げを甘辛く煮て乗せるとお揚げの汁がうどんに染みて絶品です
+焼うどん|主食|麺類,豚肉,和食|15|340|meat|R|うどん 4玉,豚こま肉 120g,キャベツ 3枚,醤油 大さじ2,サラダ油 大さじ1|うどんは事前にレンジで1分半温めてから炒めるとほぐれやすいです
+山梨ほうとう|主食|麺類,鍋,郷土料理,季節料理,和食|25|440|none|P|ほうとう麺 4玉,かぼちゃ 1/4個,大根 1/6本,にんじん 1/2本,長ねぎ 1本,味噌 大さじ4,だしの素 小さじ2|山梨の郷土料理。かぼちゃが煮崩れて汁にとろみがつくまで煮込むのが特徴です
+名古屋味噌煮込みうどん|主食|麺類,鶏肉,卵,鍋,郷土料理,季節料理,和食|20|460|meat|P|うどん 4玉,鶏もも肉 200g,長ねぎ 1本,油揚げ 2枚,卵 4個,味噌 大さじ4,だしの素 小さじ2|濃いめの味噌スープで具材とうどんをぐつぐつ煮込み、最後に卵を落とします
+香川しっぽくうどん|主食|麺類,鶏肉,郷土料理,季節料理,和食|20|400|meat|J|うどん 4玉,鶏もも肉 150g,大根 1/6本,にんじん 1/2本,里芋 3個,油揚げ 2枚,醤油 大さじ2|根菜類と鶏肉をたっぷり煮込んだ具だくさんの冬の讃岐うどんです
+年越しそば（天ぷらそば）|主食|麺類,魚介,揚げ物,季節料理,和食|20|520|fish|R|そば 4束,えび 4尾,長ねぎ 1/2本,めんつゆ 適量|大晦日の定番。麺を茹でている間にえびの天ぷらを揚げると熱々が食べられます
+そうめん|主食|麺類,季節料理,和食|10|220|none|R|そうめん 400g,めんつゆ 適量,長ねぎ 1/2本,生姜 1かけ|たっぷりのお湯で茹でて冷水でしっかりもみ洗いするとコシが出ます
+醤油ラーメン|主食|麺類,豚肉,卵,中華|15|380|meat|R|中華麺 4玉,豚バラ肉 150g,もやし 1袋,卵 2個,長ねぎ 1/2本,醤油 大さじ3,鶏ガラスープの素 大さじ1|スープに少しごま油とにんにくを加えるとお店のような香りになります
+味噌ラーメン|主食|麺類,豚肉,中華,郷土料理|15|420|meat|R|中華麺 4玉,豚ひき肉 150g,もやし 1袋,コーン缶 1/2缶,味噌 大さじ4,鶏ガラスープの素 大さじ1,バター 15g|ひき肉ともやしを炒めた鍋にスープを注いで味噌を溶くと札幌風のコクが出ます
+長崎ちゃんぽん|主食|麺類,豚肉,魚介,郷土料理,中華|20|540|meat|R|ちゃんぽん麺 4玉,豚こま肉 150g,えび 8尾,キャベツ 4枚,もやし 1袋,鶏ガラスープの素 大さじ1.5,牛乳 150ml|具材を炒めてから鶏ガラスープと牛乳を加えて麺を一緒に煮込むのが本場風です
+長崎皿うどん|主食|麺類,豚肉,魚介,郷土料理,中華|20|520|meat|S|皿うどん揚げ麺 4食分,豚こま肉 150g,えび 8尾,キャベツ 4枚,もやし 1袋,鶏ガラスープの素 大さじ1,片栗粉 大さじ2|たっぷりの野菜と魚介のあんかけを作り、食べる直前にパリパリ麺にかけます
+冷やし中華|主食|麺類,卵,豚肉,季節料理,中華|15|420|meat|R|中華麺 4玉,きゅうり 2本,トマト 2個,ハム 6枚,卵 3個,醤油 大さじ3,酢 大さじ3,砂糖 大さじ2|茹でて冷水でしっかり締めた麺に、錦糸卵ときゅうり・ハム・トマトを彩りよく乗せます
+ソース焼きそば|主食|麺類,豚肉,和食|15|340|meat|R|焼きそば麺 4玉,豚バラ肉 120g,キャベツ 3枚,もやし 1袋,焼きそばソース 適量|麺は炒める前に少量の水か酒を振ってレンジで1分温めるとモチモチにほぐれます
+
+ナポリタン|主食|スパゲティ,豚肉,洋食|20|400|meat|R|パスタ 360g,ウインナー 6本,玉ねぎ 1個,ピーマン 2個,ケチャップ 大さじ6|具材を寄せ、空いた場所でケチャップを30秒炒めて酸味を飛ばすのが絶品のコツです
+ミートソーススパゲティ|主食|スパゲティ,牛肉,豚肉,洋食|25|480|meat|R|パスタ 360g,合いびき肉 280g,玉ねぎ 1個,トマト缶 1缶,ケチャップ 大さじ3,コンソメ 1個|ひき肉はすぐ混ぜず焼き色をつけてからほぐすと肉感たっぷりのソースになります
+カルボナーラ|主食|スパゲティ,豚肉,卵,洋食|15|440|egg|R|パスタ 360g,ベーコン 5枚,卵 3個,チーズ 50g,塩・こしょう 少々|卵とチーズのソースは火を止めたフライパンに加えて余熱で絡めるとダマになりません
+ペペロンチーノ|主食|スパゲティ,豚肉,洋食|15|320|meat|R|パスタ 360g,ベーコン 4枚,にんにく 3かけ,オリーブオイル 大さじ4,唐辛子 1本|弱火でじっくりにんにくの香りを出し、パスタの茹で汁とよく混ぜて乳化させます
+和風きのこバター醤油パスタ|主食|スパゲティ,豚肉,和食|18|380|meat|R|パスタ 360g,しめじ 1パック,えのき 1パック,ベーコン 4枚,醤油 大さじ2,バター 20g|きのこをこんがり焼いてからバターと醤油を絡めると香り豊かな和風パスタになります
+明太子（たらこ）スパゲティ|主食|スパゲティ,魚介,和食|15|520|fish|R|パスタ 360g,明太子 2腹,バター 30g,焼き海苔 2枚,大葉 4枚|ボウルにほぐした明太子とバター・茹で汁を混ぜ、熱いパスタを和えるだけです
+ツナと大根おろしの和風パスタ|主食|スパゲティ,魚介,和食|15|380|fish|R|パスタ 360g,ツナ缶 2缶,大根 1/4本,大葉 6枚,めんつゆ 大さじ4|さっぱり食べられる和風パスタ。食べる直前に大根おろしと刻み大葉を乗せます
+あさりのボンゴレビアンコ|主食|スパゲティ,魚介,洋食|15|520|fish|R|パスタ 360g,あさり 300g,にんにく 2かけ,オリーブオイル 大さじ3,料理酒 大さじ4|あさりを酒蒸しにした旨みたっぷりの煮汁をパスタに吸わせるのがコツです
+鮭とほうれん草のクリームパスタ|主食|スパゲティ,魚介,洋食|20|560|fish|R|パスタ 360g,鮭切り身 3切れ,ほうれん草 1束,バター 20g,小麦粉 大さじ2,コンソメ 1個|ほぐした鮭と牛乳300mlで作る濃厚クリームが麺によく絡みます
+ナスとベーコンのトマトパスタ|主食|スパゲティ,豚肉,季節料理,洋食|20|440|meat|R|パスタ 360g,なす 3本,ベーコン 4枚,トマト缶 1缶,にんにく 1かけ,オリーブオイル 大さじ3|なすにオリーブオイルを吸わせてから焼くとトロトロになりトマトとよく合います
+鶏肉とキャベツの和風パスタ|主食|スパゲティ,鶏肉,季節料理,和食|18|420|meat|R|パスタ 360g,鶏もも肉 200g,キャベツ 4枚,醤油 大さじ2.5,にんにく 1かけ|パスタが茹で上がる1分前にキャベツも同じ鍋で一緒に茹でると時短＆シャキシャキです
+`;
+
+/* レシピ百科 Part3（汁・スープ・鍋・副菜・小鉢・郷土料理＆季節料理） */
+const CATALOG_PART3=`
+わかめと豆腐の味噌汁|汁物|汁・スープ,和食|10|120|soy|J|豆腐 1/2丁,乾燥わかめ 大さじ1,だしの素 小さじ2,味噌 大さじ4|豆腐を煮すぎないことと、味噌を入れたあとに沸騰させないのが秘訣です
+もやしとねぎの味噌汁|汁物|汁・スープ,和食|10|100|none|J|もやし 1/2袋,長ねぎ 1/3本,だしの素 小さじ2,味噌 大さじ3|もやしはシャキッと感を残すため2分ほど煮て味噌を溶きます
+大根と油揚げの味噌汁|汁物|汁・スープ,和食|15|130|soy|J|大根 1/6本,油揚げ 1枚,だしの素 小さじ2,味噌 大さじ4|大根を薄いいちょう切りにして水から煮ると甘みが出ます
+じゃがいもと玉ねぎの味噌汁|汁物|汁・スープ,和食|15|140|none|J|じゃがいも 2個,玉ねぎ 1/2個,だしの素 小さじ2,味噌 大さじ4|甘みのある具材なので赤味噌でも合わせ味噌でもほっとする味になります
+あさりの味噌汁|汁物|汁・スープ,魚介,季節料理,和食|15|320|fish|J|あさり 200g,長ねぎ 1/3本,味噌 大さじ3.5|あさりは水から火にかけて口が開いたらアクを取り、だし無しで味噌を溶きます
+具だくさん豚汁|汁物|汁・スープ,豚肉,季節料理,和食|20|300|meat|J|豚こま肉 100g,大根 1/6本,にんじん 1/2本,ごぼう 1/2本,味噌 大さじ4|具材をごま油で炒めてから煮ることで、豚肉と野菜の旨みが汁に溶け出します
+けんちん汁|汁物|汁・スープ,郷土料理,季節料理,和食|20|240|soy|J|大根 1/6本,にんじん 1/2本,ごぼう 1/2本,木綿豆腐 1丁,醤油 大さじ2.5,だしの素 小さじ2|豆腐をちぎって具材と一緒にごま油で炒めてから醤油味で煮る精進由来の汁物です
+のっぺい汁|汁物|汁・スープ,鶏肉,郷土料理,季節料理,和食|20|280|meat|J|鶏もも肉 100g,里芋 3個,大根 1/6本,にんじん 1/3本,醤油 大さじ2,片栗粉 大さじ1|新潟等の郷土料理。とろみをつけた温かい汁で冬でも冷めにくいのが特徴です
+せんべい汁|汁物|汁・スープ,鶏肉,郷土料理,季節料理,和食|20|340|meat|J|鶏もも肉 150g,ごぼう 1/2本,にんじん 1/3本,長ねぎ 1本,南部せんべい 4枚,醤油 大さじ2.5|青森八戸名物。汁用のせんべいを割り入れてモチモチ食感になるまで煮込みます
+だご汁|汁物|汁・スープ,豚肉,郷土料理,和食|25|320|meat|J|豚こま肉 100g,大根 1/6本,にんじん 1/3本,小麦粉 100g,味噌 大さじ3,だしの素 小さじ2|熊本名物。水で練った小麦粉を平たくちぎって落とし入れ味噌仕立てにします
+肉吸い|汁物|汁・スープ,牛肉,郷土料理,和食|15|420|meat|J|牛切り落とし 200g,木綿豆腐 1丁,長ねぎ 1本,だしの素 小さじ2,醤油 大さじ2,みりん 大さじ2|大阪名物。肉うどんのうどん抜きで、牛肉とたっぷりのねぎを澄んだだしで味わいます
+冷や汁|汁物|汁・スープ,魚介,郷土料理,季節料理,和食|15|320|fish|K|きゅうり 2本,木綿豆腐 1丁,大葉 5枚,味噌 大さじ3,すりごま 大さじ3,だしの素 小さじ2|宮崎の郷土料理。冷たい味噌だしに崩した豆腐ときゅうりを入れ、ご飯にかけても絶品です
+お雑煮|汁物|汁・スープ,鶏肉,季節料理,和食|20|380|meat|J|切り餅 4個,鶏もも肉 120g,小松菜 1/2束,にんじん 1/3本,だしの素 小さじ2,醤油 大さじ2|お正月の定番。お餅はトースターで焼いてから温かいお澄ましに入れると香ばしいです
+はまぐりのお吸い物|汁物|汁・スープ,魚介,季節料理,和食|10|460|fish|J|はまぐり 8個,三つ葉 1/2束,料理酒 大さじ2,塩 小さじ1/2,醤油 小さじ1|ひな祭り等の祝い膳。水からはまぐりを煮て、口が開いたら酒と塩・醤油で澄んだ味にします
+わかめの中華スープ|汁物|汁・スープ,中華|5|80|none|J|乾燥わかめ 大さじ1,長ねぎ 1/3本,鶏ガラスープの素 小さじ3|わかめは湯に入れると大きく膨らむため入れすぎないのがちょうど良いコツです
+玉ねぎと卵の中華スープ|汁物|汁・スープ,卵,中華|10|140|egg|J|玉ねぎ 1/2個,卵 2個,鶏ガラスープの素 小さじ4|スープが沸騰した状態で溶き卵を流し、5秒待ってから大きく一混ぜすると綺麗です
+もやしとニラのかき玉スープ|汁物|汁・スープ,卵,中華|10|140|egg|J|もやし 1/2袋,ニラ 1/3束,卵 2個,鶏ガラスープの素 小さじ4|ごま油を最後に数滴垂らすと中華の香りが一気に立ちます
+サンラータンスープ|汁物|汁・スープ,卵,豚肉,中華|15|260|meat|J|豚こま肉 80g,豆腐 1/2丁,しめじ 1/2パック,卵 2個,酢 大さじ3,醤油 大さじ2,片栗粉 大さじ1|とろみをつけて卵を流し、仕上げにお酢とラー油を加えると酸味と辛味が引き立ちます
+キャベツとベーコンのコンソメスープ|汁物|汁・スープ,洋食|15|180|none|J|キャベツ 3枚,ベーコン 2枚,固形コンソメ 2個|具材を油で軽く炒めてから煮ることでベーコンのコクと野菜の甘みが出ます
+ミネストローネ|汁物|汁・スープ,洋食|20|300|none|J|トマト缶 1缶,玉ねぎ 1個,にんじん 1/2本,じゃがいも 2個,ベーコン 3枚,コンソメ 2個|トマトの酸味が和らぐまで弱火で10分ほど煮ると野菜の甘みたっぷりのスープになります
+かぼちゃのポタージュ|汁物|汁・スープ,季節料理,洋食|20|260|none|N|かぼちゃ 1/4個,玉ねぎ 1/2個,バター 15g,コンソメ 1個|柔らかくなったかぼちゃをフォーク等で潰し牛乳300mlを混ぜるとミキサー無しで作れます
+クラムチャウダー|汁物|汁・スープ,魚介,季節料理,洋食|20|380|fish|N|あさり水煮 1缶,じゃがいも 2個,玉ねぎ 1/2個,ベーコン 2枚,バター 15g,小麦粉 大さじ2,コンソメ 1個|具材に小麦粉を絡めてから牛乳300mlとあさりの缶汁を少しずつ足すと濃厚になります
+新玉ねぎの丸ごとコンソメスープ|汁物|汁・スープ,季節料理,洋食|25|220|none|N|玉ねぎ 4個,ベーコン 3枚,コンソメ 2個,バター 10g|春の新玉ねぎを十字に切り込みを入れて煮込むとトロトロの甘さになります
+
+寄せ鍋|主菜|鍋,鶏肉,魚介,季節料理,和食|20|600|fish|P|鶏もも肉 200g,鮭切り身 2切れ,たら切り身 2切れ,白菜 1/4個,豆腐 1丁,だしの素 小さじ2,醤油 大さじ3|お肉と魚介の両方から旨みが出る冬の王道鍋。締めは雑炊やうどんが最高です
+おでん|主菜|鍋,煮物,卵,季節料理,和食|40|540|egg|N|大根 1/2本,卵 4個,こんにゃく 1枚,ちくわ 4本,厚揚げ 2枚,だしの素 大さじ1,醤油 大さじ3,みりん 大さじ3|大根を下ゆでし、練り物は最後に入れて煮すぎないのがおでんを美味しくするコツです
+たらちり鍋|主菜|鍋,魚介,季節料理,和食|20|540|fish|P|たら切り身 4切れ,豆腐 1丁,白菜 1/4個,長ねぎ 1本,だしの素 小さじ2,ポン酢 適量|たらに軽く塩を振って10分置き湯通ししてから鍋に入れると臭みなく上品に仕上がります
+石狩鍋|主菜|鍋,魚介,郷土料理,季節料理,和食|20|600|fish|P|鮭切り身 4切れ,白菜 1/4個,じゃがいも 2個,玉ねぎ 1個,味噌 大さじ4,バター 20g|北海道名物。味噌仕立てのスープに鮭と野菜を入れ、仕上げにバターを落とします
+かきの土手鍋|主菜|鍋,魚介,郷土料理,季節料理,和食|20|680|fish|P|かき（加熱用） 300g,豆腐 1丁,白菜 1/4個,長ねぎ 1本,味噌 大さじ4,砂糖 大さじ1.5,みりん 大さじ2|広島名物。鍋のフチに甘めの味噌を塗りつけ、少しずつスープに溶かしながらいただきます
+キムチ鍋|主菜|鍋,豚肉,季節料理,中華|20|480|meat|P|豚バラ肉 300g,白菜キムチ 200g,豆腐 1丁,もやし 1袋,ニラ 1束,味噌 大さじ2,鶏ガラスープの素 大さじ1|豚肉とキムチを少しごま油で炒めてから水とスープを加えるとコクが倍増します
+豆乳ごま鍋|主菜|鍋,豚肉,季節料理,和食|20|500|meat|P|豚しゃぶしゃぶ用 300g,白菜 1/4個,水菜 1束,豆腐 1丁,だしの素 小さじ2,すりごま 大さじ3,味噌 大さじ2|無調整豆乳400mlは最後に入れて沸騰させないよう弱火で温めると分離しません
+
+もやしのナムル|副菜|中華|8|80|none|K|もやし 1袋,ごま油 大さじ1,鶏ガラスープの素 小さじ1,ごま 大さじ1|レンジ加熱後ペーパーでぎゅっと水気を絞ると時間が経っても水っぽくなりません
+ほうれん草のごま和え|副菜|和食|10|180|none|K|ほうれん草 1束,ごま 大さじ2,醤油 大さじ1,砂糖 小さじ2|短時間1分で茹でて冷水に取り、2回しっかり水気を絞るのが色鮮やかにするコツです
+菜の花のからし和え|副菜|季節料理,和食|10|220|none|K|菜の花 1束,醤油 大さじ1.5,だしの素 小さじ1/2,からし 小さじ1|春の定番。茎から先に1分茹で冷水で冷まし水気を絞って和えます
+きんぴらごぼう|副菜|煮物,和食|20|200|none|S|ごぼう 1本,にんじん 1/2本,醤油 大さじ1.5,みりん 大さじ1.5,ごま油 大さじ1|具材を細めに揃えて切ると火の通りが均一になり味がよく絡みます
+かぼちゃの煮物|副菜|煮物,季節料理,和食|20|180|none|N|かぼちゃ 1/4個,醤油 大さじ1.5,みりん 大さじ1.5,砂糖 大さじ1|皮を下にして重ならないように並べ、途中で箸で触らないと煮崩れません
+かぼちゃのいとこ煮|副菜|煮物,季節料理,和食|25|240|none|N|かぼちゃ 1/4個,ゆであずき缶 1/2缶,醤油 小さじ2,塩 少々|冬至の伝統料理。柔らかく煮たかぼちゃにゆであずきを乗せてひと煮立ちさせます
+ゆず味噌の風呂ふき大根|副菜|煮物,季節料理,和食|30|200|none|N|大根 1/3本,味噌 大さじ2,砂糖 大さじ1.5,みりん 大さじ1,ゆず 1/2個|大根は輪切りにして十字に隠し包丁を入れると中まで味が染み込みます
+里芋の煮っころがし|副菜|煮物,季節料理,和食|25|220|none|N|里芋 300g,醤油 大さじ2,みりん 大さじ2,砂糖 大さじ1.5|塩で揉んでぬめりを洗ってから煮るとツヤよく美味しく仕上がります
+若竹煮|副菜|煮物,季節料理,和食|20|280|none|N|ゆでたけのこ 150g,乾燥わかめ 大さじ1.5,だしの素 小さじ2,醤油 大さじ1.5,みりん 大さじ1.5|春の味覚。たけのこを先にだしで煮含め、わかめは火を止める直前に入れます
+夏野菜の揚げ浸し|副菜|揚げ物,季節料理,和食|20|260|none|A|なす 3本,ピーマン 3個,かぼちゃ 1/8個,めんつゆ 大さじ4,生姜 1かけ|素揚げ（または多めの油で揚げ焼き）にして熱いうちに薄めためんつゆに浸します
+ラタトゥイユ|副菜|煮物,季節料理,洋食|25|300|none|N|なす 2本,ズッキーニ 1本,パプリカ 1個,玉ねぎ 1個,トマト缶 1缶,オリーブオイル 大さじ2|夏野菜をオリーブオイルでしっかり炒めてからトマト缶で水なし煮込みにします
+さつまいもの甘露煮|副菜|煮物,季節料理,和食|20|200|none|N|さつまいも 1本,砂糖 大さじ3,みりん 大さじ2,塩 少々|輪切りにして水にさらしたあと弱火でコトコト煮るとおやつにもお弁当にも最高です
+じゃがいもの塩バター炒め|副菜|炒め物,洋食,和食|15|180|none|S|じゃがいも 3個,バター 15g,塩 少々|先にレンジで3分加熱してからバターで焼くとホクホク＆表面カリッとします
+キャベツのコールスロー|副菜|洋食|10|160|none|K|キャベツ 1/4個,コーン缶 1/2缶,マヨネーズ 大さじ3,酢 大さじ1|塩もみ後の水気絞りをしっかりやると翌日もシャキッと美味しいままです
+ポテトサラダ|副菜|卵,洋食|20|240|egg|K|じゃがいも 3個,きゅうり 1/2本,ハム 4枚,マヨネーズ 大さじ4|熱いうちにじゃがいもを潰して酢を少し混ぜると下味がしっかり入ります
+いももち|副菜|郷土料理,和食|15|180|none|Y|じゃがいも 3個,片栗粉 大さじ4,バター 15g,醤油 大さじ1.5,砂糖 大さじ1|北海道の郷土おやつ・おかず。潰した芋に片栗粉を混ぜて焼き甘辛だれを絡めます
+お好み焼き|主菜|豚肉,卵,郷土料理,和食|20|360|meat|Y|豚バラ肉 150g,キャベツ 1/4個,卵 2個,小麦粉 100g,だしの素 小さじ1,ソース 適量|生地は混ぜすぎず空気を含ませるようにさっくり混ぜるとお店のようにふわふわです
+冷奴|小鉢|和食|5|100|soy|K|豆腐 1丁,かつお節 1袋,醤油 適量|表面の水気をペーパーで軽く拭いておくと醤油の味がぼやけません
+きゅうりとわかめの酢の物|小鉢|和食|10|140|none|K|きゅうり 2本,乾燥わかめ 大さじ1,酢 大さじ3,砂糖 大さじ2,醤油 大さじ1|きゅうりの塩もみと水気絞りをしっかり行うとパリッと味が決まります
+ブロッコリーのおかか和え|小鉢|和食|10|180|none|K|ブロッコリー 1株,かつお節 1袋,醤油 小さじ2|レンジまたは塩ゆでのあと水気をよく切って和えます
+黒豆の煮物風|小鉢|煮物,季節料理,和食|20|240|soy|N|蒸し黒豆 1袋,砂糖 大さじ2,醤油 小さじ1|市販の蒸し黒豆を使えばおせちの黒豆も10分でツヤツヤに煮上がります
+ちくわの磯辺焼き|副菜|魚介,弁当,和食|10|140|fish|Y|ちくわ 4本,青のり 小さじ2,片栗粉 大さじ1,マヨネーズ 大さじ1|マヨネーズを衣に混ぜると冷めても柔らかくお弁当にぴったりです
+ウインナーとコーンのソテー|副菜|豚肉,弁当,洋食|10|200|meat|S|ウインナー 6本,コーン缶 1/2缶,バター 10g|コーンの水気を切って炒めるとバターの風味が際立ち彩りも綺麗です
+野沢菜の油炒め|小鉢|炒め物,郷土料理,和食|10|160|none|S|野沢菜漬け 150g,ごま油 大さじ1,ごま 大さじ1,醤油 小さじ1|長野名物。古漬けの野沢菜を刻んでごま油で炒めるとご飯のお供に最高です
+`;
+
+const PRESET_RECIPES=[...CATALOG_PART1.trim().split("\n"),...CATALOG_PART2.trim().split("\n"),...CATALOG_PART3.trim().split("\n")]
+  .map(line=>line.trim()).filter(Boolean).map(line=>{
+    const[name,category,tagStr,time,budget,protein,styleCode,ingStr,memo]=line.split("|");
+    const tags=(tagStr||"").split(",").map(s=>s.trim()).filter(Boolean);
+    const themes=["和食","洋食","中華"].filter(x=>tags.includes(x));
+    const slots=[];
+    if(category==="主食"){
+      if(/(白ごはん|わかめご飯|雑穀ご飯|梅しそご飯|バタートースト|七草がゆ)/.test(name))slots.push("breakfast");
+      slots.push("lunch","dinner");
+    }else if(category==="汁物"){
+      slots.push("breakfast","lunch","dinner");
+    }else if(category==="主菜"){
+      if(/(納豆|だし巻き|厚焼き玉子|目玉焼き|スクランブル|焼き鮭|さばの塩焼き|豆腐ステーキ|ハム|鶏むね肉のねぎ塩蒸し)/.test(name))slots.push("breakfast");
+      slots.push("lunch","dinner");
+      if(/(照り焼き|唐揚げ|から揚げ|南蛮|カツ|チキン|焼き鮭|つくね|だし巻き|厚焼き)/.test(name))slots.push("bento");
+    }else{
+      slots.push("breakfast","lunch","dinner","bento");
+    }
+    return{
+      id:"preset-"+name,name,category:fixRecipeCategory(name,category),tags,themes:themes.length?themes:["和食"],
+      protein:protein||"none",people:4,time:Number(time)||15,budget:Number(budget)||200,mealSlot:slots,
+      ingredients:(ingStr||"").split(",").map(s=>s.trim()).join("\n"),
+      steps:buildRichSteps(styleCode||"S",name,ingStr||""),
+      memo:memo||"",rating:4
+    };
+  });
+
+/* 季節＆伝統・料理うんちく・ノウハウコラム */
+const MONTH_SHUN={
+  1:{shun:"大根・白菜・ほうれん草・ぶり・たら・餅",event:"お正月・七草がゆ・鏡開き"},
+  2:{shun:"菜の花・ねぎ・ブロッコリー・かき・わかめ・大豆",event:"節分（恵方巻・豆まき）"},
+  3:{shun:"新玉ねぎ・春キャベツ・たけのこ・あさり・はまぐり・鯛",event:"ひな祭り（ちらし寿司・お吸い物）"},
+  4:{shun:"たけのこ・アスパラ・新じゃがいも・かつお・さわら",event:"新生活・お花見弁当"},
+  5:{shun:"初がつお・新ごぼう・スナップえんどう・そら豆・あじ",event:"端午の節句（ちまき・柏餅）"},
+  6:{shun:"梅・大葉・ズッキーニ・いわし・あじ・きゅうり",event:"梅仕事・夏越の祓"},
+  7:{shun:"トマト・なす・ピーマン・枝豆・とうもろこし・うなぎ",event:"七夕（そうめん）・土用の丑の日"},
+  8:{shun:"ゴーヤ・冬瓜・オクラ・かぼちゃ・とうもろこし・いか",event:"お盆・夏バテ対策の冷や汁"},
+  9:{shun:"秋刀魚・鮭・さつまいも・きのこ・栗・里芋",event:"お月見（月見団子・月見つくね）"},
+  10:{shun:"きのこ各種・栗・さつまいも・かぼちゃ・鮭・さば",event:"収穫の秋・秋の行楽弁当"},
+  11:{shun:"大根・白菜・ごぼう・れんこん・牡蠣・たら・りんご",event:"七五三・鍋シーズン到来"},
+  12:{shun:"白菜・大根・長ねぎ・かぼちゃ・ぶり・たら・ゆず・みかん",event:"冬至（かぼちゃ・ゆず）・年越しそば"}
+};
+const FOOD_COLUMNS=[
+  "【冬至のならわし】12月の冬至に「かぼちゃ」を食べるのは、冬の栄養不足を補い風邪を防ぐため。小豆と一緒に煮る「いとこ煮」が伝統です。",
+  "【大晦日のならわし】「年越しそば」は、そばのように細く長く生きられるように、また切れやすいことから一年の厄を断ち切る願いが込められています。",
+  "【お正月の雑煮】関東は角餅×すまし汁、関西は丸餅×白味噌仕立てが伝統。地域ごとの味を試してみるのも楽しいですね。",
+  "【1月7日・七草がゆ】お正月のごちそうで疲れた胃腸を休め、無病息災を願って春の七草をおかゆにしていただきます。",
+  "【ひな祭りの知恵】3月3日に「はまぐりのお吸い物」を食べるのは、二枚貝が対になることから良縁を願うためです。",
+  "【料理のノウハウ】お米を研ぐとき、一番最初の水をお米が最も多く吸います。ぬかの臭いを吸わせないよう、最初の水はすぐ捨てるのが鉄則です！",
+  "【料理のノウハウ】味噌汁は味噌を溶き入れたあとにグラグラ沸騰させると香りが飛んでしまいます。鍋のフチが小さくふつふつした瞬間が止めどきです。",
+  "【料理のノウハウ】鶏むね肉をそぎ切りにして片栗粉を薄くまぶしてから焼くと、水分が閉じ込められて驚くほどしっとり柔らかくなります。",
+  "【料理のノウハウ】煮物は「煮ている間」ではなく「火を止めて冷めていく間」に味が芯まで染み込みます。時間がある時は一度冷ますと絶品です。",
+  "【料理のノウハウ】さばやぶり等の青魚は、煮る前に熱湯をさっと回しかけて水気を拭く（霜降り）だけで、生臭さが驚くほど消えます。",
+  "【料理のノウハウ】もやしは炒めすぎると水分が出て水っぽくなります。強火で1分ほどさっと炒めて引き上げるのがシャキッと仕上げるコツです。",
+  "【料理のノウハウ】卵焼きやだし巻きを巻く時、最初は少し強めの火で一気に形を作り、2回目以降は中火にすると焦げずにお店のように焼けます。",
+  "【食材のうんちく】大根は上のほうが甘く（サラダ・大根おろし向き）、真ん中が柔らかく（おでん・ふろふき大根向き）、先端は辛みが強い（味噌汁・漬物向き）です。",
+  "【食材のうんちく】冬の白菜やほうれん草は、寒さで凍らないように自分の中に糖分を蓄えるため、夏のものよりずっと甘みが増します。",
+  "【食材のうんちく】「冷や汁」は宮崎の郷土料理。暑い夏に食欲が落ちても、冷たいだしと味噌・薬味の香りでサラッと栄養が摂れる先人の知恵です。",
+  "【食材のうんちく】「筑前煮」は福岡では「がめ煮」と呼ばれます。色々な具材を「がめくりこむ（寄せ集める）」方言が由来と言われています。",
+  "【料理のノウハウ】ごま和えが水っぽくなるのは野菜の水気絞りが甘いから。茹でて冷ましたあと「きゅっ」と絞り、切ってからもう一度軽く絞るのが秘訣です。",
+  "【料理のノウハウ】パスタのペペロンチーノやナポリタンには、麺の茹で汁（塩分とでんぷん入り）を大さじ2加えると、ソースが麺によく絡みます。"
 ];
+let colIndex=Math.floor(Math.random()*FOOD_COLUMNS.length);
 
+function nextSeasonColumn(){colIndex=(colIndex+1)%FOOD_COLUMNS.length;renderSeasonColumns();}
+function applyShunToMeal(){
+  const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12];
+  const firstTwo=info.shun.split("・").slice(0,2).join("、");
+  const w=document.getElementById("mealWanted");if(w)w.value=firstTwo;
+  showTab("meal");
+}
+function renderSeasonColumns(){
+  const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12],colText=FOOD_COLUMNS[colIndex%FOOD_COLUMNS.length];
+  const h=document.getElementById("homeSeasonColumn"),mp=document.getElementById("mealSeasonColumn");
+  if(h){
+    h.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin-bottom:6px">🌿 ${m}月の旬と食のひとこと</h2><button type="button" class="mini-btn" onclick="nextSeasonColumn()">🔄 別の知恵</button></div>
+    <p class="small" style="margin:2px 0 6px"><strong>今月の旬：</strong>${escapeHTML(info.shun)}<br><strong>季節の行事：</strong>${escapeHTML(info.event)}</p>
+    <p style="margin:6px 0;font-size:13px;line-height:1.6">${escapeHTML(colText)}</p>
+    <button type="button" class="mini-btn primary" onclick="applyShunToMeal()">🍳 今月の旬食材で献立を作る</button>`;
+  }
+  if(mp){
+    mp.innerHTML=`<div class="row" style="justify-content:space-between"><strong>🌸 ${m}月のおすすめ旬食材：${escapeHTML(info.shun)}</strong><button type="button" class="mini-btn" onclick="nextSeasonColumn()">🔄</button></div>
+    <p class="small" style="margin:4px 0 0">${escapeHTML(colText)}</p>`;
+  }
+}
+
+/* 系統別レシピ目次UI（22系統インデックスタブ） */
+const CATALOG_TABS=["すべて","牛肉","豚肉","鶏肉","卵","魚介","ご飯もの","丼もの","汁・スープ","鍋","煮物","炒め物","揚げ物","蒸し料理","グラタン・ドリア","麺類","スパゲティ","郷土料理","季節料理","和食","洋食","中華"];
+let activeCatalogTab="すべて";
+function selectCatalogTab(tab){activeCatalogTab=tab;renderCatalog();}
+function addCatalogToMyRecipes(name){
+  const p=PRESET_RECIPES.find(x=>x.name===name);if(!p)return;
+  if(recipes.some(r=>r.name===p.name&&r.category===p.category))return alert("すでにマイレシピに登録されています！");
+  recipes.unshift({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:p.budget,rating:4,memo:p.memo,sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});
+  persistAll();renderRecipes(document.getElementById("recipeSearch")?.value||"");renderVariations();
+  alert(`「${p.name}」をマイレシピに追加しました！`);
+}
+function useCatalogForMeal(name){
+  const el=document.getElementById("mealWanted");if(el)el.value=name;
+  showTab("meal");
+}
+function renderCatalog(){
+  const tabBox=document.getElementById("catalogTabs"),listBox=document.getElementById("catalogList"),cntBox=document.getElementById("catalogCount");
+  if(!tabBox||!listBox)return;
+  tabBox.innerHTML=CATALOG_TABS.map(t=>{
+    const cnt=t==="すべて"?PRESET_RECIPES.length:PRESET_RECIPES.filter(r=>r.tags.includes(t)).length;
+    return`<button type="button" class="idx-tab${activeCatalogTab===t?" active":""}" onclick="selectCatalogTab('${t}')">${t}(${cnt})</button>`;
+  }).join("");
+  const q=(document.getElementById("catalogSearch")?.value||"").trim().toLowerCase();
+  const rows=PRESET_RECIPES.filter(r=>(activeCatalogTab==="すべて"||r.tags.includes(activeCatalogTab))&&(!q||[r.name,r.ingredients,r.tags.join(" "),r.memo].join(" ").toLowerCase().includes(q)));
+  if(cntBox)cntBox.textContent=`${rows.length}品`;
+  if(!rows.length){listBox.innerHTML="<p class='muted'>該当する料理がありません。</p>";return;}
+  listBox.innerHTML=rows.map((r,idx)=>{
+    const stepLines=r.steps.split("\n").map(s=>`<li>${escapeHTML(s)}</li>`).join("");
+    return`<details class="idx-item"><summary><span>${idx+1}. ${escapeHTML(r.name)}</span><span class="small">${escapeHTML(r.category)}・約${r.time}分・${formatYen(r.budget)}</span></summary><div class="idx-detail"><div class="row" style="margin-bottom:4px">${r.tags.map(tg=>`<span class="tag">${escapeHTML(tg)}</span>`).join("")}</div><div><strong>材料（4人分）：</strong><br>${escapeHTML(r.ingredients).replace(/\n/g,"、")}</div><div style="margin-top:5px"><strong>詳しい作り方：</strong><ol class="dish-steps">${stepLines}</ol></div>${r.memo?`<div class="dish-tip">💡 ${escapeHTML(r.memo)}</div>`:""}<div class="actions" style="margin-top:8px"><button type="button" class="mini-btn primary" onclick="addCatalogToMyRecipes('${escapeHTML(r.name)}')">📖 マイレシピに保存</button><button type="button" class="mini-btn" onclick="useCatalogForMeal('${escapeHTML(r.name)}')">🍽 献立に使う</button></div></div></details>`;
+  }).join("");
+}
+document.getElementById("catalogSearch")?.addEventListener("input",renderCatalog);
+
+/* 保存データ自動修復・タブ切替・マイレシピ・在庫 */
 (function sanitizeData(){
   try{
-    let changed=false;
-    const presetMap=new Map(PRESET_RECIPES.map(p=>[p.name,p]));
+    let changed=false;const presetMap=new Map(PRESET_RECIPES.map(p=>[p.name,p]));
     recipes=Array.isArray(recipes)?recipes.filter(r=>r&&typeof r==="object"):[];
     mealPlans=Array.isArray(mealPlans)?mealPlans.filter(d=>d&&typeof d==="object"):[];
-    recipes.forEach(r=>{
-      const f=fixRecipeCategory(r.name,r.category);if(f!==r.category){r.category=f;changed=true;}
-      const p=presetMap.get(r.name);
-      if(p){
-        if(!r.steps||String(r.steps).length<p.steps.length){r.steps=p.steps;changed=true;}
-        if(!r.memo&&p.memo){r.memo=p.memo;changed=true;}
-        if(!r.themes){r.themes=p.themes;changed=true;}
-      }
-    });
+    recipes.forEach(r=>{const f=fixRecipeCategory(r.name,r.category);if(f!==r.category){r.category=f;changed=true;}const p=presetMap.get(r.name);if(p){if(!r.steps||String(r.steps).length<p.steps.length){r.steps=p.steps;changed=true;}if(!r.memo&&p.memo){r.memo=p.memo;changed=true;}if(!r.themes){r.themes=p.themes;changed=true;}}});
     mealPlans.forEach(day=>["breakfast","lunch","dinner"].forEach(t=>{
-      const m=day.menu?.[t];if(!m||typeof m!=="object")return;
-      const st=m["主食"];
+      const m=day.menu?.[t];if(!m||typeof m!=="object")return;const st=m["主食"];
       if(st&&(fixRecipeCategory(st.name,"主食")!=="主食"||(t==="dinner"&&PAN_ONIGIRI_RE.test(st.name))||(t==="breakfast"&&HEAVY_MORNING_RE.test(st.name)))){
         if(fixRecipeCategory(st.name,"主食")==="主菜"&&!m["主菜"])m["主菜"]={...st,category:"主菜"};
-        m["主食"]={...PRESET_RECIPES[0],id:"preset-白ごはん",people:day.people||4,budget:Math.round(PRESET_RECIPES[0].budget*(day.people||4)/4)};
-        changed=true;
+        m["主食"]={...PRESET_RECIPES[0],people:day.people||4,budget:Math.round(PRESET_RECIPES[0].budget*(day.people||4)/4)};changed=true;
       }
-      const sp=m["汁物"];
-      if(sp&&DRINK_RE.test(String(sp.name||""))){
-        const alt=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁");
-        m["汁物"]={...alt,id:"preset-"+alt.name,people:day.people||4,budget:Math.round(alt.budget*(day.people||4)/4)};
-        changed=true;
-      }
-      MEAL_CATEGORIES.forEach(c=>{
-        const d=m[c];if(!d)return;
-        if(c==="主菜"&&(SIMPLE_EGG_RE.test(d.name||"")||((t==="lunch"||t==="dinner")&&!MEAT_FISH_RE.test(d.name||""))||(STAPLE_RE.test(d.name||"")&&!/肉じゃが|生姜焼き|照り焼き/.test(d.name||"")))){
-          const alt=PRESET_RECIPES.find(x=>x.name===(t==="breakfast"?"だし巻き卵":"鶏むね肉の照り焼き"));
-          m[c]={...alt,id:"preset-"+alt.name,people:day.people||4,budget:Math.round(alt.budget*(day.people||4)/4)};
-          changed=true;
-        }
-        const p=presetMap.get(m[c]?.name);
-        if(p){
-          if(!m[c].steps||String(m[c].steps).length<p.steps.length){m[c].steps=p.steps;changed=true;}
-          if(!m[c].memo&&p.memo){m[c].memo=p.memo;changed=true;}
-        }
-      });
+      const sp=m["汁物"];if(sp&&DRINK_RE.test(String(sp.name||""))){const alt=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁")||PRESET_RECIPES[0];m["汁物"]={...alt,people:day.people||4,budget:Math.round(alt.budget*(day.people||4)/4)};changed=true;}
+      MEAL_CATEGORIES.forEach(c=>{const d=m[c];if(!d)return;if(c==="主菜"&&(SIMPLE_EGG_RE.test(d.name||"")||((t==="lunch"||t==="dinner")&&!MEAT_FISH_RE.test(d.name||"")))){const alt=PRESET_RECIPES.find(x=>x.name===(t==="breakfast"?"だし巻き卵":"鶏むね肉の照り焼き"));if(alt){m[c]={...alt,people:day.people||4,budget:Math.round(alt.budget*(day.people||4)/4)};changed=true;}}const p=presetMap.get(m[c]?.name);if(p){if(!m[c].steps||String(m[c].steps).length<p.steps.length){m[c].steps=p.steps;changed=true;}if(!m[c].memo&&p.memo){m[c].memo=p.memo;changed=true;}}});
     }));
     if(changed)persistAll();
   }catch(_){}
 })();
 
 const pageNames=["home","meal","calendar","recipe","shopping","inventory","cost","bento","history","settings"];
-function showTab(name){
-  currentTab=name;closeRadial();
-  pageNames.forEach(p=>{const el=document.getElementById(p+"Page");if(el)el.classList.toggle("hidden",p!==name);});
-  renderAll();window.scrollTo({top:0,behavior:"smooth"});
-}
+function showTab(name){currentTab=name;closeRadial();pageNames.forEach(p=>{const el=document.getElementById(p+"Page");if(el)el.classList.toggle("hidden",p!==name);});renderAll();window.scrollTo({top:0,behavior:"smooth"});}
 
 function clearRecipeForm(){
   ["recipeEditId","recipeName","recipeIngredients","recipeSteps","recipeMemo","recipeSourceUrl","recipePhoto"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
@@ -621,54 +1003,31 @@ function clearRecipeForm(){
   if(document.getElementById("recipeBudget"))document.getElementById("recipeBudget").value=300;
   if(document.getElementById("recipeRating"))document.getElementById("recipeRating").value=5;
 }
-async function getRecipePhoto(){
-  const f=document.getElementById("recipePhoto")?.files[0];if(!f)return null;
-  return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});
-}
+async function getRecipePhoto(){const f=document.getElementById("recipePhoto")?.files[0];if(!f)return null;return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
 document.getElementById("saveRecipe")?.addEventListener("click",async()=>{
   const name=document.getElementById("recipeName").value.trim();if(!name)return alert("料理名を入力してください。");
-  const editId=document.getElementById("recipeEditId").value,ex=recipes.find(r=>r.id===editId);
-  let photo=await getRecipePhoto();if(!photo&&ex)photo=ex.photo||null;
+  const editId=document.getElementById("recipeEditId").value,ex=recipes.find(r=>r.id===editId);let photo=await getRecipePhoto();if(!photo&&ex)photo=ex.photo||null;
   const recipe={id:editId||uid(),name,category:fixRecipeCategory(name,document.getElementById("recipeCategory").value),people:Number(document.getElementById("recipePeople").value)||1,ingredients:document.getElementById("recipeIngredients").value.trim(),steps:document.getElementById("recipeSteps").value.trim(),time:Number(document.getElementById("recipeTime").value)||0,budget:Number(document.getElementById("recipeBudget").value)||0,rating:Number(document.getElementById("recipeRating").value)||5,memo:document.getElementById("recipeMemo").value.trim(),sourceUrl:document.getElementById("recipeSourceUrl").value.trim()||ex?.sourceUrl||"",photo,createdAt:ex?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:ex?.cookedCount||0,lastCooked:ex?.lastCooked||null};
-  recipes=ex?recipes.map(r=>r.id===editId?recipe:r):[recipe,...recipes];
-  persistAll();clearRecipeForm();renderAll();alert(ex?"レシピを更新しました。":"レシピを登録しました。");
+  recipes=ex?recipes.map(r=>r.id===editId?recipe:r):[recipe,...recipes];persistAll();clearRecipeForm();renderAll();alert(ex?"レシピを更新しました。":"レシピを登録しました。");
 });
 document.getElementById("cancelRecipeEdit")?.addEventListener("click",clearRecipeForm);
 document.getElementById("loadPresetRecipes")?.addEventListener("click",()=>{
-  let added=0;
-  PRESET_RECIPES.forEach(p=>{if(!recipes.some(r=>r.name===p.name&&r.category===p.category)){recipes.push({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:p.budget,rating:4,memo:p.memo||"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});added++;}});
-  persistAll();renderAll();alert(added?`定番レシピを${added}品追加しました！`:"定番レシピはすでに登録されています。");
+  let added=0;PRESET_RECIPES.slice(0,40).forEach(p=>{if(!recipes.some(r=>r.name===p.name&&r.category===p.category)){recipes.push({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:p.budget,rating:4,memo:p.memo||"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});added++;}});
+  persistAll();renderAll();alert(added?`基本料理を${added}品マイレシピに追加しました！（全${PRESET_RECIPES.length}品は上の系統別目次からいつでも選べます）`:"基本料理はすでに登録されています。");
 });
-function editRecipe(id){
-  const r=recipes.find(x=>x.id===id);if(!r)return;
-  document.getElementById("recipeEditId").value=r.id;document.getElementById("recipeName").value=r.name||"";document.getElementById("recipeCategory").value=r.category||"主菜";document.getElementById("recipePeople").value=r.people||4;document.getElementById("recipeIngredients").value=r.ingredients||"";document.getElementById("recipeSteps").value=r.steps||"";document.getElementById("recipeTime").value=r.time||30;document.getElementById("recipeBudget").value=r.budget||0;document.getElementById("recipeRating").value=r.rating||5;document.getElementById("recipeMemo").value=r.memo||"";document.getElementById("recipeSourceUrl").value=r.sourceUrl||"";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function editRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;document.getElementById("recipeEditId").value=r.id;document.getElementById("recipeName").value=r.name||"";document.getElementById("recipeCategory").value=r.category||"主菜";document.getElementById("recipePeople").value=r.people||4;document.getElementById("recipeIngredients").value=r.ingredients||"";document.getElementById("recipeSteps").value=r.steps||"";document.getElementById("recipeTime").value=r.time||30;document.getElementById("recipeBudget").value=r.budget||0;document.getElementById("recipeRating").value=r.rating||5;document.getElementById("recipeMemo").value=r.memo||"";document.getElementById("recipeSourceUrl").value=r.sourceUrl||"";window.scrollTo({top:0,behavior:"smooth"});}
 function deleteRecipe(id){if(confirm("このレシピを削除しますか？")){recipes=recipes.filter(r=>r.id!==id);variations=variations.filter(v=>v.recipeId!==id);persistAll();renderAll();}}
 function markCooked(id){const r=recipes.find(x=>x.id===id);if(!r)return;r.cookedCount=(r.cookedCount||0)+1;r.lastCooked=todayString();cookingHistory.unshift({id:uid(),recipeId:id,name:r.name,date:todayString()});persistAll();renderAll();alert("調理履歴に記録しました！");}
 function renderRecipes(kw=""){
-  const list=document.getElementById("recipeList");if(!list)return;
-  const w=kw.trim().toLowerCase(),filtered=recipes.filter(r=>[r.name,r.category,r.ingredients,r.memo].join(" ").toLowerCase().includes(w));
-  if(!filtered.length){list.innerHTML="<p class='muted'>該当するレシピはありません。「📚 定番レシピを追加」から基本料理を取り込めます。</p>";return;}
+  const list=document.getElementById("recipeList");if(!list)return;const w=kw.trim().toLowerCase(),filtered=recipes.filter(r=>[r.name,r.category,r.ingredients,r.memo].join(" ").toLowerCase().includes(w));
+  if(!filtered.length){list.innerHTML="<p class='muted'>マイレシピはまだありません。上の「📚 系統別レシピ目次」から選んで保存するか、フォームから登録できます。</p>";return;}
   list.innerHTML=filtered.map(r=>`<div class="recipe-scrap-card"><div class="row"><strong>${escapeHTML(r.name)}</strong><span class="tag">${escapeHTML(r.category||"その他")}</span></div><div class="small">評価：${"★".repeat(r.rating||0)}${"☆".repeat(5-(r.rating||0))}</div><div class="small">約${Number(r.time||0)}分 ／ ${Number(r.people||1)}人分 ／ 目安${formatYen(r.budget||0)} ／ 作成${Number(r.cookedCount||0)}回</div>${r.photo?`<img class="photo" src="${r.photo}" alt="完成写真">`:""}<h3>材料</h3><p>${escapeHTML(r.ingredients||"").replace(/\n/g,"<br>")}</p><h3>作り方</h3><p>${escapeHTML(r.steps||"").replace(/\n/g,"<br>")}</p>${r.sourceUrl?`<p class="small">出典：<a href="${escapeHTML(r.sourceUrl)}" target="_blank" rel="noopener">レシピ元を開く</a></p>`:""}${r.memo?`<p class="notice">💡 ${escapeHTML(r.memo)}</p>`:""}<div class="actions"><button onclick="editRecipe('${r.id}')">編集</button><button onclick="markCooked('${r.id}')">作った！</button><button onclick="deleteRecipe('${r.id}')">削除</button></div></div>`).join("");
 }
 document.getElementById("searchRecipe")?.addEventListener("click",()=>renderRecipes(document.getElementById("recipeSearch").value));
 document.getElementById("recipeSearch")?.addEventListener("input",e=>renderRecipes(e.target.value));
-function searchWebRecipe(site){
-  const w=document.getElementById("recipeSearch").value.trim();if(!w)return alert("検索したい料理名や食材を入力してください。");
-  const q=encodeURIComponent(w);window.open({Google:`https://www.google.com/search?q=${q}+レシピ`,Cookpad:`https://cookpad.com/search/${q}`,"DELISH KITCHEN":`https://delishkitchen.tv/search?q=${q}`}[site],"_blank");
-}
-function renderVariations(){
-  const sel=document.getElementById("variationRecipe");if(!sel)return;
-  sel.innerHTML=recipes.length?recipes.map(r=>`<option value="${r.id}">${escapeHTML(r.name)}</option>`).join(""):`<option value="">レシピを先に登録してください</option>`;
-  document.getElementById("variationList").innerHTML=variations.map(v=>{const r=recipes.find(x=>x.id===v.recipeId);return`<div class="result"><strong>${escapeHTML(r?.name||"削除済みレシピ")}</strong> <span class="tag">${escapeHTML(v.name)}</span><p>${escapeHTML(v.ingredients||"").replace(/\n/g,"<br>")}</p><p>${escapeHTML(v.steps||"").replace(/\n/g,"<br>")}</p><p class="small">${escapeHTML(v.memo||"")}</p><button onclick="deleteVariation('${v.id}')">削除</button></div>`;}).join("");
-}
-document.getElementById("saveVariation")?.addEventListener("click",()=>{
-  const rid=document.getElementById("variationRecipe").value,nm=document.getElementById("variationName").value.trim();
-  if(!rid||!nm)return alert("元のレシピとアレンジ名を入力してください。");
-  variations.unshift({id:uid(),recipeId:rid,name:nm,ingredients:document.getElementById("variationIngredients").value,steps:document.getElementById("variationSteps").value,memo:document.getElementById("variationMemo").value,createdAt:todayString()});
-  persistAll();["variationName","variationIngredients","variationSteps","variationMemo"].forEach(id=>document.getElementById(id).value="");renderVariations();alert("アレンジを保存しました！");
-});
+function searchWebRecipe(site){const w=document.getElementById("recipeSearch").value.trim();if(!w)return alert("検索したい料理名や食材を入力してください。");const q=encodeURIComponent(w);window.open({Google:`https://www.google.com/search?q=${q}+レシピ`,Cookpad:`https://cookpad.com/search/${q}`,"DELISH KITCHEN":`https://delishkitchen.tv/search?q=${q}`}[site],"_blank");}
+function renderVariations(){const sel=document.getElementById("variationRecipe");if(!sel)return;sel.innerHTML=recipes.length?recipes.map(r=>`<option value="${r.id}">${escapeHTML(r.name)}</option>`).join(""):`<option value="">レシピを先に登録してください</option>`;document.getElementById("variationList").innerHTML=variations.map(v=>{const r=recipes.find(x=>x.id===v.recipeId);return`<div class="result"><strong>${escapeHTML(r?.name||"削除済みレシピ")}</strong> <span class="tag">${escapeHTML(v.name)}</span><p>${escapeHTML(v.ingredients||"").replace(/\n/g,"<br>")}</p><p>${escapeHTML(v.steps||"").replace(/\n/g,"<br>")}</p><p class="small">${escapeHTML(v.memo||"")}</p><button onclick="deleteVariation('${v.id}')">削除</button></div>`;}).join("");}
+document.getElementById("saveVariation")?.addEventListener("click",()=>{const rid=document.getElementById("variationRecipe").value,nm=document.getElementById("variationName").value.trim();if(!rid||!nm)return alert("元のレシピとアレンジ名を入力してください。");variations.unshift({id:uid(),recipeId:rid,name:nm,ingredients:document.getElementById("variationIngredients").value,steps:document.getElementById("variationSteps").value,memo:document.getElementById("variationMemo").value,createdAt:todayString()});persistAll();["variationName","variationIngredients","variationSteps","variationMemo"].forEach(id=>document.getElementById(id).value="");renderVariations();alert("アレンジを保存しました！");});
 function deleteVariation(id){if(confirm("このアレンジを削除しますか？")){variations=variations.filter(v=>v.id!==id);persistAll();renderVariations();}}
 
 document.getElementById("stockSource")?.addEventListener("change",e=>{const p=document.getElementById("stockPrice");if(!p)return;if(e.target.value==="もらいもの"){p.value=0;p.disabled=true;}else{p.disabled=false;}});
@@ -686,46 +1045,40 @@ document.getElementById("addStock")?.addEventListener("click",()=>{
 });
 function deleteStock(id){if(confirm("この食材を在庫から削除しますか？")){inventory=inventory.filter(i=>i.id!==id);persistAll();renderAll();}}
 function changeStock(id,d){const i=inventory.find(x=>x.id===id);if(!i)return;i.amount=Math.max(0,Number((Number(i.amount)+d).toFixed(2)));if(i.amount===0&&confirm("在庫が0になりました。削除しますか？"))inventory=inventory.filter(x=>x.id!==id);persistAll();renderAll();}
-function getExpiringItems(){
-  const today=new Date(todayString()+"T00:00:00");
-  return inventory.filter(i=>i.expiry&&Number(i.amount)>0).map(i=>({...i,daysLeft:Math.round((new Date(i.expiry+"T00:00:00")-today)/86400000)})).filter(i=>i.daysLeft<=7).sort((a,b)=>a.daysLeft-b.daysLeft);
-}
-function expiryBadgeHTML(days){
-  if(days<0)return`<span class="tag danger">期限切れ(${Math.abs(days)}日前)</span>`;
-  if(days===0)return`<span class="tag danger">今日まで！</span>`;
-  if(days<=2)return`<span class="tag warn">あと${days}日</span>`;
-  return`<span class="tag">あと${days}日</span>`;
-}
-function useExpiringForMeal(){
-  const items=getExpiringItems();if(!items.length)return;
-  document.getElementById("mealWanted").value=items.slice(0,4).map(i=>i.name).join("、");showTab("meal");
-}
+function getExpiringItems(){const today=new Date(todayString()+"T00:00:00");return inventory.filter(i=>i.expiry&&Number(i.amount)>0).map(i=>({...i,daysLeft:Math.round((new Date(i.expiry+"T00:00:00")-today)/86400000)})).filter(i=>i.daysLeft<=7).sort((a,b)=>a.daysLeft-b.daysLeft);}
+function expiryBadgeHTML(days){if(days<0)return`<span class="tag danger">期限切れ(${Math.abs(days)}日前)</span>`;if(days===0)return`<span class="tag danger">今日まで！</span>`;if(days<=2)return`<span class="tag warn">あと${days}日</span>`;return`<span class="tag">あと${days}日</span>`;}
+function useExpiringForMeal(){const items=getExpiringItems();if(!items.length)return;document.getElementById("mealWanted").value=items.slice(0,4).map(i=>i.name).join("、");showTab("meal");}
 function renderInventory(){
   document.getElementById("inventoryList").innerHTML=inventory.length?inventory.map(i=>`<div class="result"><strong>${escapeHTML(i.name)}</strong><div>${Number(i.amount)} ${escapeHTML(i.unit||"")}</div><div class="small">分類：${escapeHTML(i.category||"食材")} ／ 期限：${escapeHTML(i.expiry||"未設定")} ／ ${escapeHTML(i.stockLevel||i.source||"購入")}</div><div class="actions"><button onclick="changeStock('${i.id}',-1)">−</button><button onclick="changeStock('${i.id}',1)">＋</button><button onclick="deleteStock('${i.id}')">削除</button></div></div>`).join(""):"<p class='muted'>在庫はまだ登録されていません。</p>";
   document.getElementById("homeInventory").innerHTML=inventory.length?inventory.slice(0,5).map(i=>`<div class="row"><span>${escapeHTML(i.name)}</span><span class="muted">${Number(i.amount)}${escapeHTML(i.unit||"")}</span></div>`).join(""):"<p class='muted'>在庫はありません。</p>";
   const near=getExpiringItems();
   document.getElementById("expiryList").innerHTML=near.length?near.map(i=>`<div class="result row" style="justify-content:space-between"><strong>${escapeHTML(i.name)} (${Number(i.amount)}${escapeHTML(i.unit||"")})</strong>${expiryBadgeHTML(i.daysLeft)}</div>`).join(""):"<p class='muted'>期限が近い食材はありません。</p>";
   const homeAlert=document.getElementById("homeExpiryAlert");
-  if(homeAlert){
-    homeAlert.innerHTML=near.length
-      ?near.slice(0,5).map(i=>`<div class="expiry-row"><span><strong>${escapeHTML(i.name)}</strong> <span class="small">(${Number(i.amount)}${escapeHTML(i.unit||"")}・${escapeHTML(i.expiry)})</span></span>${expiryBadgeHTML(i.daysLeft)}</div>`).join("")+`<button class="primary full" onclick="useExpiringForMeal()">🍳 期限が近い食材を使って献立を作る</button>`
-      :`<p class="muted">7日以内に期限が切れる食材はありません ✨</p>`;
-  }
+  if(homeAlert){homeAlert.innerHTML=near.length?near.slice(0,5).map(i=>`<div class="expiry-row"><span><strong>${escapeHTML(i.name)}</strong> <span class="small">(${Number(i.amount)}${escapeHTML(i.unit||"")}・${escapeHTML(i.expiry)})</span></span>${expiryBadgeHTML(i.daysLeft)}</div>`).join("")+`<button class="primary full" onclick="useExpiringForMeal()">🍳 期限が近い食材を使って献立を作る</button>`:`<p class="muted">7日以内に期限が切れる食材はありません ✨</p>`;}
 }
 
+/* 献立エンジン（300品百科対応・予算+50円/人しっかり使い切り・バランス厳守） */
 const getInventoryNames=()=>inventory.filter(i=>Number(i.amount)>0).map(i=>i.name);
 const recipeUsesInventory=r=>getInventoryNames().filter(n=>((r.name||"")+" "+(r.ingredients||"")).includes(n));
 const parseKeywords=s=>String(s||"").split(/[、,，\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
 const recipeMatchesAvoid=(r,avoid)=>parseKeywords(avoid).some(w=>((r.name||"")+" "+(r.ingredients||"")).toLowerCase().includes(w));
 const countWantedMatches=(r,wanted)=>parseKeywords(wanted).filter(w=>((r.name||"")+" "+(r.ingredients||"")).toLowerCase().includes(w)).length;
 const estimateCostForPeople=(r,people)=>Math.round((Number(r.budget||200))*people/Math.max(1,Number(r.people||4)));
+function inferTheme(r){
+  if(Array.isArray(r.themes)&&r.themes.length)return r.themes;
+  const t=(r.name||"")+" "+(r.ingredients||"");
+  if(/白ごはん|ご飯/.test(r.name||""))return["和食","洋食","中華"];
+  if(/(パン|トースト|パスタ|スパゲティ|グラタン|ラザニア|ドリア|ハンバーグ|ムニエル|ウインナー|ベーコン|コンソメ|バター|チーズ|シチュー|カレー|コールスロー)/.test(t))return["洋食"];
+  if(/(チャーハン|麻婆|中華|ナムル|ごま油|鶏ガラスープ|オイスター|あんかけ|ちゃんぽん|餃子|焼売|エビチリ)/.test(t))return["中華"];
+  return["和食"];
+}
 function shareMainIngredient(a,b){
-  const keys=["卵","たまご","もやし","豆腐","キャベツ","じゃがいも","大根","鮭","さば","鶏","豚","牛"];
+  const keys=["卵","たまご","もやし","豆腐","キャベツ","じゃがいも","大根","鮭","さば","鶏","豚","牛","えび","なす","かぼちゃ"];
   return keys.some(k=>String(a||"").includes(k)&&String(b||"").includes(k));
 }
 function getAllRecipePool(){
   const user=recipes.map(r=>({...r,category:fixRecipeCategory(r.name,r.category),themes:inferTheme(r),isUserRecipe:true}));
-  const preset=PRESET_RECIPES.filter(p=>!user.some(u=>u.name===p.name&&u.category===p.category)).map(p=>({...p,id:"preset-"+p.name,rating:4,isUserRecipe:false}));
+  const preset=PRESET_RECIPES.filter(p=>!user.some(u=>u.name===p.name&&u.category===p.category)).map(p=>({...p,isUserRecipe:false}));
   return[...user,...preset];
 }
 function minCostInCategory(cat,people,avoid,slot){
@@ -741,8 +1094,8 @@ function pickBudgetSafeRecipe(cat,opt,maxCostAllowed,usedNames,recentNames,lastP
   if(opt.slot==="dinner"&&cat==="主食")allCat=allCat.filter(r=>!PAN_ONIGIRI_RE.test(r.name));
   if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜")allCat=allCat.filter(r=>r.protein==="meat"||r.protein==="fish"||MEAT_FISH_RE.test(r.name));
   if((cat==="副菜"||cat==="小鉢")&&avoidRecipes.length){
-    const filtered=allCat.filter(r=>!avoidRecipes.some(a=>a&&(a.name===r.name||shareMainIngredient(a.name,r.name))));
-    if(filtered.length)allCat=filtered;
+    const flt=allCat.filter(r=>!avoidRecipes.some(a=>a&&(a.name===r.name||shareMainIngredient(a.name,r.name))));
+    if(flt.length)allCat=flt;
   }
   if(!allCat.length)return null;
   let cands=allCat.filter(r=>!recipeMatchesAvoid(r,opt.avoid)&&estimateCostForPeople(r,opt.people)<=maxCostAllowed&&Number(r.time||0)<=opt.maxTime&&(!r.mealSlot||r.mealSlot.includes(opt.slot)));
@@ -752,10 +1105,9 @@ function pickBudgetSafeRecipe(cat,opt,maxCostAllowed,usedNames,recentNames,lastP
   if(!cands.length){const ch=[...allCat].sort((a,b)=>estimateCostForPeople(a,opt.people)-estimateCostForPeople(b,opt.people))[0];return{...ch,people:opt.people,budget:estimateCostForPeople(ch,opt.people)};}
   const scored=cands.map(r=>{
     const cost=estimateCostForPeople(r,opt.people);
-    let s=0;if(r.isUserRecipe)s+=22;
-    const th=inferTheme(r);
-    if(opt.theme&&th.includes(opt.theme))s+=42;else if(opt.theme)s-=32;
-    if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜"&&r.protein==="meat")s+=10;
+    let s=0;if(r.isUserRecipe)s+=20;
+    const th=inferTheme(r);if(opt.theme&&th.includes(opt.theme))s+=42;else if(opt.theme)s-=32;
+    if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜"&&r.protein==="meat")s+=8;
     s+=Math.min(24,(cost/Math.max(1,opt.people))*0.06);
     s+=recipeUsesInventory(r).length*15+countWantedMatches(r,opt.wanted)*20+Number(r.rating||3)*2;
     if(cat==="主菜"&&lastProtein&&r.protein&&r.protein===lastProtein)s-=22;
@@ -766,24 +1118,16 @@ function pickBudgetSafeRecipe(cat,opt,maxCostAllowed,usedNames,recentNames,lastP
   return{...picked,people:opt.people,budget:estimateCostForPeople(picked,opt.people)};
 }
 function getSlotBudgets(people){
-  return{
-    breakfast:(Math.max(0,Number(document.getElementById("breakfastBudget").value)||0)+50)*people,
-    lunch:(Math.max(0,Number(document.getElementById("lunchBudget").value)||0)+50)*people,
-    dinner:(Math.max(0,Number(document.getElementById("dinnerBudget").value)||0)+50)*people
-  };
+  return{breakfast:(Math.max(0,Number(document.getElementById("breakfastBudget").value)||0)+50)*people,lunch:(Math.max(0,Number(document.getElementById("lunchBudget").value)||0)+50)*people,dinner:(Math.max(0,Number(document.getElementById("dinnerBudget").value)||0)+50)*people};
 }
 function generateLocalPlan(){
-  const people=Math.min(40,Math.max(1,Number(document.getElementById("mealPeople").value)||4));
-  const days=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||7));
+  const people=Math.min(40,Math.max(1,Number(document.getElementById("mealPeople").value)||4)),days=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||7));
   const startDate=document.getElementById("mealStartDate").value||todayString(),budgets=getSlotBudgets(people);
   const avoid=document.getElementById("mealAvoid").value.trim(),wanted=document.getElementById("mealWanted").value.trim(),maxTime=Number(document.getElementById("mealTime").value)||30;
-  const selTheme=document.getElementById("mealTheme")?.value||"auto";
-  const usedNames=new Set(),recentNames=[],dateBase=new Date(startDate+"T00:00:00"),result=[];
+  const selTheme=document.getElementById("mealTheme")?.value||"auto",usedNames=new Set(),recentNames=[],dateBase=new Date(startDate+"T00:00:00"),result=[];
   let lastMainProtein="";
-
   for(let i=0;i<days;i++){
-    const d=new Date(dateBase);d.setDate(d.getDate()+i);const menu={};
-    const dayTheme=selTheme==="auto"?["和食","洋食","中華"][i%3]:selTheme;
+    const d=new Date(dateBase);d.setDate(d.getDate()+i);const menu={},dayTheme=selTheme==="auto"?["和食","洋食","中華"][i%3]:selTheme;
     ["breakfast","lunch","dinner"].forEach(slot=>{
       const sb=budgets[slot],limit=slot==="breakfast"?Math.min(maxTime,15):maxTime;
       const mealTheme=(slot==="dinner"||selTheme!=="auto")?dayTheme:(slot==="breakfast"?(dayTheme==="中華"?"和食":dayTheme):dayTheme);
@@ -808,9 +1152,8 @@ document.getElementById("makeLocalPlan")?.addEventListener("click",generateLocal
 
 function swapMealDish(dayIdx,slot,cat){
   const day=currentMealResult[dayIdx];if(!day)return;
-  const budgets=day.budgets||getSlotBudgets(day.people),slotBudget=budgets[slot];
-  const otherCost=MEAL_CATEGORIES.filter(c=>c!==cat).reduce((s,c)=>s+(day.menu[slot]?.[c]?.budget||0),0);
-  const maxAllowed=Math.max(0,slotBudget-otherCost),cur=day.menu[slot]?.[cat],avoid=document.getElementById("mealAvoid").value.trim(),wanted=document.getElementById("mealWanted").value.trim();
+  const budgets=day.budgets||getSlotBudgets(day.people),slotBudget=budgets[slot],otherCost=MEAL_CATEGORIES.filter(c=>c!==cat).reduce((s,c)=>s+(day.menu[slot]?.[c]?.budget||0),0),maxAllowed=Math.max(0,slotBudget-otherCost);
+  const cur=day.menu[slot]?.[cat],avoid=document.getElementById("mealAvoid").value.trim(),wanted=document.getElementById("mealWanted").value.trim();
   let pool=getAllRecipePool().filter(r=>r.category===cat&&r.name!==cur?.name&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&!recipeMatchesAvoid(r,avoid)&&estimateCostForPeople(r,day.people)<=maxAllowed);
   if(slot==="breakfast"&&cat==="主食")pool=pool.filter(r=>!HEAVY_MORNING_RE.test(r.name));
   if(slot==="dinner"&&cat==="主食")pool=pool.filter(r=>!PAN_ONIGIRI_RE.test(r.name));
@@ -823,67 +1166,42 @@ function swapMealDish(dayIdx,slot,cat){
 
 document.getElementById("makePlan")?.addEventListener("click",async()=>{
   const endpoint=localStorage.getItem(STORAGE.aiEndpoint)||"",code=localStorage.getItem(STORAGE.aiCode)||"";
-  if(!endpoint||!code){if(confirm("AI連携が未設定です。レシピから今すぐ作成しますか？"))generateLocalPlan();return;}
-  const btn=document.getElementById("makePlan"),old=btn.textContent;
-  btn.disabled=true;let sec=0,doneChunks=0;
-  const totalDays=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||7));
-  const chunks=[];for(let off=0;off<totalDays;off+=4)chunks.push({off,days:Math.min(4,totalDays-off)});
-  const upd=()=>{btn.textContent=`AIで高速作成中… (${doneChunks}/${chunks.length}回完了・${sec}秒)`;};
-  upd();const timer=setInterval(()=>{sec++;upd();},1000);
+  if(!endpoint||!code){if(confirm("AI連携が未設定です。内蔵の料理百科から今すぐ作成しますか？"))generateLocalPlan();return;}
+  const btn=document.getElementById("makePlan"),old=btn.textContent;btn.disabled=true;let sec=0,doneChunks=0;
+  const totalDays=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||7)),chunks=[];for(let off=0;off<totalDays;off+=4)chunks.push({off,days:Math.min(4,totalDays-off)});
+  const upd=()=>{btn.textContent=`AIで高速作成中… (${doneChunks}/${chunks.length}回完了・${sec}秒)`;};upd();const timer=setInterval(()=>{sec++;upd();},1000);
   try{
     const people=Math.min(40,Math.max(1,Number(document.getElementById("mealPeople").value)||4)),startDate=document.getElementById("mealStartDate").value||todayString();
     const budgets={breakfast:Number(document.getElementById("breakfastBudget").value)||0,lunch:Number(document.getElementById("lunchBudget").value)||0,dinner:Number(document.getElementById("dinnerBudget").value)||0},slotBudgets=getSlotBudgets(people);
-    const avoid=document.getElementById("mealAvoid").value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean),wanted=document.getElementById("mealWanted").value.trim(),maxTime=Number(document.getElementById("mealTime").value)||30;
-    const theme=document.getElementById("mealTheme")?.value||"auto";
+    const avoid=document.getElementById("mealAvoid").value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean),wanted=document.getElementById("mealWanted").value.trim(),maxTime=Number(document.getElementById("mealTime").value)||30,theme=document.getElementById("mealTheme")?.value||"auto";
     const pantry=inventory.filter(x=>Number(x.amount)>0).map(x=>({name:x.name,amount:x.amount,unit:x.unit})),expiry={};inventory.filter(x=>x.expiry).forEach(x=>expiry[x.name]=x.expiry);
-    const previous=mealPlans.slice(-14).flatMap(d=>Object.values(d.menu||{}).flatMap(m=>Object.values(m||{}).filter(Boolean).map(r=>r.name))).slice(-35);
-    const existing=recipes.slice(0,25).map(r=>({name:r.name,category:r.category}));
-
-    const callChunk=async c=>{
-      const r=await fetch(endpoint.replace(/\/$/,"")+"/plan",{method:"POST",headers:{"Content-Type":"application/json","X-App-Code":code},body:JSON.stringify({days:c.days,people,budgets,theme,avoid:avoid.concat(maxTime?[`調理時間${maxTime}分以内`]:[]),wanted,existing,previous:previous.slice(-30),pantry,expiry})});
-      const d=await r.json();if(!r.ok)throw new Error(d.error||`献立作成失敗 (${r.status})`);if(!Array.isArray(d.days)||d.days.length<c.days)throw new Error("必要日数が返りませんでした。");
-      doneChunks++;upd();return{off:c.off,days:d.days.slice(0,c.days),model:d.meta?.modelUsed||""};
-    };
-    const responses=[await callChunk(chunks[0])];
-    for(let i=1;i<chunks.length;i+=4){const batch=await Promise.all(chunks.slice(i,i+4).map(callChunk));responses.push(...batch);}
-
+    const previous=mealPlans.slice(-14).flatMap(d=>Object.values(d.menu||{}).flatMap(m=>Object.values(m||{}).filter(Boolean).map(r=>r.name))).slice(-35),existing=recipes.slice(0,25).map(r=>({name:r.name,category:r.category}));
+    const callChunk=async c=>{const r=await fetch(endpoint.replace(/\/$/,"")+"/plan",{method:"POST",headers:{"Content-Type":"application/json","X-App-Code":code},body:JSON.stringify({days:c.days,people,budgets,theme,avoid:avoid.concat(maxTime?[`調理時間${maxTime}分以内`]:[]),wanted,existing,previous:previous.slice(-30),pantry,expiry})});const d=await r.json();if(!r.ok)throw new Error(d.error||`献立作成失敗 (${r.status})`);if(!Array.isArray(d.days)||d.days.length<c.days)throw new Error("必要日数が返りませんでした。");doneChunks++;upd();return{off:c.off,days:d.days.slice(0,c.days),model:d.meta?.modelUsed||""};};
+    const responses=[await callChunk(chunks[0])];for(let i=1;i<chunks.length;i+=4){responses.push(...await Promise.all(chunks.slice(i,i+4).map(callChunk)));}
     const courseMap={staple:"主食",main:"主菜",side:"副菜",soup:"汁物",kobachi:"小鉢"},dateBase=new Date(startDate+"T00:00:00"),allGenerated=[];
     responses.sort((a,b)=>a.off-b.off).forEach(chunk=>chunk.days.forEach((row,idx)=>{
       const date=new Date(dateBase);date.setDate(date.getDate()+chunk.off+idx);const menu={};
       ["breakfast","lunch","dinner"].forEach(t=>{
         menu[t]={};
         (row.meals?.[t]||[]).forEach(dish=>{
-          if(DRINK_RE.test(dish.name||""))return;
-          const rawCat=courseMap[dish.course]||(MEAL_CATEGORIES.includes(dish.category)?dish.category:"副菜");
-          const cat=fixRecipeCategory(dish.name,rawCat);
-          if(cat==="その他")return;
-          if(t==="breakfast"&&cat==="主食"&&HEAVY_MORNING_RE.test(dish.name||""))return;
-          if(t==="dinner"&&cat==="主食"&&PAN_ONIGIRI_RE.test(dish.name||""))return;
-          if(cat==="主菜"&&SIMPLE_EGG_RE.test(dish.name||""))return;
-          if((t==="lunch"||t==="dinner")&&cat==="主菜"&&!MEAT_FISH_RE.test(dish.name||""))return;
+          if(DRINK_RE.test(dish.name||""))return;const rawCat=courseMap[dish.course]||(MEAL_CATEGORIES.includes(dish.category)?dish.category:"副菜"),cat=fixRecipeCategory(dish.name,rawCat);
+          if(cat==="その他"||(t==="breakfast"&&cat==="主食"&&HEAVY_MORNING_RE.test(dish.name||""))||(t==="dinner"&&cat==="主食"&&PAN_ONIGIRI_RE.test(dish.name||""))||(cat==="主菜"&&SIMPLE_EGG_RE.test(dish.name||""))||((t==="lunch"||t==="dinner")&&cat==="主菜"&&!MEAT_FISH_RE.test(dish.name||"")))return;
           const ingredients=(dish.ingredients||[]).map(x=>`${x.name} ${x.amount||""}`.trim()).join("\n");
           const recipe={id:uid(),name:dish.name||"料理",category:cat,people,ingredients,steps:Array.isArray(dish.steps)?dish.steps.join("\n"):String(dish.steps||""),time:Number(dish.minutes||0),budget:Math.round((Number(dish.cost_for_4)||0)*people/4),rating:0,memo:dish.tip||"",photo:null,sourceUrl:dish.source_url||"",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null,generatedByAI:true};
-          if(!menu[t][cat])menu[t][cat]=recipe;
-          const dup=recipes.find(r=>r.name===recipe.name&&r.category===recipe.category);if(!dup)recipes.unshift(recipe);else recipe.id=dup.id;
+          if(!menu[t][cat])menu[t][cat]=recipe;const dup=recipes.find(r=>r.name===recipe.name&&r.category===recipe.category);if(!dup)recipes.unshift(recipe);else recipe.id=dup.id;
         });
-        if(!menu[t]["主食"])menu[t]["主食"]={...PRESET_RECIPES[0],id:"preset-白ごはん",people,budget:estimateCostForPeople(PRESET_RECIPES[0],people)};
-        if(!menu[t]["主菜"]){
-          const fbName=t==="breakfast"?"だし巻き卵":"鶏むね肉の照り焼き";
-          const bm=PRESET_RECIPES.find(x=>x.name===fbName)||PRESET_RECIPES[8];
-          menu[t]["主菜"]={...bm,id:"preset-"+bm.name,people,budget:estimateCostForPeople(bm,people)};
-        }
-        if(!menu[t]["汁物"]){const sp=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁");menu[t]["汁物"]={...sp,id:"preset-"+sp.name,people,budget:estimateCostForPeople(sp,people)};}
+        if(!menu[t]["主食"])menu[t]["主食"]={...PRESET_RECIPES[0],people,budget:estimateCostForPeople(PRESET_RECIPES[0],people)};
+        if(!menu[t]["主菜"]){const bm=PRESET_RECIPES.find(x=>x.name===(t==="breakfast"?"だし巻き卵":"鶏むね肉の照り焼き"))||PRESET_RECIPES[8];menu[t]["主菜"]={...bm,people,budget:estimateCostForPeople(bm,people)};}
+        if(!menu[t]["汁物"]){const sp=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁")||PRESET_RECIPES[0];menu[t]["汁物"]={...sp,people,budget:estimateCostForPeople(sp,people)};}
         if(menu[t]["副菜"]&&(menu[t]["副菜"].name===menu[t]["主菜"].name||shareMainIngredient(menu[t]["副菜"].name,menu[t]["主菜"].name)))menu[t]["副菜"]=null;
         if(menu[t]["小鉢"]&&(menu[t]["小鉢"].name===menu[t]["主菜"].name||menu[t]["小鉢"].name===menu[t]["副菜"]?.name||shareMainIngredient(menu[t]["小鉢"].name,menu[t]["主菜"].name)))menu[t]["小鉢"]=null;
         MEAL_CATEGORIES.forEach(c=>{if(!menu[t][c])menu[t][c]=null;});
       });
       allGenerated.push({id:uid(),date:dateKey(date),people,theme:row.theme||(theme==="auto"?"日替わり":theme),menu,budgets:slotBudgets});
     }));
-    currentMealResult=allGenerated;persistAll();renderMealResult();renderAll();
-    alert(`AIで${totalDays}日分（${people}人分）を作成しました！${responses[0]?.model?`（使用AI: ${responses[0].model}）`:""}`);
-  }catch(err){
-    if(confirm((err.message||"AI作成に失敗しました。")+"\n\n代わりに「登録レシピ＋定番レシピ」からテーマ・予算内で今すぐ作成しますか？"))generateLocalPlan();
-  }finally{clearInterval(timer);btn.disabled=false;btn.textContent=old;}
+    currentMealResult=allGenerated;persistAll();renderMealResult();renderAll();alert(`AIで${totalDays}日分（${people}人分）を作成しました！${responses[0]?.model?`（使用AI: ${responses[0].model}）`:""}`);
+  }catch(err){if(confirm((err.message||"AI作成に失敗しました。")+"\n\n代わりに「料理百科＋マイレシピ」から今すぐ作成しますか？"))generateLocalPlan();}
+  finally{clearInterval(timer);btn.disabled=false;btn.textContent=old;}
 });
 
 function renderDishItemHTML(cat,r,swapInfo=null){
@@ -918,175 +1236,61 @@ document.getElementById("saveMealPlan")?.addEventListener("click",()=>{
   persistAll();renderAll();alert("献立をカレンダーに保存しました！");
 });
 
-/* 買い物リストの超スリム化（クロワッサン等パン類・調味料・梅干し1パック・野菜大まか単位・1行チェックリスト） */
+/* 超スリム買い物リスト（大まか統合＆売り場分類） */
 const extractIngredients=t=>String(t||"").split(/\n/).map(l=>l.trim()).filter(Boolean);
-const normalizeFoodName=v=>String(v||"").trim().replace(/\s+/g,"").toLowerCase();
-
 const FOOD_RULES=[
-  [/(醤油|しょうゆ|しょう油|だし醤油)/,"醤油"],
-  [/みりん/,"みりん"],
-  [/(料理酒|清酒|調理酒|^酒$)/,"料理酒"],
-  [/(砂糖|上白糖|三温糖|きび砂糖|グラニュー糖|黒糖)/,"砂糖"],
-  [/(塩こしょう|塩コショウ|塩胡椒)/,"塩・こしょう"],
-  [/(黒こしょう|こしょう|胡椒|ブラックペッパー)/,"塩・こしょう"],
-  [/^(塩|食塩|あら塩|岩塩)$/,"塩"],
-  [/(味噌|みそ)/,"味噌"],
-  [/(米酢|穀物酢|黒酢|りんご酢|かんたん酢|^酢$)/,"酢"],
-  [/(ごま油|胡麻油|ゴマ油)/,"ごま油"],
-  [/(オリーブ油|オリーブオイル)/,"オリーブオイル"],
-  [/(サラダ油|キャノーラ油|植物油|調理油|^油$)/,"サラダ油"],
-  [/(だしの素|顆粒だし|和風だし|だし汁|ほんだし|白だし|かつおだし|昆布だし)/,"だしの素"],
-  [/(鶏ガラスープ|鶏ガラ|鶏がら|中華スープの素|シャンタン|ウェイパー)/,"鶏ガラスープの素"],
-  [/(コンソメ|ブイヨン)/,"コンソメ"],
-  [/(ポン酢|ぽん酢)/,"ポン酢"],
-  [/(めんつゆ|麺つゆ)/,"めんつゆ"],
-  [/ケチャップ/,"ケチャップ"],
-  [/マヨネーズ/,"マヨネーズ"],
-  [/オイスター/,"オイスターソース"],
-  [/(焼きそばソース|お好み焼きソース|中濃ソース|ウスターソース|とんかつソース|^ソース$)/,"ソース"],
-  [/(焼肉のたれ|焼き肉のたれ|すき焼きのたれ)/,"焼肉のたれ"],
-  [/片栗粉/,"片栗粉"],
-  [/(小麦粉|薄力粉|強力粉)/,"小麦粉"],
-  [/パン粉/,"パン粉"],
-  [/(すりごま|いりごま|白ごま|黒ごま|胡麻|^ごま$)/,"ごま"],
-  [/(生姜|しょうが)/,"生姜"],
-  [/(にんにく|ニンニク)/,"にんにく"],
-  [/(焼き海苔|焼きのり|焼海苔|^海苔$|^のり$)/,"焼き海苔"],
-  [/(乾燥わかめ|^わかめ$)/,"乾燥わかめ"],
-  [/(乾燥ひじき|^ひじき$)/,"乾燥ひじき"],
-  [/(かつお節|花かつお|削り節)/,"かつお節"],
-  [/塩昆布/,"塩昆布"],
-  [/青のり/,"青のり"],
-  [/バター/,"バター"],
-  [/(お?米|白米|白ごはん|ごはん|ご飯|炊いたご飯|雑穀米|玄米)$/,"お米"],
-  [/(ウインナー|ソーセージ)/,"ウインナー"],
-  [/ベーコン/,"ベーコン"],
-  [/ハム/,"ハム"],
-  [/ちくわ/,"ちくわ"],
-  [/(油揚げ|あぶらあげ)/,"油揚げ"],
-  [/食パン/,"食パン"],
-  [/クロワッサン/,"クロワッサン"],
-  [/(ロールパン|バターロール)/,"ロールパン"],
-  [/納豆/,"納豆"],
-  [/(梅干し|梅干|うめぼし)/,"梅干し"],
-  [/(大葉|青じそ|しそ)/,"大葉"],
-  [/ミニトマト/,"ミニトマト"],
-  [/(しめじ|シメジ)/,"しめじ"],
-  [/(えのき|エノキ)/,"えのき"],
-  [/(長ねぎ|長ネギ|小ねぎ|青ねぎ|万能ねぎ|^ねぎ$|^ネギ$)/,"長ねぎ"],
-  [/(玉ねぎ|たまねぎ|タマネギ)/,"玉ねぎ"],
-  [/(にんじん|人参|ニンジン)/,"にんじん"],
-  [/(じゃがいも|ジャガイモ|馬鈴薯)/,"じゃがいも"],
-  [/ピーマン/,"ピーマン"],
-  [/(きゅうり|キュウリ|胡瓜)/,"きゅうり"],
-  [/トマト/,"トマト"],
-  [/大根/,"大根"],
-  [/ごぼう/,"ごぼう"],
-  [/ほうれん草/,"ほうれん草"],
-  [/小松菜/,"小松菜"],
-  [/ブロッコリー/,"ブロッコリー"],
-  [/キャベツ/,"キャベツ"],
-  [/白菜/,"白菜"],
-  [/もやし/,"もやし"],
-  [/豆腐/,"豆腐"],
-  [/鶏もも/,"鶏もも肉"],
-  [/鶏むね/,"鶏むね肉"],
-  [/(豚こま|豚小間)/,"豚こま肉"],
-  [/(豚バラ|豚ばら)/,"豚バラ肉"],
-  [/豚ロース/,"豚ロース肉"],
-  [/(合いびき|合挽き|合びき)/,"合いびき肉"],
-  [/(鮭|しゃけ|シャケ)/,"鮭切り身"],
-  [/(さば|サバ)/,"さば切り身"],
-  [/(ぶり|ブリ)/,"ぶり切り身"],
-  [/(たら|タラ)/,"たら切り身"],
-  [/うどん/,"うどん"],
-  [/(焼きそば麺|中華麺)/,"焼きそば麺"],
-  [/(スパゲティ|スパゲッティ|パスタ)/,"パスタ"],
-  [/そうめん/,"そうめん"],
-  [/コーン/,"コーン缶"],
-  [/ツナ/,"ツナ缶"]
+  [/(醤油|しょうゆ|しょう油|だし醤油)/,"醤油"],[/みりん/,"みりん"],[/(料理酒|清酒|調理酒|^酒$)/,"料理酒"],[/(砂糖|上白糖|三温糖|きび砂糖|グラニュー糖|黒糖)/,"砂糖"],
+  [/(塩こしょう|塩コショウ|塩胡椒|黒こしょう|こしょう|胡椒|ブラックペッパー)/,"塩・こしょう"],[/^(塩|食塩|あら塩|岩塩)$/,"塩"],[/(味噌|みそ)/,"味噌"],[/(米酢|穀物酢|黒酢|りんご酢|かんたん酢|^酢$)/,"酢"],
+  [/(ごま油|胡麻油|ゴマ油)/,"ごま油"],[/(オリーブ油|オリーブオイル)/,"オリーブオイル"],[/(サラダ油|キャノーラ油|植物油|調理油|^油$)/,"サラダ油"],
+  [/(だしの素|顆粒だし|和風だし|だし汁|ほんだし|白だし|かつおだし|昆布だし)/,"だしの素"],[/(鶏ガラスープ|鶏ガラ|鶏がら|中華スープの素|シャンタン|ウェイパー)/,"鶏ガラスープの素"],
+  [/(コンソメ|ブイヨン)/,"コンソメ"],[/(ポン酢|ぽん酢)/,"ポン酢"],[/(めんつゆ|麺つゆ)/,"めんつゆ"],[/ケチャップ/,"ケチャップ"],[/マヨネーズ/,"マヨネーズ"],
+  [/オイスター/,"オイスターソース"],[/(焼きそばソース|お好み焼きソース|中濃ソース|ウスターソース|とんかつソース|^ソース$)/,"ソース"],[/(焼肉のたれ|焼き肉のたれ|すき焼きのたれ)/,"焼肉のたれ"],
+  [/片栗粉/,"片栗粉"],[/(小麦粉|薄力粉|強力粉)/,"小麦粉"],[/パン粉/,"パン粉"],[/(すりごま|いりごま|白ごま|黒ごま|胡麻|^ごま$)/,"ごま"],
+  [/(生姜|しょうが)/,"生姜"],[/(にんにく|ニンニク)/,"にんにく"],[/(焼き海苔|焼きのり|焼海苔|^海苔$|^のり$)/,"焼き海苔"],
+  [/(乾燥わかめ|^わかめ$)/,"乾燥わかめ"],[/(乾燥ひじき|^ひじき$)/,"乾燥ひじき"],[/(かつお節|花かつお|削り節)/,"かつお節"],[/塩昆布/,"塩昆布"],[/青のり/,"青のり"],[/バター/,"バター"],[/チーズ/,"チーズ"],
+  [/(お?米|白米|白ごはん|ごはん|ご飯|雑穀米|玄米)$/,"お米"],[/(ウインナー|ソーセージ)/,"ウインナー"],[/ベーコン/,"ベーコン"],[/ハム/,"ハム"],[/ちくわ/,"ちくわ"],[/(油揚げ|あぶらあげ)/,"油揚げ"],[/厚揚げ/,"厚揚げ"],
+  [/食パン/,"食パン"],[/クロワッサン/,"クロワッサン"],[/(ロールパン|バターロール)/,"ロールパン"],[/切り餅/,"切り餅"],[/納豆/,"納豆"],[/(梅干し|梅干|うめぼし)/,"梅干し"],
+  [/(大葉|青じそ|しそ)/,"大葉"],[/ミニトマト/,"ミニトマト"],[/(しめじ|シメジ)/,"しめじ"],[/(えのき|エノキ)/,"えのき"],[/(舞茸|まいたけ)/,"まいたけ"],[/しいたけ/,"しいたけ"],
+  [/(長ねぎ|長ネギ|小ねぎ|青ねぎ|万能ねぎ|^ねぎ$|^ネギ$)/,"長ねぎ"],[/(玉ねぎ|たまねぎ|タマネギ)/,"玉ねぎ"],[/(にんじん|人参|ニンジン)/,"にんじん"],[/(じゃがいも|ジャガイモ|馬鈴薯)/,"じゃがいも"],
+  [/ピーマン/,"ピーマン"],[/(きゅうり|キュウリ|胡瓜)/,"きゅうり"],[/トマト缶/,"トマト缶"],[/トマト/,"トマト"],[/大根/,"大根"],[/ごぼう/,"ごぼう"],[/れんこん/,"れんこん"],[/さつまいも/,"さつまいも"],[/里芋/,"里芋"],[/かぼちゃ/,"かぼちゃ"],
+  [/ほうれん草/,"ほうれん草"],[/小松菜/,"小松菜"],[/ブロッコリー/,"ブロッコリー"],[/キャベツ/,"キャベツ"],[/白菜/,"白菜"],[/レタス/,"レタス"],[/もやし/,"もやし"],[/なす/,"なす"],[/アスパラ/,"アスパラガス"],[/豆腐/,"豆腐"],
+  [/鶏もも/,"鶏もも肉"],[/鶏むね/,"鶏むね肉"],[/鶏ささみ/,"鶏ささみ"],[/(豚こま|豚小間)/,"豚こま肉"],[/(豚バラ|豚ばら)/,"豚バラ肉"],[/豚ロース/,"豚ロース肉"],[/(合いびき|合挽き|合びき)/,"合いびき肉"],
+  [/(鮭|サーモン|しゃけ|シャケ)/,"鮭切り身"],[/(さば|サバ)/,"さば切り身"],[/(ぶり|ブリ)/,"ぶり切り身"],[/(たら|たい|タラ|鯛)/,"白身魚切り身"],[/(えび|エビ)/,"えび"],[/(あさり|アサリ)/,"あさり"],[/(かき|牡蠣)/,"かき"],
+  [/マカロニ/,"マカロニ"],[/ラザニア/,"ラザニアシート"],[/うどん/,"うどん"],[/ほうとう/,"ほうとう麺"],[/ちゃんぽん/,"ちゃんぽん麺"],[/皿うどん/,"皿うどん麺"],[/(焼きそば麺|中華麺)/,"中華麺"],[/(スパゲティ|スパゲッティ|パスタ)/,"パスタ"],[/そうめん/,"そうめん"],[/そば/,"そば"],
+  [/コーン/,"コーン缶"],[/ツナ/,"ツナ缶"],[/ゆであずき/,"ゆであずき缶"],[/カレー/,"カレールウ"],[/シチュー/,"シチュールウ"]
 ];
-
 const SEASONING_RE=/(醤油|みりん|料理酒|酒|砂糖|塩|こしょう|味噌|酢|油|オイル|だし|スープ|コンソメ|ブイヨン|ソース|たれ|つゆ|ドレッシング|ケチャップ|マヨネーズ|ポン酢|めんつゆ|片栗粉|小麦粉|米粉|天ぷら粉|パン粉|ごま|生姜|にんにく|わさび|からし|マスタード|七味|一味|唐辛子|豆板醤|コチュジャン|甜麺醤|カレー|ルウ|はちみつ|ジャム|バター|チーズ|海苔|わかめ|ひじき|昆布|かつお節|青のり|切り干し大根|高野豆腐|乾燥|缶|スパイス|ハーブ|ローリエ|パセリ|バジル)/;
 const BOTTLE_RE=/(醤油|みりん|料理酒|酢|油|オイル|ポン酢|めんつゆ|つゆ|ソース|たれ|ドレッシング)/;
-const MEAT_ITEMS=new Set(["鶏もも肉","鶏むね肉","豚こま肉","豚バラ肉","豚ロース肉","合いびき肉","豚ひき肉"]);
+const MEAT_ITEMS=new Set(["鶏もも肉","鶏むね肉","鶏ささみ","豚こま肉","豚バラ肉","豚ロース肉","合いびき肉","豚ひき肉","鶏ひき肉","牛切り落とし","牛バラ肉","牛こま肉","牛ステーキ用肉","牛ロース薄切り","牛しゃぶしゃぶ用","牛すじ肉","牛もつ"]);
 const PACK_CONVERSION={
-  "ウインナー":{perPack:8,unit:"袋"},
-  "ちくわ":{perPack:5,unit:"袋"},
-  "ハム":{perPack:5,unit:"パック"},
-  "ベーコン":{perPack:5,unit:"パック"},
-  "油揚げ":{perPack:3,unit:"袋"},
-  "食パン":{perPack:6,unit:"斤"},
-  "クロワッサン":{perPack:4,unit:"袋"},
-  "ロールパン":{perPack:6,unit:"袋"},
-  "納豆":{perPack:3,unit:"セット(3P)"},
-  "梅干し":{perPack:12,unit:"パック"},
-  "大葉":{perPack:10,unit:"パック"},
-  "ミニトマト":{perPack:15,unit:"パック"},
-  "しめじ":{perPack:1,unit:"パック"},
-  "えのき":{perPack:1,unit:"パック"},
-  "ピーマン":{perPack:5,unit:"袋"},
-  "きゅうり":{perPack:3,unit:"袋"},
-  "にんじん":{perPack:3,unit:"袋"},
-  "玉ねぎ":{perPack:3,unit:"袋"},
-  "じゃがいも":{perPack:4,unit:"袋"},
-  "長ねぎ":{perPack:2,unit:"袋"},
-  "トマト":{perPack:3,unit:"パック"},
-  "鮭切り身":{perPack:4,unit:"パック"},
-  "さば切り身":{perPack:4,unit:"パック"},
-  "ぶり切り身":{perPack:4,unit:"パック"},
-  "たら切り身":{perPack:4,unit:"パック"},
-  "パスタ":{perPack:400,unit:"袋"},
-  "そうめん":{perPack:300,unit:"袋"}
+  "ウインナー":{perPack:8,unit:"袋"},"ちくわ":{perPack:5,unit:"袋"},"ハム":{perPack:5,unit:"パック"},"ベーコン":{perPack:5,unit:"パック"},"油揚げ":{perPack:3,unit:"袋"},"厚揚げ":{perPack:2,unit:"パック"},
+  "食パン":{perPack:6,unit:"斤"},"クロワッサン":{perPack:4,unit:"袋"},"ロールパン":{perPack:6,unit:"袋"},"納豆":{perPack:3,unit:"セット(3P)"},"梅干し":{perPack:12,unit:"パック"},"大葉":{perPack:10,unit:"パック"},
+  "ミニトマト":{perPack:15,unit:"パック"},"しめじ":{perPack:1,unit:"パック"},"えのき":{perPack:1,unit:"パック"},"まいたけ":{perPack:1,unit:"パック"},"しいたけ":{perPack:6,unit:"パック"},
+  "ピーマン":{perPack:5,unit:"袋"},"きゅうり":{perPack:3,unit:"袋"},"にんじん":{perPack:3,unit:"袋"},"玉ねぎ":{perPack:3,unit:"袋"},"じゃがいも":{perPack:4,unit:"袋"},"長ねぎ":{perPack:2,unit:"袋"},"トマト":{perPack:3,unit:"パック"},
+  "鮭切り身":{perPack:4,unit:"パック"},"さば切り身":{perPack:4,unit:"パック"},"ぶり切り身":{perPack:4,unit:"パック"},"白身魚切り身":{perPack:4,unit:"パック"},"パスタ":{perPack:400,unit:"袋"},"そうめん":{perPack:300,unit:"袋"},"マカロニ":{perPack:150,unit:"袋"},"ラザニアシート":{perPack:8,unit:"箱"}
 };
 const IGNORE_FOODS=new Set(["水","お湯","熱湯","冷水","氷","牛乳"]);
 let openBuyId=null;
 
 function canonFoodName(raw){
-  let s=String(raw||"").trim()
-    .replace(/（.*?）|\(.*?\)/g,"")
-    .replace(/\s*(大さじ|小さじ|カップ|ml|cc|適量|少々|ひとつまみ|お好み).*$/i,"")
-    .trim();
-  for(const[re,to]of FOOD_RULES){if(re.test(s))return to;}
-  return s;
+  let s=String(raw||"").trim().replace(/（.*?）|\(.*?\)/g,"").replace(/\s*(大さじ|小さじ|カップ|ml|cc|適量|少々|ひとつまみ|お好み).*$/i,"").trim();
+  for(const[re,to]of FOOD_RULES){if(re.test(s))return to;}return s;
 }
-
 function parseIngredientLine(line){
-  let t=String(line||"").trim().replace(/[：:]/g," ").replace(/（.*?）|\(.*?\)/g,"").replace(/[〜～][0-9.]+/g,"").trim();
-  if(!t)return null;
+  let t=String(line||"").trim().replace(/[：:]/g," ").replace(/（.*?）|\(.*?\)/g,"").replace(/[〜～][0-9.]+/g,"").trim();if(!t)return null;
   const uh=t.match(/^(.*?)\s*(大さじ|小さじ|カップ|適量|少々|ひとつまみ|お好みで?)\s*([0-9]+(?:\.[0-9]+)?(?:\/[0-9]+)?)?\s*(.*)$/);
-  if(uh&&uh[1].trim()){
-    const name=canonFoodName(uh[1].trim());
-    if(/^(適量|少々|ひとつまみ|お好みで?)$/.test(uh[2]))return{name,amount:0,unit:uh[2]};
-    const amt=uh[3]?(uh[3].includes("/")?Number(uh[3].split("/")[0])/Number(uh[3].split("/")[1]):Number(uh[3])):1;
-    return{name,amount:Number.isFinite(amt)?amt:1,unit:uh[2]};
-  }
-  const nm=t.match(/^(.+?)\s*([0-9]+(?:\.[0-9]+)?(?:\/[0-9]+)?)\s*(kg|g|グラム|ml|cc|L|合|膳|杯|個|本|枚|切れ|丁|玉|袋|パック|株|束|缶|かけ|cm|斤)?(.*)$/);
-  if(nm&&nm[1].trim()){
-    const amt=nm[2].includes("/")?Number(nm[2].split("/")[0])/Number(nm[2].split("/")[1]):Number(nm[2]);
-    return{name:canonFoodName(nm[1]),amount:Number.isFinite(amt)?amt:1,unit:(nm[3]||"").trim()};
-  }
+  if(uh&&uh[1].trim()){const n=canonFoodName(uh[1].trim());if(/^(適量|少々|ひとつまみ|お好みで?)$/.test(uh[2]))return{name:n,amount:0,unit:uh[2]};const amt=uh[3]?(uh[3].includes("/")?Number(uh[3].split("/")[0])/Number(uh[3].split("/")[1]):Number(uh[3])):1;return{name:n,amount:Number.isFinite(amt)?amt:1,unit:uh[2]};}
+  const nm=t.match(/^(.+?)\s*([0-9]+(?:\.[0-9]+)?(?:\/[0-9]+)?)\s*(kg|g|グラム|ml|cc|L|合|膳|杯|個|本|枚|切れ|丁|玉|袋|パック|株|束|缶|かけ|cm|斤|腹|尾|杯)?(.*)$/);
+  if(nm&&nm[1].trim()){const amt=nm[2].includes("/")?Number(nm[2].split("/")[0])/Number(nm[2].split("/")[1]):Number(nm[2]);return{name:canonFoodName(nm[1]),amount:Number.isFinite(amt)?amt:1,unit:(nm[3]||"").trim()};}
   return{name:canonFoodName(t),amount:1,unit:""};
 }
-
-function toRiceGrams(a,u){
-  u=String(u||"").trim();
-  if(u.includes("kg"))return a*1000;if(u==="g"||u==="グラム")return a;
-  if(u.includes("合"))return a*150;if(u.includes("膳")||u.includes("杯"))return a*65;
-  if(u.includes("袋"))return a*5000;return a*150;
-}
-function toMeatGrams(a,u){
-  u=String(u||"").trim();
-  if(u.includes("kg"))return a*1000;if(u==="g"||u==="グラム")return a;
-  if(u.includes("枚"))return a*250;if(u.includes("パック"))return a*300;return a*200;
-}
-function hasUsableStock(name){
-  return inventory.some(s=>canonFoodName(s.name)===name&&Number(s.amount)>0&&s.stockLevel!=="残り少し");
-}
+function toRiceGrams(a,u){u=String(u||"").trim();if(u.includes("kg"))return a*1000;if(u==="g"||u==="グラム")return a;if(u.includes("合"))return a*150;if(u.includes("膳")||u.includes("杯"))return a*65;if(u.includes("袋"))return a*5000;return a*150;}
+function toMeatGrams(a,u){u=String(u||"").trim();if(u.includes("kg"))return a*1000;if(u==="g"||u==="グラム")return a;if(u.includes("枚"))return a*250;if(u.includes("パック"))return a*300;return a*200;}
+function hasUsableStock(name){return inventory.some(s=>canonFoodName(s.name)===name&&Number(s.amount)>0&&s.stockLevel!=="残り少し");}
 function getShoppingGroup(name){
   const n=canonFoodName(name);
-  if(MEAT_ITEMS.has(n)||/(肉|鶏|豚|牛|ささみ|手羽|ひき肉|ミンチ|鮭|さば|ぶり|たら|あじ|さんま|まぐろ|魚|えび|いか|たこ|あさり|ほたて|ハム|ベーコン|ウインナー|ソーセージ|ちくわ|かまぼこ)/.test(n))return"🥩 肉・魚";
-  if(/(お米|米|パン|クロワッサン|ロールパン|バゲット|ベーグル|マフィン|うどん|そば|蕎麦|パスタ|スパゲティ|マカロニ|焼きそば|ラーメン|そうめん|春雨|餅|もち|餃子の皮)/.test(n)||/お米/.test(name))return"🍚 お米・パン・麺";
+  if(MEAT_ITEMS.has(n)||/(肉|鶏|豚|牛|ささみ|手羽|ひき肉|ミンチ|鮭|さば|ぶり|たら|たい|あじ|さんま|まぐろ|魚|えび|いか|たこ|あさり|はまぐり|かき|ほたて|ハム|ベーコン|ウインナー|ソーセージ|ちくわ|かまぼこ)/.test(n))return"🥩 肉・魚";
+  if(/(お米|米|パン|クロワッサン|ロールパン|バゲット|ベーグル|うどん|そば|蕎麦|パスタ|マカロニ|ラザニア|中華麺|ほうとう|ちゃんぽん|皿うどん|そうめん|餅|もち|餃子の皮|焼売の皮|せんべい)/.test(n)||/お米/.test(name))return"🍚 お米・パン・麺";
   if(/^(卵|たまご|豆腐|納豆|油揚げ|厚揚げ)$/.test(n)||/(豆腐|納豆|油揚げ|厚揚げ)/.test(n))return"🥚 卵・豆腐・大豆";
   if(SEASONING_RE.test(n))return"🧂 調味料・乾物";
   return"🥬 野菜・その他";
@@ -1094,116 +1298,33 @@ function getShoppingGroup(name){
 
 function buildShoppingFromPlans(){
   const rawMap=new Map();
-  mealPlans.forEach(day=>Object.values(day.menu||{}).forEach(meal=>Object.values(meal||{}).forEach(r=>{
-    if(!r)return;
-    extractIngredients(r.ingredients).forEach(l=>{
-      const item=parseIngredientLine(l);
-      if(!item||!item.name||IGNORE_FOODS.has(item.name)||item.amount===0)return;
-      if(!rawMap.has(item.name))rawMap.set(item.name,[]);
-      rawMap.get(item.name).push(item);
-    });
-  })));
-
+  mealPlans.forEach(day=>Object.values(day.menu||{}).forEach(meal=>Object.values(meal||{}).forEach(r=>{if(!r)return;extractIngredients(r.ingredients).forEach(l=>{const item=parseIngredientLine(l);if(!item||!item.name||IGNORE_FOODS.has(item.name)||item.amount===0)return;if(!rawMap.has(item.name))rawMap.set(item.name,[]);rawMap.get(item.name).push(item);});})));
   const next=[];
   rawMap.forEach((entries,name)=>{
-    if(SEASONING_RE.test(name)){
-      if(hasUsableStock(name))return;
-      const unit=BOTTLE_RE.test(name)?"本":/缶/.test(name)?"缶":"袋・個";
-      next.push({id:uid(),name,amount:1,unit,checked:false,purchased:false,price:0});
-      return;
-    }
-    if(name==="お米"){
-      const needG=entries.reduce((s,e)=>s+toRiceGrams(e.amount,e.unit),0);
-      const stockG=inventory.filter(s=>canonFoodName(s.name)==="お米"&&Number(s.amount)>0).reduce((s,e)=>s+toRiceGrams(Number(e.amount),e.unit||"kg"),0);
-      const remG=Math.max(0,needG-stockG);
-      if(remG>0){
-        if(remG<=5500)next.push({id:uid(),name:"お米（5kg）",amount:1,unit:"袋",checked:false,purchased:false,price:0});
-        else next.push({id:uid(),name:"お米（10kg）",amount:Math.ceil(remG/10000),unit:"袋",checked:false,purchased:false,price:0});
-      }
-      return;
-    }
-    if(name==="卵"){
-      const need=entries.reduce((s,e)=>s+(e.unit.includes("パック")?e.amount*10:e.amount),0);
-      const stock=inventory.filter(s=>canonFoodName(s.name)==="卵"&&Number(s.amount)>0).reduce((s,e)=>s+(String(e.unit||"").includes("パック")?Number(e.amount)*10:Number(e.amount)),0);
-      const rem=Math.max(0,need-stock);
-      if(rem>0)next.push({id:uid(),name:"卵",amount:Math.ceil(rem/10),unit:"パック",checked:false,purchased:false,price:0});
-      return;
-    }
-    if(MEAT_ITEMS.has(name)){
-      const needG=entries.reduce((s,e)=>s+toMeatGrams(e.amount,e.unit),0);
-      const stockG=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,e)=>s+toMeatGrams(Number(e.amount),e.unit||"g"),0);
-      const remG=Math.max(0,needG-stockG);
-      if(remG>0)next.push({id:uid(),name,amount:Math.ceil(remG/100)*100,unit:"g",checked:false,purchased:false,price:0});
-      return;
-    }
-    if(PACK_CONVERSION[name]){
-      const cfg=PACK_CONVERSION[name];
-      const need=entries.reduce((s,e)=>s+(e.unit===cfg.unit?e.amount*cfg.perPack:e.amount),0);
-      const stock=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,e)=>s+(e.unit===cfg.unit?Number(e.amount)*cfg.perPack:Number(e.amount)),0);
-      const rem=Math.max(0,need-stock);
-      if(rem>0)next.push({id:uid(),name,amount:Math.max(1,Math.ceil(rem/cfg.perPack)),unit:cfg.unit,checked:false,purchased:false,price:0});
-      return;
-    }
-    let total=0;const unitScore={};
-    entries.forEach(e=>{
-      let val=e.amount;
-      if(e.unit==="cm")val=e.amount*0.04;
-      else if(e.unit==="かけ")val=e.amount*0.5;
-      else if(e.unit==="枚"&&/^(キャベツ|白菜|レタス)$/.test(name))val=e.amount*0.1;
-      total+=val;
-      const cleanU=(e.unit==="枚"&&/^(キャベツ|白菜|レタス)$/.test(name))?"玉":e.unit;
-      if(cleanU&&cleanU!=="cm"&&cleanU!=="かけ")unitScore[cleanU]=(unitScore[cleanU]||0)+1;
-    });
-    const mainUnit=Object.keys(unitScore).sort((a,b)=>unitScore[b]-unitScore[a])[0]||entries[0].unit||"個";
-    const stock=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,x)=>s+Number(x.amount),0);
-    const rem=Math.max(0,total-stock);
-    if(rem>0)next.push({id:uid(),name,amount:Math.max(1,Math.ceil(rem)),unit:mainUnit,checked:false,purchased:false,price:0});
+    if(SEASONING_RE.test(name)){if(hasUsableStock(name))return;const unit=BOTTLE_RE.test(name)?"本":/缶/.test(name)?"缶":"袋・個";next.push({id:uid(),name,amount:1,unit,checked:false,purchased:false,price:0});return;}
+    if(name==="お米"){const ng=entries.reduce((s,e)=>s+toRiceGrams(e.amount,e.unit),0),sg=inventory.filter(s=>canonFoodName(s.name)==="お米"&&Number(s.amount)>0).reduce((s,e)=>s+toRiceGrams(Number(e.amount),e.unit||"kg"),0),rg=Math.max(0,ng-sg);if(rg>0)next.push({id:uid(),name:rg<=5500?"お米（5kg）":"お米（10kg）",amount:rg<=5500?1:Math.ceil(rg/10000),unit:"袋",checked:false,purchased:false,price:0});return;}
+    if(name==="卵"){const nd=entries.reduce((s,e)=>s+(e.unit.includes("パック")?e.amount*10:e.amount),0),st=inventory.filter(s=>canonFoodName(s.name)==="卵"&&Number(s.amount)>0).reduce((s,e)=>s+(String(e.unit||"").includes("パック")?Number(e.amount)*10:Number(e.amount)),0),rm=Math.max(0,nd-st);if(rm>0)next.push({id:uid(),name:"卵",amount:Math.ceil(rm/10),unit:"パック",checked:false,purchased:false,price:0});return;}
+    if(MEAT_ITEMS.has(name)){const ng=entries.reduce((s,e)=>s+toMeatGrams(e.amount,e.unit),0),sg=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,e)=>s+toMeatGrams(Number(e.amount),e.unit||"g"),0),rg=Math.max(0,ng-sg);if(rg>0)next.push({id:uid(),name,amount:Math.ceil(rg/100)*100,unit:"g",checked:false,purchased:false,price:0});return;}
+    if(PACK_CONVERSION[name]){const cfg=PACK_CONVERSION[name],nd=entries.reduce((s,e)=>s+(e.unit===cfg.unit?e.amount*cfg.perPack:e.amount),0),st=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,e)=>s+(e.unit===cfg.unit?Number(e.amount)*cfg.perPack:Number(e.amount)),0),rm=Math.max(0,nd-st);if(rm>0)next.push({id:uid(),name,amount:Math.max(1,Math.ceil(rm/cfg.perPack)),unit:cfg.unit,checked:false,purchased:false,price:0});return;}
+    let total=0;const us={};entries.forEach(e=>{let v=e.amount;if(e.unit==="cm")v=e.amount*0.04;else if(e.unit==="かけ")v=e.amount*0.5;else if(e.unit==="枚"&&/^(キャベツ|白菜|レタス)$/.test(name))v=e.amount*0.1;total+=v;const cu=(e.unit==="枚"&&/^(キャベツ|白菜|レタス)$/.test(name))?"玉":e.unit;if(cu&&cu!=="cm"&&cu!=="かけ")us[cu]=(us[cu]||0)+1;});
+    const mu=Object.keys(us).sort((a,b)=>us[b]-us[a])[0]||entries[0].unit||"個",st=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,x)=>s+Number(x.amount),0),rm=Math.max(0,total-st);
+    if(rm>0)next.push({id:uid(),name,amount:Math.max(1,Math.ceil(rm)),unit:mu,checked:false,purchased:false,price:0});
   });
-
-  shopping.filter(x=>x.manual).forEach(x=>next.push(x));
-  shopping=next;openBuyId=null;persistAll();renderShopping();renderHome();
+  shopping.filter(x=>x.manual).forEach(x=>next.push(x));shopping=next;openBuyId=null;persistAll();renderShopping();renderHome();
   alert("売り場別に大まかな買い出し単位で買い物リストを作成しました！");
 }
-
 function toggleBuyBox(id){openBuyId=(openBuyId===id)?null:id;renderShopping();}
-function clearCheckedShopping(){
-  const cnt=shopping.filter(x=>x.checked).length;if(!cnt)return alert("チェック済みの項目がありません。");
-  if(!confirm(`チェック済みの${cnt}品をリストから消しますか？`))return;
-  shopping=shopping.filter(x=>!x.checked);persistAll();renderShopping();renderHome();
-}
-
+function clearCheckedShopping(){const cnt=shopping.filter(x=>x.checked).length;if(!cnt)return alert("チェック済みの項目がありません。");if(confirm(`チェック済みの${cnt}品を消しますか？`)){shopping=shopping.filter(x=>!x.checked);persistAll();renderShopping();renderHome();}}
 function renderShopping(){
   const box=document.getElementById("shoppingList");if(!box)return;
-  const topControls=`
-    <button class="primary full" style="margin-top:0;margin-bottom:8px" id="makeShoppingFromPlans">🔄 献立からリストを更新（スリム統合）</button>
-    ${shopping.length?`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small">残り <strong>${shopping.filter(x=>!x.checked).length}</strong>品 ／ チェック済 ${shopping.filter(x=>x.checked).length}品</span><button type="button" class="mini-btn" onclick="clearCheckedShopping()">🧹 チェック済みを消す</button></div>`:""}
-  `;
-  if(!shopping.length){
-    box.innerHTML=topControls+`<p class="muted">買い物リストはまだありません。上のボタンを押すか、下から追加してください。</p>`;
-  }else{
-    const order=["🥩 肉・魚","🥬 野菜・その他","🥚 卵・豆腐・大豆","🍚 お米・パン・麺","🧂 調味料・乾物"];
-    const groups={};order.forEach(g=>groups[g]=[]);
-    shopping.forEach(item=>{(groups[getShoppingGroup(item.name)]||groups["🥬 野菜・その他"]).push(item);});
-    const body=order.filter(g=>groups[g].length).map(g=>`
-      <div class="shop-group-title">${g}</div>
-      ${groups[g].map(item=>{
-        const amtText=MEAT_ITEMS.has(canonFoodName(item.name))&&item.unit==="g"?`約${item.amount}g`:`${Number(item.amount||1)}${escapeHTML(item.unit||"")}`;
-        return`
-        <div class="shop-item${item.checked?" done":""}">
-          <div class="shop-row">
-            <label class="shop-left"><input type="checkbox" ${item.checked?"checked":""} onchange="toggleShoppingItem('${item.id}',this.checked)"><span class="shop-name">${escapeHTML(item.name)}</span></label>
-            <div class="shop-right"><span class="shop-amt">${amtText}</span><button type="button" class="mini-btn" onclick="toggleBuyBox('${item.id}')">💰</button><button type="button" class="mini-btn" onclick="deleteShoppingItem('${item.id}')">×</button></div>
-          </div>
-          ${openBuyId===item.id?`
-          <div class="shop-buy-box">
-            <div class="grid"><div><label style="margin-top:2px">数量</label><input type="number" min="0.1" step="0.1" id="buyQty-${item.id}" value="${Number(item.amount||1)}"></div><div><label style="margin-top:2px">金額（円）</label><input type="number" min="0" id="buyPrice-${item.id}" value="${Number(item.price||0)}"></div></div>
-            <label style="margin-top:6px">単位</label><input id="buyUnit-${item.id}" value="${escapeHTML(item.unit||"")}">
-            <div class="actions" style="margin-top:8px"><button class="primary mini-btn" onclick="recordShoppingPurchase('${item.id}',false)">購入を記録＆在庫へ</button><button class="mini-btn" onclick="recordShoppingPurchase('${item.id}',true)">もらいもの(0円)</button></div>
-          </div>`:""}
-        </div>`;
-      }).join("")}
-    `).join("");
-    box.innerHTML=topControls+body;
+  const top=`<button class="primary full" style="margin-top:0;margin-bottom:8px" id="makeShoppingFromPlans">🔄 献立からリストを更新（スリム統合）</button>${shopping.length?`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small">残り <strong>${shopping.filter(x=>!x.checked).length}</strong>品 ／ チェック済 ${shopping.filter(x=>x.checked).length}品</span><button type="button" class="mini-btn" onclick="clearCheckedShopping()">🧹 チェック済みを消す</button></div>`:""}`;
+  if(!shopping.length){box.innerHTML=top+`<p class="muted">買い物リストはまだありません。</p>`;}else{
+    const order=["🥩 肉・魚","🥬 野菜・その他","🥚 卵・豆腐・大豆","🍚 お米・パン・麺","🧂 調味料・乾物"],grp={};order.forEach(g=>grp[g]=[]);
+    shopping.forEach(i=>{(grp[getShoppingGroup(i.name)]||grp["🥬 野菜・その他"]).push(i);});
+    box.innerHTML=top+order.filter(g=>grp[g].length).map(g=>`<div class="shop-group-title">${g}</div>${grp[g].map(item=>{
+      const amt=MEAT_ITEMS.has(canonFoodName(item.name))&&item.unit==="g"?`約${item.amount}g`:`${Number(item.amount||1)}${escapeHTML(item.unit||"")}`;
+      return`<div class="shop-item${item.checked?" done":""}"><div class="shop-row"><label class="shop-left"><input type="checkbox" ${item.checked?"checked":""} onchange="toggleShoppingItem('${item.id}',this.checked)"><span class="shop-name">${escapeHTML(item.name)}</span></label><div class="shop-right"><span class="shop-amt">${amt}</span><button type="button" class="mini-btn" onclick="toggleBuyBox('${item.id}')">💰</button><button type="button" class="mini-btn" onclick="deleteShoppingItem('${item.id}')">×</button></div></div>${openBuyId===item.id?`<div class="shop-buy-box"><div class="grid"><div><label style="margin-top:2px">数量</label><input type="number" min="0.1" step="0.1" id="buyQty-${item.id}" value="${Number(item.amount||1)}"></div><div><label style="margin-top:2px">金額（円）</label><input type="number" min="0" id="buyPrice-${item.id}" value="${Number(item.price||0)}"></div></div><label style="margin-top:6px">単位</label><input id="buyUnit-${item.id}" value="${escapeHTML(item.unit||"")}"><div class="actions" style="margin-top:8px"><button class="primary mini-btn" onclick="recordShoppingPurchase('${item.id}',false)">購入を記録＆在庫へ</button><button class="mini-btn" onclick="recordShoppingPurchase('${item.id}',true)">もらいもの(0円)</button></div></div>`:""}</div>`;
+    }).join("")}`).join("");
   }
   document.getElementById("makeShoppingFromPlans")?.addEventListener("click",buildShoppingFromPlans);
 }
@@ -1212,36 +1333,29 @@ function deleteShoppingItem(id){shopping=shopping.filter(x=>x.id!==id);if(openBu
 function recordShoppingPurchase(id,gift){
   const item=shopping.find(x=>x.id===id);if(!item)return;
   const qty=Number(document.getElementById(`buyQty-${id}`)?.value),price=gift?0:Number(document.getElementById(`buyPrice-${id}`)?.value),unit=document.getElementById(`buyUnit-${id}`)?.value.trim()||item.unit||"個";
-  if(!(qty>0))return alert("購入数量を正しく入力してください。");if(!(price>=0)||!Number.isFinite(price))return alert("金額を正しく入力してください。");
+  if(!(qty>0)||!(price>=0)||!Number.isFinite(price))return alert("数量と金額を正しく入力してください。");
   const rec={id:uid(),name:item.name,quantity:qty,unit,price,gift:!!gift,date:todayString()};
   purchases.push(rec);addPurchaseToInventory(rec);shopping=shopping.filter(x=>x.id!==id);openBuyId=null;persistAll();renderAll();
   alert(gift?"もらいものを0円で記録し在庫に追加しました。":"購入金額を記録し在庫に追加しました。");
 }
-document.getElementById("addShoppingItem")?.addEventListener("click",()=>{
-  const name=document.getElementById("shoppingNewName").value.trim();if(!name)return alert("食材名を入力してください。");
-  shopping.push({id:uid(),name,amount:Number(document.getElementById("shoppingNewAmount").value)||1,unit:document.getElementById("shoppingNewUnit").value.trim(),checked:false,purchased:false,price:0,manual:true});
-  persistAll();["shoppingNewName","shoppingNewAmount","shoppingNewUnit"].forEach(id=>document.getElementById(id).value="");renderShopping();renderHome();
-});
+document.getElementById("addShoppingItem")?.addEventListener("click",()=>{const n=document.getElementById("shoppingNewName").value.trim();if(!n)return alert("食材名を入力してください。");shopping.push({id:uid(),name:n,amount:Number(document.getElementById("shoppingNewAmount").value)||1,unit:document.getElementById("shoppingNewUnit").value.trim(),checked:false,purchased:false,price:0,manual:true});persistAll();["shoppingNewName","shoppingNewAmount","shoppingNewUnit"].forEach(id=>document.getElementById(id).value="");renderShopping();renderHome();});
 function addPurchaseForm(){
   const box=document.getElementById("purchaseEntry");if(!box||document.getElementById("purchaseEntryForm"))return;
   box.innerHTML=`<div id="purchaseEntryForm"><label>食材名</label><input id="purchaseName" placeholder="例：にんじん"><div class="purchase-grid"><div><label>数量</label><input id="purchaseQuantity" type="number" min="0.1" step="0.1" value="1"></div><div><label>単位</label><input id="purchaseUnit" placeholder="本・袋・個"></div><div><label>支払金額（円）</label><input id="purchasePrice" type="number" min="0" value="0"></div></div><label><input id="purchaseGift" type="checkbox" style="width:auto"> もらいもの（0円で記録）</label><label>購入日</label><input id="purchaseDate" type="date" value="${todayString()}"><button class="primary full" id="savePurchase">購入内容を保存して在庫に追加</button><div id="purchaseStatus" class="small" style="margin-top:6px"></div></div>`;
   document.getElementById("purchaseGift")?.addEventListener("change",e=>{const p=document.getElementById("purchasePrice");if(e.target.checked)p.value=0;p.disabled=e.target.checked;});
   document.getElementById("savePurchase")?.addEventListener("click",()=>{
-    const name=document.getElementById("purchaseName").value.trim(),quantity=Number(document.getElementById("purchaseQuantity").value),unit=document.getElementById("purchaseUnit").value.trim()||"個";
-    const gift=document.getElementById("purchaseGift").checked,price=gift?0:Number(document.getElementById("purchasePrice").value),date=document.getElementById("purchaseDate").value,st=document.getElementById("purchaseStatus");
-    if(!name||!(quantity>0)||!(price>=0)||!date){st.textContent="入力内容を確認してください。";return;}
-    const rec={id:uid(),name,quantity,unit,price,gift,date};purchases.push(rec);addPurchaseToInventory(rec);persistAll();st.textContent="保存しました！";
+    const n=document.getElementById("purchaseName").value.trim(),q=Number(document.getElementById("purchaseQuantity").value),u=document.getElementById("purchaseUnit").value.trim()||"個",g=document.getElementById("purchaseGift").checked,p=g?0:Number(document.getElementById("purchasePrice").value),d=document.getElementById("purchaseDate").value,st=document.getElementById("purchaseStatus");
+    if(!n||!(q>0)||!(p>=0)||!d){st.textContent="入力内容を確認してください。";return;}
+    const rec={id:uid(),name:n,quantity:q,unit:u,price:p,gift:g,date:d};purchases.push(rec);addPurchaseToInventory(rec);persistAll();st.textContent="保存しました！";
     ["purchaseName","purchaseUnit"].forEach(id=>document.getElementById(id).value="");document.getElementById("purchaseQuantity").value=1;document.getElementById("purchasePrice").value=0;document.getElementById("purchaseGift").checked=false;document.getElementById("purchasePrice").disabled=false;renderAll();
   });
 }
 function addPurchaseToInventory(p){
   const name=canonFoodName(p.name||"");if(!name)return;
-  const cleanName=/^お米/.test(p.name)?"お米":name;
-  const unit=p.unit||"個",amount=/^お米（5kg）/.test(p.name)?Number(p.quantity)*5:/^お米（10kg）/.test(p.name)?Number(p.quantity)*10:Number(p.quantity||0);
-  const saveUnit=/^お米（(5|10)kg）/.test(p.name)?"kg":unit;
-  const ex=inventory.find(i=>canonFoodName(i.name)===cleanName&&(i.unit||"個")===saveUnit);
-  if(ex){ex.amount=(Number(ex.amount)||0)+amount;ex.price=(Number(ex.price)||0)+(Number(p.price)||0);ex.stockLevel="";}
-  else{inventory.unshift({id:uid(),name:cleanName,amount,unit:saveUnit,expiry:"",category:"その他",source:p.gift?"もらいもの":"購入",price:Number(p.price)||0,createdAt:p.date||todayString()});}
+  const cn=/^お米/.test(p.name)?"お米":name,u=p.unit||"個",amt=/^お米（5kg）/.test(p.name)?Number(p.quantity)*5:/^お米（10kg）/.test(p.name)?Number(p.quantity)*10:Number(p.quantity||0),su=/^お米（(5|10)kg）/.test(p.name)?"kg":u;
+  const ex=inventory.find(i=>canonFoodName(i.name)===cn&&(i.unit||"個")===su);
+  if(ex){ex.amount=(Number(ex.amount)||0)+amt;ex.price=(Number(ex.price)||0)+(Number(p.price)||0);ex.stockLevel="";}
+  else{inventory.unshift({id:uid(),name:cn,amount:amt,unit:su,expiry:"",category:"その他",source:p.gift?"もらいもの":"購入",price:Number(p.price)||0,createdAt:p.date||todayString()});}
 }
 
 /* カレンダー・ホーム・履歴・費用・お弁当 */
@@ -1256,21 +1370,15 @@ function renderCalendar(){
       if(plan?.menu){const dish=ml=>ml?.["主菜"]?.name||ml?.["主食"]?.name||"";if(dish(plan.menu.breakfast))lbl+=`<span class="calendar-meal">朝 ${escapeHTML(dish(plan.menu.breakfast))}</span>`;if(dish(plan.menu.lunch))lbl+=`<span class="calendar-meal lunch">昼 ${escapeHTML(dish(plan.menu.lunch))}</span>`;if(dish(plan.menu.dinner))lbl+=`<span class="calendar-meal dinner">夕 ${escapeHTML(dish(plan.menu.dinner))}</span>`;}
       html+=`<button type="button" class="calendar-day${date===today?" today":""}${date===sel?" selected":""}" onclick="selectCalendarDate('${date}')"><span class="calendar-number">${d}</span>${lbl}</button>`;
     }
-    const tr=(7-((first+last)%7))%7;for(let i=0;i<tr;i++)html+=`<div class="calendar-day other"></div>`;
-    g.innerHTML=html;
+    const tr=(7-((first+last)%7))%7;for(let i=0;i<tr;i++)html+=`<div class="calendar-day other"></div>`;g.innerHTML=html;
   });
 }
 function changeCalendarMonth(a){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+a,1);renderCalendar();}
-function createMealForDate(date){
-  const el=document.getElementById("mealStartDate");if(el)el.value=date;
-  showTab("meal");
-}
+function createMealForDate(date){const el=document.getElementById("mealStartDate");if(el)el.value=date;showTab("meal");}
 function selectCalendarDate(date){
-  selectedCalendarDate=new Date(date+"T00:00:00");
-  calendarMonth=new Date(selectedCalendarDate.getFullYear(),selectedCalendarDate.getMonth(),1);
+  selectedCalendarDate=new Date(date+"T00:00:00");calendarMonth=new Date(selectedCalendarDate.getFullYear(),selectedCalendarDate.getMonth(),1);
   renderCalendar();renderSelectedDayMenu();
-  const isHome=!document.getElementById("homePage")?.classList.contains("hidden");
-  const target=document.getElementById(isHome?"homeSelectedCard":"calendarSelectedCard");
+  const isHome=!document.getElementById("homePage")?.classList.contains("hidden"),target=document.getElementById(isHome?"homeSelectedCard":"calendarSelectedCard");
   if(target)setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),40);
 }
 function renderSelectedDayMenu(){
@@ -1289,33 +1397,20 @@ function renderHome(){
   const hs=document.getElementById("homeShopping"),rem=shopping.filter(i=>!i.checked&&!i.purchased);
   if(hs)hs.innerHTML=rem.length?`<strong>${rem.length}品</strong><p class="small">${rem.slice(0,3).map(i=>escapeHTML(i.name)).join("・")}${rem.length>3?" ほか":""}</p>`:`<p class="muted">買い物リストは空です。</p>`;
 }
-function renderMealHistory(){
-  const t=document.getElementById("mealHistory");if(!t)return;
-  t.innerHTML=mealPlans.length?[...mealPlans].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(d=>`<div class="result"><strong>${formatDateJP(d.date)}</strong><p class="small">${d.people||1}人分 ${d.theme?"・ "+escapeHTML(d.theme):""}</p><div class="actions"><button onclick="showSavedDay('${d.date}')">献立を見る</button><button onclick="deleteMealPlan('${d.date}')">削除</button></div></div>`).join(""):"<p class='muted'>保存した献立はありません。</p>";
-}
-function showSavedDay(date){
-  selectedCalendarDate=new Date(date+"T00:00:00");calendarMonth=new Date(selectedCalendarDate.getFullYear(),selectedCalendarDate.getMonth(),1);
-  showTab("calendar");
-  setTimeout(()=>{document.getElementById("calendarSelectedCard")?.scrollIntoView({behavior:"smooth",block:"start"});},80);
-}
+function renderMealHistory(){const t=document.getElementById("mealHistory");if(t)t.innerHTML=mealPlans.length?[...mealPlans].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(d=>`<div class="result"><strong>${formatDateJP(d.date)}</strong><p class="small">${d.people||1}人分 ${d.theme?"・ "+escapeHTML(d.theme):""}</p><div class="actions"><button onclick="showSavedDay('${d.date}')">献立を見る</button><button onclick="deleteMealPlan('${d.date}')">削除</button></div></div>`).join(""):"<p class='muted'>保存した献立はありません。</p>";}
+function showSavedDay(date){selectedCalendarDate=new Date(date+"T00:00:00");calendarMonth=new Date(selectedCalendarDate.getFullYear(),selectedCalendarDate.getMonth(),1);showTab("calendar");setTimeout(()=>{document.getElementById("calendarSelectedCard")?.scrollIntoView({behavior:"smooth",block:"start"});},80);}
 function deleteMealPlan(date){if(confirm("この日の献立を削除しますか？")){mealPlans=mealPlans.filter(d=>d.date!==date);persistAll();renderAll();}}
 function renderCosts(){
-  const recs=Array.isArray(purchases)?purchases:[],today=new Date(),sw=new Date(today);
-  sw.setDate(today.getDate()-((today.getDay()+6)%7));sw.setHours(0,0,0,0);const sm=new Date(today.getFullYear(),today.getMonth(),1);
+  const recs=Array.isArray(purchases)?purchases:[],today=new Date(),sw=new Date(today);sw.setDate(today.getDate()-((today.getDay()+6)%7));sw.setHours(0,0,0,0);const sm=new Date(today.getFullYear(),today.getMonth(),1);
   document.getElementById("totalCost").textContent=formatYen(recs.reduce((s,p)=>s+(Number(p.price)||0),0));
   document.getElementById("weeklyCost").textContent=formatYen(recs.filter(p=>new Date((p.date||todayString())+"T00:00:00")>=sw).reduce((s,p)=>s+(Number(p.price)||0),0));
   document.getElementById("monthlyCost").textContent=formatYen(recs.filter(p=>{const d=new Date((p.date||todayString())+"T00:00:00");return d>=sm&&d.getMonth()===today.getMonth()&&d.getFullYear()===today.getFullYear();}).reduce((s,p)=>s+(Number(p.price)||0),0));
   document.getElementById("purchaseHistory").innerHTML=recs.length?recs.slice().reverse().map(p=>`<div class="purchase-row"><div class="row" style="justify-content:space-between"><strong>${escapeHTML(p.name)}</strong><strong>${formatYen(p.price)}</strong></div><div class="small">${formatDateJP(p.date)} ・ ${Number(p.quantity||0)} ${escapeHTML(p.unit||"")} ${p.gift?"・もらいもの":""}</div></div>`).join(""):"<p class='muted'>購入履歴はまだありません。</p>";
-  const period=document.getElementById("costPeriod")?.value||"month",grp={};
-  recs.forEach(p=>{const d=new Date((p.date||todayString())+"T00:00:00");if(Number.isNaN(d.getTime()))return;const k=period==="week"?dateKey(d):`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;grp[k]=(grp[k]||0)+(Number(p.price)||0);});
+  const period=document.getElementById("costPeriod")?.value||"month",grp={};recs.forEach(p=>{const d=new Date((p.date||todayString())+"T00:00:00");if(Number.isNaN(d.getTime()))return;const k=period==="week"?dateKey(d):`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;grp[k]=(grp[k]||0)+(Number(p.price)||0);});
   const keys=Object.keys(grp).sort().slice(period==="week"?-7:-6),max=Math.max(1,...keys.map(k=>grp[k]));
   document.getElementById("costChart").innerHTML=keys.length?keys.map(k=>`<div class="cost-bar-row"><span>${k}</span><div class="cost-bar"><span style="width:${grp[k]/max*100}%"></span></div><strong>${formatYen(grp[k])}</strong></div>`).join(""):"<p class='muted'>集計できる購入記録がありません。</p>";
 }
-function renderLeftoverChoices(){
-  const box=document.getElementById("leftoverList");if(!box)return;
-  const y=new Date();y.setDate(y.getDate()-1);const dinner=mealPlans.find(p=>p.date===dateKey(y))?.menu?.dinner||{},dishes=Object.values(dinner).filter(Boolean);
-  box.innerHTML=dishes.length?dishes.map(r=>`<label><input type="checkbox" class="leftover-choice" value="${escapeHTML(r.id)}" style="width:auto"> ${escapeHTML(r.name)}</label>`).join(""):"<p class='muted'>前日の夕食の保存献立がありません。</p>";
-}
+function renderLeftoverChoices(){const box=document.getElementById("leftoverList");if(!box)return;const y=new Date();y.setDate(y.getDate()-1);const dishes=Object.values(mealPlans.find(p=>p.date===dateKey(y))?.menu?.dinner||{}).filter(Boolean);box.innerHTML=dishes.length?dishes.map(r=>`<label><input type="checkbox" class="leftover-choice" value="${escapeHTML(r.id)}" style="width:auto"> ${escapeHTML(r.name)}</label>`).join(""):"<p class='muted'>前日の夕食の保存献立がありません。</p>";}
 document.getElementById("makeBento")?.addEventListener("click",()=>{
   const people=Math.max(1,Math.min(15,Number(document.getElementById("bentoPeople").value)||4)),per=Math.max(0,Number(document.getElementById("bentoBudget").value)||0),tot=per*people,maxTime=Math.min(30,Number(document.getElementById("bentoTime").value)||30);
   const wanted=document.getElementById("bentoWanted").value.trim(),avoid=document.getElementById("bentoAvoid").value.trim(),sel=[...document.querySelectorAll(".leftover-choice:checked")].map(x=>x.value);
@@ -1331,52 +1426,37 @@ function renderBentoHistory(){document.getElementById("bentoHistory").innerHTML=
 function deleteBento(id){if(confirm("削除しますか？")){bentoHistory=bentoHistory.filter(x=>x.id!==id);persistAll();renderBentoHistory();}}
 function renderCookingHistory(){document.getElementById("cookingHistory").innerHTML=cookingHistory.length?cookingHistory.slice().reverse().map(i=>`<div class="result"><strong>${escapeHTML(i.name||"料理")}</strong><p class="small">${formatDateJP(i.date)}</p></div>`).join(""):"<p class='muted'>調理履歴はまだありません。</p>";}
 
-/* 味付け早見表（タグ選択＋詳しい作り方手順） */
+/* 味付け早見表（タグ選択＋細かい作り方） */
 const TASTE_GUIDE=[
-  {name:"照り焼きだれ",group:"黄金比・たれ",ratio:"醤油：みりん：酒：砂糖＝2：2：2：1",amount:"醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1",base:4,prep:"鶏肉は余分な脂と筋を取り、皮目にフォークで数か所穴を開けておく。",steps:["フライパンに油をひき、鶏肉の皮目を下にして中火で4〜5分焼く。","焼き色がついたら裏返し、蓋をして弱火で3〜4分蒸し焼きにする。","余分な脂をキッチンペーパーで拭き取り、合わせた【照り焼きだれ】を回し入れる。","強めの中火でフライパンを揺すりながら、煮汁にとろみと照りが出るまで煮絡める。"],tip:"最後にたれを煮詰めすぎないのがふっくら仕上げるコツ。"},
-  {name:"甘辛だれ",group:"黄金比・たれ",ratio:"醤油：みりん：砂糖＝2：2：1",amount:"醤油大さじ2・みりん大さじ2・砂糖大さじ1",base:4,prep:"調味料はあらかじめ小皿で混ぜ、砂糖を溶かしておく。",steps:["肉団子・豚こま・揚げたさつまいもなどの具材に火を通す。","一度火を弱め、混ぜ合わせた【甘辛だれ】を全体に回しかける。","中火に戻し、汁気が少なくなって全体にツヤが出るまで手早く絡める。"],tip:"仕上げにいりごまを振ると香ばしさがアップします。"},
-  {name:"生姜焼きだれ",group:"たれ",ratio:"醤油：みりん：酒＝1：1：1",amount:"醤油大さじ2・みりん大さじ2・酒大さじ2＋おろし生姜大さじ1",base:4,prep:"豚肉は焼く直前に軽く小麦粉を振るとたれが絡みやすい。玉ねぎは薄切りに。",steps:["フライパンで豚肉と玉ねぎを中火で色が変わるまで炒める。","余分な脂を軽く拭き取り、混ぜた【生姜焼きだれ】を加える。","汁気が半分ほどになり、肉にツヤよく絡んだら火を止める。"],tip:"すりおろし生姜を半分は煮絡め用、半分を仕上げに加えると香りが立ちます。"},
-  {name:"南蛮だれ",group:"黄金比・たれ",ratio:"醤油：酢：砂糖＝1：1：1",amount:"醤油大さじ2・酢大さじ2・砂糖大さじ2",base:4,prep:"玉ねぎの薄切りや長ねぎのみじん切りをたれに混ぜておくと食べやすい。",steps:["ボウルに醤油・酢・砂糖を混ぜ、電子レンジ600Wで30秒温めて砂糖を溶かす。","熱いうちに唐揚げや焼いた魚（鮭・さば・鶏むね等）を浸す。","上下を返して10分ほど味を馴染ませる。"],tip:"お好みで輪切り唐辛子を少し入れると大人向けのピリ辛味になります。"},
-  {name:"三杯酢",group:"黄金比・たれ",ratio:"酢：醤油：砂糖＝3：1：2",amount:"酢大さじ3・醤油大さじ1・砂糖大さじ2",base:4,prep:"きゅうりは薄切りにして塩もみし、10分置いてしっかり水気を絞る。",steps:["小皿に酢・醤油・砂糖を入れ、砂糖のザラつきがなくなるまでよく混ぜる。","わかめやタコ・カニカマ、しっかり水気を絞ったきゅうりとボウルで和える。","食べる直前まで冷蔵庫で5分ほど冷やす。"],tip:"食材の水気はしっかり絞らないと味が薄まります。"},
-  {name:"ごまドレッシング",group:"ドレッシング",ratio:"すりごま：マヨ：酢：醤油＝2：2：1：1",amount:"すりごま大さじ2・マヨネーズ大さじ2・酢大さじ1・醤油大さじ1・砂糖小さじ1",base:4,prep:"砂糖を加えるとマヨネーズと酢の角が取れてまろやかになる。",steps:["ボウルにマヨネーズ・酢・醤油・砂糖を入れて泡立て器（または箸）でよく混ぜる。","すりごまを加えて混ぜ合わせる。","固い場合は水または牛乳を小さじ1ずつ足して好みのとろみに調える。"],tip:"生野菜サラダだけでなく、冷しゃぶや蒸し鶏のたれにも最適です。"},
-  {name:"和風ドレッシング",group:"ドレッシング",ratio:"醤油：酢：油＝1：1：1",amount:"醤油大さじ2・酢大さじ2・サラダ油大さじ2・砂糖小さじ1",base:4,prep:"すりおろし玉ねぎを大さじ1加えるとお店風の味になる。",steps:["清潔な瓶またはボウルに醤油・酢・砂糖を入れ、砂糖が溶けるまで混ぜる。","油を少しずつ加えながらよく撹拌し、乳化（少し白っぽくとろっと）させる。","食べる直前にサラダにかける。"],tip:"油の半分をごま油に変えると中華風・チョレギ風になります。"},
-  {name:"筑前煮",group:"煮物",ratio:"だし：醤油：みりん：酒：砂糖＝10：1：1：1：0.5",amount:"だし400ml・醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1",base:4,prep:"ごぼう・れんこんは乱切りにして水にさらし、にんじん・こんにゃくは一口大、鶏肉は大きめに切る。",steps:["鍋にごま油大さじ1を熱し、鶏肉を表面が白くなるまで炒め、続けて根菜類とこんにゃくを加えて油が回るまで炒める。","だし・酒・砂糖・みりんを入れて沸騰したらアクを取り、落とし蓋をして弱めの中火で10分煮る。","醤油を回し入れ、再び落とし蓋をしてさらに10分ほど根菜が柔らかくなるまで煮る。","最後に蓋を外して強火にし、鍋を揺すりながら煮汁を具材に照りよく絡める。"],tip:"煮物は一度冷ますと味が芯までしっかり染み込みます。"},
-  {name:"肉じゃが",group:"煮物",ratio:"だし：醤油：みりん：酒：砂糖＝10：1：1：1：1",amount:"だし300ml・醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ2",base:4,prep:"じゃがいもは大きめの一口大に切り水にさらす。玉ねぎはくし切り、にんじんは乱切りに。",steps:["鍋に油を熱して牛肉（または豚肉）を炒め、色が変わったら野菜を加えて2分ほど炒める。","だしと酒・砂糖・みりんを加え、沸騰したらアクを取る。","落とし蓋をして弱めの中火で10分煮たあと、醤油を加えてさらに10分煮る。","じゃがいもに竹串がスッと刺さったら火を止め、10分ほど蒸らして味を含ませる。"],tip:"煮汁は具材の半分くらいが目安。混ぜすぎると芋が煮崩れます。"},
-  {name:"かぼちゃの煮物",group:"煮物",ratio:"だし：醤油：みりん：砂糖＝10：1：1：1",amount:"だし200ml・醤油大さじ1・みりん大さじ1・砂糖大さじ1",base:4,prep:"種とワタを取り、食べやすい一口大に切って皮の角を少し面取りする。",steps:["鍋にかぼちゃを「皮を下」にして重ならないように並べる。","だし・調味料をすべて加え、中火にかけて沸騰させる。","沸騰したら弱火にして落とし蓋をし、12〜15分ほど煮汁が少なくなるまで煮る。","竹串がスッと通ったら火を止め、蓋を取って粗熱を取る。"],tip:"途中で箸で触らないのが煮崩れを防ぐ最大のポイントです。"},
-  {name:"ぶり大根",group:"煮物",ratio:"水：酒：醤油：みりん：砂糖＝5：2：1：1：1",amount:"水200ml・酒80ml・醤油大さじ2.5・みりん大さじ2.5・砂糖大さじ2.5・生姜薄切り3枚",base:4,prep:"大根は2cm厚の半月切りにして水で15分下ゆでする。ぶりは熱湯を回しかけて霜降りし冷水で血合いを洗う。",steps:["鍋に水・酒・砂糖・みりん・生姜を入れて沸かし、下ゆでした大根を並べて中火で10分煮る。","ぶりの切り身と醤油を加え、落とし蓋をして弱めの中火で15分煮る。","途中でスプーンで煮汁をぶりの上から数回まわしかける。","蓋を外して2〜3分煮汁を煮詰め、ツヤが出たら完成。"],tip:"ぶりの霜降りと大根の下ゆでをすると臭みが全く出ません。"},
-  {name:"さばの味噌煮",group:"煮物",ratio:"水：酒：味噌：みりん：砂糖＝4：4：2：1：1",amount:"水100ml・酒100ml・味噌大さじ2・みりん大さじ1・砂糖大さじ1・生姜薄切り3枚",base:4,prep:"さばの皮目に十字の切り込みを入れ、熱湯をさっとかけて霜降りし水気を拭く。",steps:["フライパンに水・酒・みりん・砂糖・生姜を入れて沸騰させる。","さばを皮目を上にして並べ、落とし蓋（アルミホイル等）をして中火で7〜8分煮る。","煮汁を少しお玉に取り、味噌を溶きほぐしてからフライパンに戻し入れる。","落とし蓋を外し、煮汁をさばにかけながらとろみがつくまで3分ほど煮詰める。"],tip:"味噌は最初に入れず、最後に加えると香りが飛ばず焦げにくくなります。"},
-  {name:"ひじきの煮物",group:"煮物",ratio:"だし：醤油：みりん：砂糖＝10：1：1：1",amount:"だし200ml・醤油大さじ1.5・みりん大さじ1.5・砂糖大さじ1",base:4,prep:"乾燥ひじきは水で15分戻してよく洗い水気を切る。にんじんは細切り、油揚げは油抜きして細切りに。",steps:["鍋にごま油小さじ2を熱し、ひじき・にんじん・油揚げを中火で2分ほど炒める。","だしと調味料をすべて加え、弱めの中火で10〜12分ほど煮る。","煮汁がほぼなくなるまで煮含め、全体を大きく混ぜて火を止める。"],tip:"大豆の水煮や枝豆を最後に加えると彩りと栄養がアップします。"},
-  {name:"魚の煮付け",group:"煮物",ratio:"酒：水：醤油：みりん：砂糖＝2：2：1：1：1",amount:"酒100ml・水100ml・醤油大さじ2.5・みりん大さじ2.5・砂糖大さじ2.5",base:4,prep:"切り身は皮目に切り込みを入れ、塩を軽く振って10分置き出てきた水気を拭き取る。",steps:["フライパンに調味料と水・生姜を入れて強めの中火で沸騰させる。","沸騰したところに魚を皮目を上にして重ならないよう並べる。","落とし蓋をして中火で8〜10分煮る。","落とし蓋を外し、煮汁を回しかけながら2分ほど煮詰める。"],tip:"煮汁がしっかり沸騰してから魚を入れると身が締まって崩れません。"},
-  {name:"味噌汁",group:"汁物",ratio:"だし200mlに味噌大さじ1〜1.5",amount:"だし汁800ml・味噌大さじ4〜5",base:4,prep:"根菜類は水から、葉物や豆腐・わかめは沸騰後に入れる。",steps:["鍋にだし汁と根菜類を入れて中火にかけ、火が通るまで煮る。","豆腐・わかめなど火が通りやすい具材を加えて1分ほど温める。","一度火を止め、お玉に味噌を取ってだし汁で溶き入れる。","再び火をつけ、沸騰する直前に火を止める。"],tip:"味噌を入れた後にグラグラ沸騰させると風味が消えてしまいます。"},
-  {name:"中華スープ",group:"汁物",ratio:"水200ml：鶏ガラ小さじ1",amount:"水800ml・鶏ガラスープの素小さじ4・醤油小さじ1・ごま油小さじ1",base:4,prep:"卵を入れる場合は溶きほぐしておく。",steps:["鍋に水と鶏ガラスープの素・具材を入れて火にかける。","具材が柔らかくなったら醤油と塩こしょうで味を調える。","溶き卵を入れる場合は、沸騰した状態で少しずつ細く回し入れ、5秒待って一混ぜし火を止める。","仕上げにごま油を垂らす。"],tip:"卵を入れた直後はかき混ぜず、5秒待ってから大きく一混ぜすると綺麗なかき玉になります。"},
-  {name:"コンソメスープ",group:"汁物",ratio:"水300mlに固形コンソメ1個",amount:"水700ml・固形コンソメ2個・塩こしょう少々",base:4,prep:"キャベツ・玉ねぎ・にんじん・ベーコンは食べやすい大きさに切る。",steps:["鍋に少量の油を熱し、ベーコンと野菜をさっと炒める。","水とコンソメを加えて中火にし、沸騰したら弱火にして野菜が柔らかくなるまで7〜10分煮る。","味を見て塩・黒こしょうで調える。"],tip:"炒めてから煮ることで野菜の甘みとベーコンのコクがしっかり出ます。"}
+  {name:"照り焼きだれ",group:"黄金比・たれ",ratio:"醤油：みりん：酒：砂糖＝2：2：2：1",amount:"醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1",base:4,prep:"鶏肉は皮目にフォークで数か所穴を開けておく。",steps:["中火で皮目から4〜5分焼き裏返して蓋をし3分蒸し焼きにする。","余分な脂を拭いてから混ぜたたれを回し入れツヤよく絡める。"],tip:"最後にたれを煮詰めすぎないのがふっくら仕上げるコツ。"},
+  {name:"甘辛だれ",group:"黄金比・たれ",ratio:"醤油：みりん：砂糖＝2：2：1",amount:"醤油大さじ2・みりん大さじ2・砂糖大さじ1",base:4,prep:"調味料を小皿で混ぜ砂糖を溶かしておく。",steps:["肉団子や豚こまに火を通し一度弱火にする。","甘辛だれを回しかけ、中火でツヤが出るまで手早く絡める。"],tip:"仕上げにいりごまを振ると香ばしさがアップします。"},
+  {name:"生姜焼きだれ",group:"たれ",ratio:"醤油：みりん：酒＝1：1：1",amount:"醤油大さじ2・みりん大さじ2・酒大さじ2＋おろし生姜大さじ1",base:4,prep:"豚肉に薄く小麦粉を振るとたれが絡みやすい。",steps:["豚肉と玉ねぎを中火で炒め余分な脂を拭く。","混ぜたたれを加え汁気が半分になるまで絡める。"],tip:"生姜を仕上げにも少し足すと香りが立ちます。"},
+  {name:"南蛮だれ",group:"黄金比・たれ",ratio:"醤油：酢：砂糖＝1：1：1",amount:"醤油大さじ2・酢大さじ2・砂糖大さじ2",base:4,prep:"刻みねぎや玉ねぎ薄切りを混ぜておく。",steps:["調味料を混ぜ600Wで30秒温めて砂糖を溶かす。","揚げたて・焼きたての魚や鶏肉を10分浸す。"],tip:"輪切り唐辛子を少し加えるとピリッと引き締まります。"},
+  {name:"三杯酢",group:"黄金比・たれ",ratio:"酢：醤油：砂糖＝3：1：2",amount:"酢大さじ3・醤油大さじ1・砂糖大さじ2",base:4,prep:"きゅうりは塩もみし10分置いてしっかり水気を絞る。",steps:["調味料をよく混ぜ砂糖を完全に溶かす。","水気を絞った具材と和えて冷蔵庫で5分冷やす。"],tip:"食材の水気をしっかり絞らないと味が薄まります。"},
+  {name:"ごまドレッシング",group:"ドレッシング",ratio:"すりごま：マヨ：酢：醤油＝2：2：1：1",amount:"すりごま大さじ2・マヨネーズ大さじ2・酢大さじ1・醤油大さじ1・砂糖小さじ1",base:4,prep:"砂糖を足すと酢の角が取れてまろやかに。",steps:["マヨネーズ・酢・醤油・砂糖をよく混ぜる。","すりごまを加え、固ければ水か牛乳を小さじ1ずつ足す。"],tip:"サラダだけでなく冷しゃぶやバンバンジーにも使えます。"},
+  {name:"和風ドレッシング",group:"ドレッシング",ratio:"醤油：酢：油＝1：1：1",amount:"醤油大さじ2・酢大さじ2・サラダ油大さじ2・砂糖小さじ1",base:4,prep:"すりおろし玉ねぎを大さじ1足すとお店風に。",steps:["醤油・酢・砂糖を混ぜて砂糖を溶かす。","油を少しずつ加えてよく撹拌し乳化させる。"],tip:"油の半分をごま油に変えると中華風になります。"},
+  {name:"筑前煮",group:"煮物",ratio:"だし：醤油：みりん：酒：砂糖＝10：1：1：1：0.5",amount:"だし400ml・醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1",base:4,prep:"ごぼう・れんこんは水にさらし一口大に切る。",steps:["ごま油で鶏肉と根菜・こんにゃくを炒める。","だしと甘味調味料で10分煮て醤油を加えさらに10分煮て照りを出す。"],tip:"一度冷ますと味が芯までしっかり染み込みます。"},
+  {name:"肉じゃが",group:"煮物",ratio:"だし：醤油：みりん：酒：砂糖＝10：1：1：1：1",amount:"だし300ml・醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ2",base:4,prep:"じゃがいもは大きめに切り水にさらす。",steps:["肉と野菜を2分炒め、だしと酒・砂糖・みりんで10分煮る。","醤油を加え落とし蓋でさらに10分煮て10分蒸らす。"],tip:"混ぜすぎると芋が煮崩れるので鍋を軽く揺する程度に。"},
+  {name:"かぼちゃの煮物",group:"煮物",ratio:"だし：醤油：みりん：砂糖＝10：1：1：1",amount:"だし200ml・醤油大さじ1・みりん大さじ1・砂糖大さじ1",base:4,prep:"一口大に切り皮の角を少し面取りする。",steps:["鍋にかぼちゃを皮を下にして重ならないよう並べる。","だしと調味料を加え落とし蓋をして弱火で12〜15分煮る。"],tip:"途中で箸で触らないのが煮崩れ防止のコツです。"},
+  {name:"ぶり大根",group:"煮物",ratio:"水：酒：醤油：みりん：砂糖＝5：2：1：1：1",amount:"水200ml・酒80ml・醤油大さじ2.5・みりん大さじ2.5・砂糖大さじ2.5",base:4,prep:"大根は15分下ゆで、ぶりは熱湯で霜降りする。",steps:["水・酒・砂糖・みりん・生姜で下ゆで大根を10分煮る。","ぶりと醤油を加え落とし蓋で15分煮て煮汁を回しかける。"],tip:"ぶりの霜降りと大根の下ゆでで臭みが一切消えます。"},
+  {name:"さばの味噌煮",group:"煮物",ratio:"水：酒：味噌：みりん：砂糖＝4：4：2：1：1",amount:"水100ml・酒100ml・味噌大さじ2・みりん大さじ1・砂糖大さじ1",base:4,prep:"さばは熱湯をさっとかけて霜降りし水気を拭く。",steps:["水・酒・みりん・砂糖・生姜を沸かしさばを入れ落とし蓋で7〜8分煮る。","味噌を溶き入れ、煮汁をかけながら3分煮詰める。"],tip:"味噌は最後に加えると香りが飛ばず焦げにくくなります。"},
+  {name:"ひじきの煮物",group:"煮物",ratio:"だし：醤油：みりん：砂糖＝10：1：1：1",amount:"だし200ml・醤油大さじ1.5・みりん大さじ1.5・砂糖大さじ1",base:4,prep:"乾燥ひじきは水で15分戻しよく洗う。",steps:["ごま油でひじき・にんじん・油揚げを2分炒める。","だしと調味料を加え弱めの中火で10〜12分煮含める。"],tip:"油揚げや大豆を加えるとコクと食べ応えが出ます。"},
+  {name:"魚の煮付け",group:"煮物",ratio:"酒：水：醤油：みりん：砂糖＝2：2：1：1：1",amount:"酒100ml・水100ml・醤油大さじ2.5・みりん大さじ2.5・砂糖大さじ2.5",base:4,prep:"切り身に切れ目を入れ塩を振り10分置き水気を拭く。",steps:["煮汁と生姜を強めの中火でしっかり沸騰させる。","魚を並べて落とし蓋をし8〜10分煮て煮汁を回しかける。"],tip:"煮汁が沸騰してから魚を入れると身が締まって崩れません。"},
+  {name:"味噌汁",group:"汁物",ratio:"だし200mlに味噌大さじ1〜1.5",amount:"だし汁800ml・味噌大さじ4〜5",base:4,prep:"根菜は水から、葉物や豆腐は沸騰後に入れる。",steps:["だしと具材を中火で煮て火を通す。","一度火を止め味噌を溶き入れ、沸騰直前に火を止める。"],tip:"味噌を入れたあとに沸騰させると風味が消えます。"},
+  {name:"中華スープ",group:"汁物",ratio:"水200ml：鶏ガラ小さじ1",amount:"水800ml・鶏ガラスープの素小さじ4・醤油小さじ1・ごま油小さじ1",base:4,prep:"卵を入れる場合はよく溶きほぐしておく。",steps:["水と鶏ガラ・具材を煮て醤油・塩こしょうで調える。","沸騰状態で溶き卵を回し入れ5秒待って一混ぜしごま油を垂らす。"],tip:"卵を入れて5秒待つと濁らない綺麗なかき玉になります。"},
+  {name:"コンソメスープ",group:"汁物",ratio:"水300mlに固形コンソメ1個",amount:"水700ml・固形コンソメ2個・塩こしょう少々",base:4,prep:"野菜とベーコンは食べやすい大きさに切る。",steps:["少量の油でベーコンと野菜をさっと炒める。","水とコンソメを加え弱火で7〜10分煮て塩こしょうで調える。"],tip:"炒めてから煮ることで野菜の甘みとコクが出ます。"}
 ];
 
 let tasteFilter="すべて",tasteFavs=loadData("uchiTasteFavorites",[]),selectedTasteName=null;
 function renderTasteGuide(){
   const q=(document.getElementById("tasteSearch")?.value||"").trim().toLowerCase(),people=Number(document.getElementById("tastePeople")?.value||4),favOnly=document.getElementById("tasteFavorites")?.value==="fav";
   const rows=TASTE_GUIDE.filter(x=>(tasteFilter==="すべて"||x.group.includes(tasteFilter)||(tasteFilter==="黄金比"&&x.ratio))&&(!favOnly||tasteFavs.includes(x.name))&&(!q||[x.name,x.group,x.ratio,x.prep,x.steps.join(" "),x.tip].join(" ").toLowerCase().includes(q)));
-  if(q&&rows.length===1)selectedTasteName=rows[0].name;
-  else if(selectedTasteName&&!rows.some(x=>x.name===selectedTasteName))selectedTasteName=null;
-
-  document.getElementById("tasteTagCloud").innerHTML=rows.length
-    ?rows.map(x=>`<button type="button" class="taste-tag-btn${selectedTasteName===x.name?" active":""}" data-taste-name="${escapeHTML(x.name)}" onclick="selectTasteTag(this.dataset.tasteName)">${tasteFavs.includes(x.name)?"★ ":""}${escapeHTML(x.name)}</button>`).join("")
-    :`<p class="muted">該当するタグがありません。</p>`;
-
+  if(q&&rows.length===1)selectedTasteName=rows[0].name;else if(selectedTasteName&&!rows.some(x=>x.name===selectedTasteName))selectedTasteName=null;
+  document.getElementById("tasteTagCloud").innerHTML=rows.length?rows.map(x=>`<button type="button" class="taste-tag-btn${selectedTasteName===x.name?" active":""}" data-taste-name="${escapeHTML(x.name)}" onclick="selectTasteTag(this.dataset.tasteName)">${tasteFavs.includes(x.name)?"★ ":""}${escapeHTML(x.name)}</button>`).join(""):"<p class='muted'>該当するタグがありません。</p>";
   const detail=document.getElementById("tasteDetailView"),target=rows.find(x=>x.name===selectedTasteName);
   if(!target){detail.innerHTML=`<p class="muted">上のタグをタップすると、ここに材料の割合・下ごしらえ・細かい作り方が表示されます。</p>`;return;}
-  const sc=people/target.base;
-  const amt=target.amount.replace(/大さじ(\d+(?:\.\d+)?)/g,(_,n)=>`大さじ${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}`).replace(/小さじ(\d+(?:\.\d+)?)/g,(_,n)=>`小さじ${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}`).replace(/(\d+(?:\.\d+)?)ml/g,(_,n)=>`${Math.round(Number(n)*sc)}ml`).replace(/(\d+(?:\.\d+)?)個/g,(_,n)=>`${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}個`).replace(/(\d+(?:\.\d+)?)枚/g,(_,n)=>`${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}枚`);
-  detail.innerHTML=`
-    <article class="taste-detail-card">
-      <div class="row" style="justify-content:space-between"><h3>${escapeHTML(target.name)}</h3><button type="button" data-fav-name="${escapeHTML(target.name)}" onclick="toggleTasteFavorite(this.dataset.favName)">${tasteFavs.includes(target.name)?"★ お気に入り":"☆ お気に入り"}</button></div>
-      <span class="tag">${escapeHTML(target.group)}</span>
-      <p class="taste-ratio">基本比率：${escapeHTML(target.ratio)}</p>
-      <p><strong>${people}人分の調味料目安：</strong>${escapeHTML(amt)}</p>
-      <p class="small"><strong>下ごしらえ：</strong>${escapeHTML(target.prep)}</p>
-      <h3>細かい作り方</h3><ol class="taste-steps">${target.steps.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ol>
-      <p class="notice" style="margin-top:10px">💡 <strong>美味しく作るコツ：</strong>${escapeHTML(target.tip)}</p>
-    </article>`;
+  const sc=people/target.base,amt=target.amount.replace(/大さじ(\d+(?:\.\d+)?)/g,(_,n)=>`大さじ${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}`).replace(/小さじ(\d+(?:\.\d+)?)/g,(_,n)=>`小さじ${(Number(n)*sc).toFixed(1).replace(/\.0$/,"")}`).replace(/(\d+(?:\.\d+)?)ml/g,(_,n)=>`${Math.round(Number(n)*sc)}ml`);
+  detail.innerHTML=`<article class="taste-detail-card"><div class="row" style="justify-content:space-between"><h3>${escapeHTML(target.name)}</h3><button type="button" data-fav-name="${escapeHTML(target.name)}" onclick="toggleTasteFavorite(this.dataset.favName)">${tasteFavs.includes(target.name)?"★ お気に入り":"☆ お気に入り"}</button></div><span class="tag">${escapeHTML(target.group)}</span><p class="taste-ratio">基本比率：${escapeHTML(target.ratio)}</p><p><strong>${people}人分の調味料目安：</strong>${escapeHTML(amt)}</p><p class="small"><strong>下ごしらえ：</strong>${escapeHTML(target.prep)}</p><h3>細かい作り方</h3><ol class="taste-steps">${target.steps.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ol><p class="notice" style="margin-top:10px">💡 <strong>美味しく作るコツ：</strong>${escapeHTML(target.tip)}</p></article>`;
 }
 function selectTasteTag(name){selectedTasteName=(selectedTasteName===name)?null:name;renderTasteGuide();}
 function toggleTasteFavorite(name){tasteFavs=tasteFavs.includes(name)?tasteFavs.filter(x=>x!==name):[...tasteFavs,name];saveData("uchiTasteFavorites",tasteFavs);renderTasteGuide();}
@@ -1385,10 +1465,11 @@ document.getElementById("tastePeople")?.addEventListener("change",renderTasteGui
 document.getElementById("tasteFavorites")?.addEventListener("change",renderTasteGuide);
 document.querySelectorAll("[data-taste-filter]").forEach(b=>b.addEventListener("click",()=>{tasteFilter=b.dataset.tasteFilter;document.querySelectorAll("[data-taste-filter]").forEach(x=>x.classList.toggle("active",x===b));renderTasteGuide();}));
 
+/* 設定（AI・メニューカスタマイズ・バックアップ） */
 function loadAISettings(){
   const ep=localStorage.getItem(STORAGE.aiEndpoint)||"",cd=localStorage.getItem(STORAGE.aiCode)||"";
   document.getElementById("aiEndpoint").value=ep;document.getElementById("aiAccessCode").value=cd;
-  document.getElementById("aiEndpointStatus").textContent=ep?"AI接続先を保存済みです。":"AI接続は未設定です（未設定でもレシピ献立作成は使えます）。";
+  document.getElementById("aiEndpointStatus").textContent=ep?"AI接続先を保存済みです。":"AI接続は未設定です（未設定でも内蔵の料理百科から献立作成できます）。";
 }
 document.getElementById("saveAiEndpoint")?.addEventListener("click",()=>{
   const ep=document.getElementById("aiEndpoint").value.trim().replace(/\/$/,""),cd=document.getElementById("aiAccessCode").value.trim();
@@ -1397,7 +1478,7 @@ document.getElementById("saveAiEndpoint")?.addEventListener("click",()=>{
   document.getElementById("aiEndpointStatus").textContent=ep?"接続設定を保存しました。":"AI接続は未設定です。";alert("接続設定を保存しました。");
 });
 document.getElementById("exportData")?.addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({recipes,inventory,variations,mealPlans,shopping,purchases,bentoHistory,cookingHistory,tasteFavs,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({recipes,inventory,variations,mealPlans,shopping,purchases,bentoHistory,cookingHistory,tasteFavs,menuAnchor,menuOrder,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`uchinogohan-backup-${todayString()}.json`;a.click();URL.revokeObjectURL(a.href);
 });
 document.getElementById("importData")?.addEventListener("change",async e=>{
@@ -1409,12 +1490,14 @@ document.getElementById("importData")?.addEventListener("change",async e=>{
     if(Array.isArray(d.shopping))shopping=d.shopping;if(Array.isArray(d.purchases))purchases=d.purchases;
     if(Array.isArray(d.bentoHistory))bentoHistory=d.bentoHistory;if(Array.isArray(d.cookingHistory))cookingHistory=d.cookingHistory;
     if(Array.isArray(d.tasteFavs)){tasteFavs=d.tasteFavs;saveData("uchiTasteFavorites",tasteFavs);}
+    if(typeof d.menuAnchor==="string"){menuAnchor=d.menuAnchor;localStorage.setItem("uchiMenuAnchor",menuAnchor);}
+    if(Array.isArray(d.menuOrder)){menuOrder=d.menuOrder;saveData("uchiMenuOrder",menuOrder);}
     persistAll();renderAll();renderTasteGuide();alert("バックアップを読み込みました！");
   }catch(err){alert("読み込みに失敗しました："+err.message);}finally{e.target.value="";}
 });
 
 function renderAll(){
-  [()=>renderRecipes(document.getElementById("recipeSearch")?.value||""),renderVariations,renderInventory,renderMealHistory,renderBentoHistory,renderCookingHistory,renderLeftoverChoices,renderCalendar,renderSelectedDayMenu,renderShopping,renderCosts,renderHome]
+  [renderSeasonColumns,renderCatalog,()=>renderRecipes(document.getElementById("recipeSearch")?.value||""),renderVariations,renderInventory,renderMealHistory,renderBentoHistory,renderCookingHistory,renderLeftoverChoices,renderCalendar,renderSelectedDayMenu,renderShopping,renderCosts,renderHome,renderMenuOrderSettings]
     .forEach(fn=>{try{fn();}catch(_){}});
 }
 document.getElementById("prevMonth")?.addEventListener("click",()=>changeCalendarMonth(-1));

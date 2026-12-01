@@ -37,14 +37,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .dial-slice{pointer-events:auto;cursor:pointer}
 .dial-slice:hover path{filter:brightness(.95)}
 .dial-slice text{pointer-events:none;user-select:none}
-.fab-nav{position:fixed;left:0;top:0;z-index:1200;width:70px;height:70px;padding:0;border-radius:50%;background:conic-gradient(#657b59 0 72deg,#c77d63 72deg 144deg,#d8a94c 144deg 216deg,#6d8299 216deg 288deg,#8f7a64 288deg 360deg);border:2.5px solid #fffdf7;box-shadow:0 6px 18px rgba(40,32,22,.34);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:opacity .4s ease,transform .15s}
+..fab-nav{position:fixed;left:0;top:0;z-index:1200;width:68px;height:68px;padding:0;border-radius:50%;background:conic-gradient(#657b59 0 90deg,#c77d63 90deg 180deg,#d8a94c 180deg 270deg,#5b6d7a 270deg 360deg);border:2px solid #fffdf7;box-shadow:0 8px 22px rgba(38,30,22,.34),inset 0 0 0 2px rgba(255,255,255,.35);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:opacity .4s ease,transform .15s}
 .fab-nav:active{cursor:grabbing}
-.fab-nav.idle{opacity:.32}
-.fab-core{width:52px;height:52px;border-radius:50%;background:#302923;color:#fffdf7;border:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+.fab-nav.idle{opacity:.3}
+.fab-core{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#352e27,#231e19);color:#fffdf7;border:1.5px solid rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
 .fab-nav.open{opacity:1!important}
-.fab-nav.open .fab-core{background:var(--terra)}
-.fab-ico{font-size:19px;line-height:1.1}
-.fab-lbl{font-size:9px;font-weight:700;margin-top:2px;line-height:1;letter-spacing:.03em}
+.fab-nav.open .fab-core{background:linear-gradient(145deg,#d1856b,#b5674e)}
+.fab-ico{display:grid;place-items:center;line-height:0}
+.fab-lbl{font-size:8.5px;font-weight:700;margin-top:3px;line-height:1;letter-spacing:.05em;opacity:.92}
 .menu-order-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px dashed #d6c8b2;border-radius:9px;margin:5px 0;background:#fffefa}
 
 section.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 15px 15px;margin:16px 0;box-shadow:3px 4px 0 rgba(112,92,66,.1);scroll-margin-top:14px}
@@ -469,12 +469,18 @@ const dateKey=date=>{const d=new Date(date);return[d.getFullYear(),String(d.getM
 const persistAll=()=>{saveData(STORAGE.recipes,recipes);saveData(STORAGE.inventory,inventory);saveData(STORAGE.variations,variations);saveData(STORAGE.mealPlans,mealPlans);saveData(STORAGE.shopping,shopping);saveData(STORAGE.purchases,purchases);saveData(STORAGE.bentoHistory,bentoHistory);saveData(STORAGE.cookingHistory,cookingHistory);};
 
 /* ダイヤル式メニュー＆位置・順番カスタマイズ＆3秒後自動半透明 */
+const CLOSE_SVG=`<path d="M18 6L6 18M6 6l12 12"/>`;
 const TABS_META=[
-  {id:"home",ico:"🏠",lbl:"ホーム"},{id:"meal",ico:"🍽",lbl:"献立"},
-  {id:"calendar",ico:"📅",lbl:"カレン"},{id:"recipe",ico:"📖",lbl:"レシピ"},
-  {id:"shopping",ico:"🛒",lbl:"買い物"},{id:"inventory",ico:"🥬",lbl:"在庫"},
-  {id:"cost",ico:"💰",lbl:"食材費"},{id:"bento",ico:"🍱",lbl:"お弁当"},
-  {id:"history",ico:"📚",lbl:"履歴"},{id:"settings",ico:"⚙️",lbl:"設定"}
+  {id:"home",ico:"🏠",lbl:"ホーム",svg:`<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>`},
+  {id:"meal",ico:"🍽",lbl:"献立",svg:`<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 5c0 2 1 2 1 4M14 4c0 2 1 2 1 4"/><path d="M3 12h18"/>`},
+  {id:"calendar",ico:"📅",lbl:"カレン",svg:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>`},
+  {id:"recipe",ico:"📖",lbl:"レシピ",svg:`<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/>`},
+  {id:"shopping",ico:"🛒",lbl:"買い物",svg:`<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.5L21 8H7"/>`},
+  {id:"inventory",ico:"🥬",lbl:"在庫",svg:`<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/>`},
+  {id:"cost",ico:"💰",lbl:"食材費",svg:`<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5L12 12l2.5-2.5M9 13h6M9 15.5h6M12 12v5"/>`},
+  {id:"bento",ico:"🍱",lbl:"お弁当",svg:`<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M12 6v13M3 12h9"/>`},
+  {id:"history",ico:"📚",lbl:"履歴",svg:`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>`},
+  {id:"settings",ico:"⚙️",lbl:"設定",svg:`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>`}
 ];
 let currentTab="home",radialOpen=false,fabIdleTimer=null;
 let menuAnchor=localStorage.getItem("uchiMenuAnchor")||"near";
@@ -499,12 +505,14 @@ function moveMenuOrder(idx,dir){
 document.getElementById("menuAnchorSelect")?.addEventListener("change",e=>{menuAnchor=e.target.value;localStorage.setItem("uchiMenuAnchor",menuAnchor);});
 document.getElementById("resetMenuOrder")?.addEventListener("click",()=>{menuOrder=null;localStorage.removeItem("uchiMenuOrder");renderMenuOrderSettings();alert("メニューの順番を初期状態に戻しました！");});
 
-function clampFab(x,y){return{x:Math.min(Math.max(10,x),Math.max(10,window.innerWidth-80)),y:Math.min(Math.max(10,y),Math.max(10,window.innerHeight-80))};}
+function clampFab(x,y){return{x:Math.min(Math.max(10,x),Math.max(10,window.innerWidth-78)),y:Math.min(Math.max(10,y),Math.max(10,window.innerHeight-78))};}
 let fabPos=(()=>{const s=loadData("uchiFabPos",null);return s&&typeof s.x==="number"?clampFab(s.x,s.y):clampFab(window.innerWidth-84,window.innerHeight-94);})();
 function applyFabPos(pos=fabPos){const f=document.getElementById("fabNav");if(f){f.style.left=pos.x+"px";f.style.top=pos.y+"px";}}
 function updateFabDisplay(){
   const f=document.getElementById("fabNav"),ico=document.getElementById("fabIco"),lbl=document.getElementById("fabLbl"),cur=TABS_META.find(t=>t.id===currentTab)||TABS_META[0];
-  if(f)f.classList.toggle("open",radialOpen);if(ico)ico.textContent=radialOpen?"✕":cur.ico;if(lbl)lbl.textContent=radialOpen?"閉じる":cur.lbl;
+  if(f)f.classList.toggle("open",radialOpen);
+  if(ico)ico.innerHTML=`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${radialOpen?CLOSE_SVG:cur.svg}</svg>`;
+  if(lbl)lbl.textContent=radialOpen?"CLOSE":cur.lbl;
 }
 function wakeFab(){
   const f=document.getElementById("fabNav");if(!f)return;f.classList.remove("idle");clearTimeout(fabIdleTimer);
@@ -513,17 +521,17 @@ function wakeFab(){
 function openRadial(){
   const menu=document.getElementById("radialMenu"),bd=document.getElementById("radialBackdrop");if(!menu||!bd)return;
   radialOpen=true;clearTimeout(fabIdleTimer);document.getElementById("fabNav")?.classList.remove("idle");updateFabDisplay();
-  const vw=window.innerWidth,vh=window.innerHeight,pad=160;let cx=fabPos.x+35,cy=fabPos.y+35;
+  const vw=window.innerWidth,vh=window.innerHeight,pad=160;let cx=fabPos.x+34,cy=fabPos.y+34;
   if(menuAnchor==="center"){cx=vw/2;cy=vh/2;}else if(menuAnchor==="bottom"){cx=vw/2;cy=vh-165;}else if(menuAnchor==="top"){cx=vw/2;cy=165;}
   cx=vw<=pad*2?vw/2:Math.min(Math.max(pad,cx),vw-pad);cy=vh<=pad*2?vh/2:Math.min(Math.max(pad,cy),vh-pad);
-  applyFabPos({x:cx-35,y:cy-35});menu.style.left=cx+"px";menu.style.top=cy+"px";
+  applyFabPos({x:cx-34,y:cy-34});menu.style.left=cx+"px";menu.style.top=cy+"px";
   const tabs=getOrderedTabs(),n=tabs.length,step=Math.PI*2/n,startOffset=-Math.PI/2-step/2,R_OUT=146,R_IN=48,R_MID=99,palette=["#eef2e6","#f7efe1","#e9eef3","#f6eae4","#f2ecd6"];
   const slices=tabs.map((t,i)=>{
     const a0=startOffset+i*step,a1=a0+step,am=(a0+a1)/2;
     const x1=(R_OUT*Math.cos(a0)).toFixed(2),y1=(R_OUT*Math.sin(a0)).toFixed(2),x2=(R_OUT*Math.cos(a1)).toFixed(2),y2=(R_OUT*Math.sin(a1)).toFixed(2);
     const x3=(R_IN*Math.cos(a1)).toFixed(2),y3=(R_IN*Math.sin(a1)).toFixed(2),x4=(R_IN*Math.cos(a0)).toFixed(2),y4=(R_IN*Math.sin(a0)).toFixed(2);
-    const lx=(R_MID*Math.cos(am)).toFixed(2),ly=Number((R_MID*Math.sin(am)).toFixed(2)),isAct=t.id===currentTab,fill=isAct?"#c77d63":palette[i%palette.length],txt=isAct?"#fffdf7":"#3d352e";
-    return`<g class="dial-slice" data-rtab="${t.id}"><path d="M ${x1} ${y1} A ${R_OUT} ${R_OUT} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${R_IN} ${R_IN} 0 0 0 ${x4} ${y4} Z" fill="${fill}" stroke="#fffdf7" stroke-width="2.5"/><text x="${lx}" y="${ly-6}" text-anchor="middle" dominant-baseline="central" font-size="18">${t.ico}</text><text x="${lx}" y="${ly+12}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="${txt}">${t.lbl}</text></g>`;
+    const lx=Number((R_MID*Math.cos(am)).toFixed(2)),ly=Number((R_MID*Math.sin(am)).toFixed(2)),isAct=t.id===currentTab,fill=isAct?"#c77d63":palette[i%palette.length],txt=isAct?"#fffdf7":"#3d352e";
+    return`<g class="dial-slice" data-rtab="${t.id}"><path d="M ${x1} ${y1} A ${R_OUT} ${R_OUT} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${R_IN} ${R_IN} 0 0 0 ${x4} ${y4} Z" fill="${fill}" stroke="#fffdf7" stroke-width="2.5"/><svg x="${lx-10}" y="${ly-17}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${txt}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg><text x="${lx}" y="${ly+13}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="${txt}">${t.lbl}</text></g>`;
   }).join("");
   menu.innerHTML=`<svg class="radial-dial-svg" viewBox="-152 -152 304 304"><circle cx="0" cy="0" r="149" fill="none" stroke="rgba(255,253,247,.75)" stroke-width="2"/>${slices}<circle cx="0" cy="0" r="141" fill="none" stroke="rgba(90,75,55,.2)" stroke-width="2" stroke-dasharray="1.5 6.5"/><circle cx="0" cy="0" r="51" fill="none" stroke="rgba(90,75,55,.25)" stroke-width="1.5"/></svg>`;
   bd.classList.remove("hidden");menu.classList.remove("hidden");

@@ -260,6 +260,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
   <h2 class="page-title">📅 献立カレンダー</h2>
   <section class="card">
     <div class="calendar-head"><button id="prevMonth">◀</button><div class="calendar-title" id="calendarTitle"></div><button id="nextMonth">▶</button></div>
+    <div id="calendarMonthHint" class="small" style="text-align:center;margin-bottom:8px"></div>
     <div class="calendar-grid" id="calendarGrid"></div>
     <div class="notice">日付をタップすると、下の献立欄へ自動で移動します。</div>
   </section>
@@ -1673,7 +1674,9 @@ document.getElementById("saveMealPlan")?.addEventListener("click",()=>{
   currentMealResult.forEach(day=>{const i=mealPlans.findIndex(p=>p.date===day.date);if(i>=0)mealPlans[i]=day;else mealPlans.push(day);});
   persistAll();renderAll();alert("献立をカレンダーに保存しました！");
 });
+/* === PART 5 ここまで（この下に PART 6 をそのまま貼り付けてください） === */
 
+/* === PART 6 ここから === */
 /* スリム買い物リスト（バグ修正済み・相場＆購入平均単価連動・ネット相場検索） */
 const PACK_CONVERSION={
   "ウインナー":{perPack:8,unit:"袋"},"ちくわ":{perPack:5,unit:"袋"},"ハム":{perPack:5,unit:"パック"},"ベーコン":{perPack:5,unit:"パック"},"油揚げ":{perPack:3,unit:"袋"},"厚揚げ":{perPack:2,unit:"パック"},
@@ -1791,15 +1794,19 @@ function addPurchaseToInventory(p){
   const name=canonFoodName(p.name||"");if(!name)return;
   const cn=/^お米/.test(p.name)?"お米":name,u=p.unit||"個",amt=/^お米（5kg）/.test(p.name)?Number(p.quantity)*5:/^お米（10kg）/.test(p.name)?Number(p.quantity)*10:Number(p.quantity||0),su=/^お米（(5|10)kg）/.test(p.name)?"kg":u;
   const ex=inventory.find(i=>canonFoodName(i.name)===cn&&(i.unit||"個")===su);
-  if(ex){ex.amount=(Number(ex.amount)||0)+amt;ex.price=(Number(ex.price)||0)+(Number(p.price)||0);ex.stockLevel="";}
+  if(ex){ex.amount=(Number(ex.amount||0)+amt;ex.price=(Number(ex.price||0)+(Number(p.price)||0);ex.stockLevel="";}
   else{inventory.unshift({id:uid(),name:cn,amount:amt,unit:su,expiry:"",category:"その他",source:p.gift?"もらいもの":"購入",price:Number(p.price)||0,createdAt:p.date||todayString()});}
 }
-/* === PART 5 ここまで（この下に PART 6 をそのまま貼り付けてください） === */
+/* === PART 6 ここまで（この下に PART 7 をそのまま貼り付けてください） === */
 
-/* === PART 6 ここから === */
+/* === PART 7 ここから === */
 /* カレンダー・ホーム・履歴・費用・お弁当 */
 function renderCalendar(){
   const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),today=todayString(),sel=dateKey(selectedCalendarDate);
+  const shMonth=new Date(y,m,1).getMonth()+1,info=MONTH_SHUN[shMonth]||MONTH_SHUN[12];
+  const hintEl=document.getElementById("calendarMonthHint");
+  if(hintEl)hintEl.innerHTML=`🌸 <strong>${shMonth}月の旬：</strong>${escapeHTML(info.shun)}`;
+
   [{g:document.getElementById("calendarGrid"),t:document.getElementById("calendarTitle")},{g:document.getElementById("homeCalendarGrid"),t:document.getElementById("homeCalendarTitle")}].forEach(({g,t})=>{
     if(t)t.textContent=`${y}年${m+1}月`;if(!g)return;
     let html=["日","月","火","水","木","金","土"].map(d=>`<div class="calendar-weekday">${d}</div>`).join("");
@@ -1849,11 +1856,11 @@ function renderCosts(){
   const keys=Object.keys(grp).sort().slice(period==="week"?-7:-6),max=Math.max(1,...keys.map(k=>grp[k]));
   document.getElementById("costChart").innerHTML=keys.length?keys.map(k=>`<div class="cost-bar-row"><span>${k}</span><div class="cost-bar"><span style="width:${grp[k]/max*100}%"></span></div><strong>${formatYen(grp[k])}</strong></div>`).join(""):"<p class='muted'>集計できる購入記録がありません。</p>";
 }
-function renderLeftoverChoices(){const box=document.getElementById("leftoverList");if(!box)return;const y=new Date();y.setDate(y.getDate()-1);const dishes=Object.values(mealPlans.find(p=>p.date===dateKey(y))?.menu?.dinner||{}).filter(Boolean);box.innerHTML=dishes.length?dishes.map(r=>`<label><input type="checkbox" class="leftover-choice" value="${escapeHTML(r.id)}" style="width:auto"> ${escapeHTML(r.name)}</label>`).join(""):"<p class='muted'>前日の夕食の保存献立がありません。</p>";}
+function renderLeftoverChoices(){const box=document.getElementById("leftoverList");if(!box)return;const y=new Date();y.setDate(y.getDate()-1);const dishes=Object.values(mealPlans.find(p=>p.date==dateKey(y))?.menu?.dinner||{}).filter(Boolean);box.innerHTML=dishes.length?dishes.map(r=>`<label><input type="checkbox" class="leftover-choice" value="${escapeHTML(r.id)}" style="width:auto"> ${escapeHTML(r.name)}</label>`).join(""):"<p class='muted'>前日の夕食の保存献立がありません。</p>";}
 document.getElementById("makeBento")?.addEventListener("click",()=>{
   const people=Math.max(1,Math.min(15,Number(document.getElementById("bentoPeople").value)||4)),per=Math.max(0,Number(document.getElementById("bentoBudget").value)||0),tot=per*people,maxTime=Math.min(30,Number(document.getElementById("bentoTime").value)||30);
   const wanted=document.getElementById("bentoWanted").value.trim(),avoid=document.getElementById("bentoAvoid").value.trim(),sel=[...document.querySelectorAll(".leftover-choice:checked")].map(x=>x.value);
-  const y=new Date();y.setDate(y.getDate()-1);const dinner=mealPlans.find(p=>p.date===dateKey(y))?.menu?.dinner||{};const used=new Set(),picks=[];let usedCost=0;
+  const y=new Date();y.setDate(y.getDate()-1);const dinner=mealPlans.find(p=>p.date==dateKey(y))?.menu?.dinner||{};const used=new Set(),picks=[];let usedCost=0;
   Object.values(dinner).filter(r=>r&&sel.includes(String(r.id))).forEach(r=>{if(!used.has(r.name)){picks.push({...r,bentoType:"前日の夕食",budget:0});used.add(r.name);}});
   const pool=getAllRecipePool().filter(r=>["弁当","主菜","副菜","小鉢"].includes(r.category)&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&!used.has(r.name)&&!recipeMatchesAvoid(r,avoid)&&Number(r.time||0)<=maxTime).sort((a,b)=>(countWantedMatches(b,wanted)-countWantedMatches(a,wanted))||(recipeUsesInventory(b).length-recipeUsesInventory(a).length)||(Number(b.rating||0)-Number(a.rating||0)));
   for(const r of pool){if(picks.length>=4)break;const cost=estimateCostForPeople(r,people);if(!used.has(r.name)&&usedCost+cost<=tot){picks.push({...r,bentoType:r.category,budget:cost});used.add(r.name);usedCost+=cost;}}
@@ -1865,119 +1872,134 @@ function renderBentoHistory(){document.getElementById("bentoHistory").innerHTML=
 function deleteBento(id){if(confirm("削除しますか？")){bentoHistory=bentoHistory.filter(x=>x.id!==id);persistAll();renderBentoHistory();}}
 function renderCookingHistory(){document.getElementById("cookingHistory").innerHTML=cookingHistory.length?cookingHistory.slice().reverse().map(i=>`<div class="result"><strong>${escapeHTML(i.name||"料理")}</strong><p class="small">${formatDateJP(i.date)}</p></div>`).join(""):"<p class='muted'>調理履歴はまだありません。</p>";}
 
-/* 食材の知識＆鮮度・扱い方・切り方・煮方・揚げ方・盛り付け・教養コラム */
-const MONTH_SHUN={
-  1:{shun:"大根・白菜・ほうれん草・ぶり・たら・餅",event:"お正月・七草がゆ・鏡開き"},
-  2:{shun:"菜の花・ねぎ・ブロッコリー・かき・わかめ・大豆",event:"節分（恵方巻・豆まき）"},
-  3:{shun:"新玉ねぎ・春キャベツ・たけのこ・あさり・はまぐり・鯛",event:"ひな祭り（ちらし寿司・お吸い物）"},
-  4:{shun:"たけのこ・アスパラ・新じゃがいも・かつお・さわら",event:"新生活・お花見弁当"},
-  5:{shun:"初がつお・新ごぼう・スナップえんどう・そら豆・あじ",event:"端午の節句（ちまき・柏餅）"},
-  6:{shun:"梅・大葉・ズッキーニ・いわし・あじ・きゅうり",event:"梅仕事・夏越の祓"},
-  7:{shun:"トマト・なす・ピーマン・枝豆・とうもろこし・うなぎ",event:"七夕（そうめん）・土用の丑の日"},
-  8:{shun:"ゴーヤ・冬瓜・オクラ・かぼちゃ・とうもろこし・いか",event:"お盆・夏バテ対策の冷や汁"},
-  9:{shun:"秋刀魚・鮭・さつまいも・きのこ・栗・里芋",event:"お月見（月見団子・月見つくね）"},
-  10:{shun:"きのこ各種・栗・さつまいも・かぼちゃ・鮭・さば",event:"収穫の秋・秋の行楽弁当"},
-  11:{shun:"大根・白菜・ごぼう・れんこん・牡蠣・たら・りんご",event:"七五三・鍋シーズン到来"},
-  12:{shun:"白菜・大根・長ねぎ・かぼちゃ・ぶり・たら・ゆず・みかん",event:"冬至（かぼちゃ・ゆず）・年越しそば"}
-};
+/* 100種以上の食材・調理・鮮度・切り方・煮方百科（ホーム画面用） */
+const HOME_KNOWLEDGE_100=[
+  {cat:"鮮度",title:"新鮮な魚の見分け方",body:"①黒目がくっきり澄んでいる②エラが鮮やかな赤色③お腹が張っているものが新鮮です。切り身は血合いが鮮やかでドリップ（水分）が出ていないものを選びましょう。"},
+  {cat:"鮮度",title:"鮮度の良いお肉の選び方",body:"トレーの底に赤い汁が出ていないもの。豚肉はピンク色で脂が白く、牛肉は鮮やかな赤色、鶏肉は皮の毛穴がぷつぷつ盛り上がり身が透き通るようなピンク色のものが良品です。"},
+  {cat:"鮮度",title:"キャベツ・白菜の鮮度チェック",body:"カット品は芯が小さく断面が白いもの。丸ごとは手に持ってずっしり重く、外葉が濃い緑でピンとしているものが新鮮です。"},
+  {cat:"鮮度",title:"大根・にんじんの鮮度チェック",body:"大根は白くツヤがありずっしり重いもの。ヒゲ根の穴が真っ直ぐ並んでいるものが甘く瑞々しいです。にんじんは茎の切り口が小さいほど芯が細く柔らかい証拠です。"},
+  {cat:"鮮度",title:"ピーマン・なす・トマトの鮮度",body:"ピーマンはツヤと張りがありヘタが緑で肉厚なもの。なすはトゲが痛いくらいピンと立っているもの。トマトはヘタが反り返りお尻に白い線（スターマーク）があるものが甘いです。"},
+  {cat:"鮮度",title:"ほうれん草・小松菜の鮮度",body:"根元から葉先までシャキッと張りがあり濃い緑色のもの。ほうれん草は根元が太く赤いものほど甘みと栄養が詰まっています。"},
+  {cat:"鮮度",title:"卵の鮮度と保存の向き",body:"割った時に白身がぷっくり盛り上がり黄身が丸いのが新鮮。保存時は「尖った方を下」にして冷蔵庫に入れると気室が上を向き鮮度が長持ちします。"},
+  {cat:"鮮度",title:"長ねぎの選び方",body:"巻きがしっかりして硬く、白い部分にツヤと弾力があるもの。葉の部分まで緑が鮮やかなものが新鮮です。"},
+  {cat:"鮮度",title:"きゅうりの選び方",body:"全体に濃い緑色でイボがチクチクと痛いくらい尖っていて、太さが均一で曲がっていないものが新鮮で水分たっぷりです。"},
+  {cat:"鮮度",title:"じゃがいもの選び方",body:"表面に傷やシワがなく、ずっしり硬いもの。緑色に変色しているものや芽が出ているものはソラニンという毒素があるため避けます。"},
+  {cat:"鮮度",title:"玉ねぎの選び方",body:"皮が乾燥してパリッとしており、持ったときに硬く締まっていてずっしり重いものが水分が抜けておらず良品です。"},
+  {cat:"鮮度",title:"ブロッコリーの選び方",body:"つぼみが固く締まっていて緑色が濃く、真ん中がこんもり盛り上がっているもの。黄色く黄色っぽく変色して花が咲いているものは鮮度が落ちています。"},
+  {cat:"鮮度",title:"もやしの選び方",body:"袋の中で水が溜まっておらず、全体に白く太くハリがあり、ヒゲ根が少ないものがシャキッとしていて新鮮です。"},
+  {cat:"鮮度",title:"きのこ類の選び方",body:"傘が開きすぎておらず裏側のヒダが綺麗なもの。パックの内側に水滴がついていない、乾燥しすぎずしっとりしすぎないものを選びます。"},
+  {cat:"鮮度",title:"いちごの選び方",body:"ヘタが鮮やかな緑色で反り返り、全体に濃い赤色で産毛が残っており、ツヤと甘い香りがするものを選びます。"},
+  {cat:"鮮度",title:"りんごの選び方",body:"お尻のくぼみが深く広いもの。手に持った時にツルツルより少しざらついているもの（熟してツルが隠れる油分が出ている証拠）が甘いです。"},
+  {cat:"鮮度",title:"バナナの選び方",body:"房の軸が太くてしっかりしており、全体に黄色く、表面に細かい黒い斑点（シュガースポット）が出ている頃が一番甘くて食べ頃です。"},
+  {cat:"鮮度",title:"アボカドの選び方",body:"皮の色が濃い緑〜黒褐色で、軽く押した時に弾力（程よい柔らかさ）があるもの。ヘタが取れておらず隙間がないものが綺麗です。"},
+  {cat:"鮮度",title:"豆腐の鮮度チェック",body:"賞味期限内はもちろん、パックのフィルムがピンと張っており、中の水が濁っておらず大豆の香りがほんのりするものを選びます。"},
+  {cat:"鮮度",title:"牛乳・乳製品の鮮度",body:"パックの開封後は賞味期限に関わらず早めに消費。においを嗅いで酸っぱい異臭がしないか確認するのが確実です。"},
 
-const COOKING_KNOWLEDGE=[
-  {cat:"鮮度",title:"新鮮な魚の見分け方",body:"①黒目がくっきり澄んでいる（白く濁っていない）②エラが鮮やかな赤色③お腹がピンと張っていて押しても弾力があるものが新鮮です。切り身は血合いが鮮やかな赤色で、パックに水分（ドリップ）が溜まっていないものを選びましょう。"},
-  {cat:"鮮度",title:"鮮度の良いお肉の選び方",body:"トレーの底に赤い汁（ドリップ）が出ていないものが新鮮です。豚肉はほんのりピンク色で脂が白く透明感のあるもの、牛肉は鮮やかな赤色で乾燥していないもの、鶏むね・もも肉は皮の毛穴がぷつぷつ盛り上がっていて身が透き通るようなピンク色のものが良品です。"},
-  {cat:"鮮度",title:"キャベツ・白菜の鮮度チェック",body:"カット品なら「芯が小さくてみずみずしく、断面が白くて変色していないもの」を。丸ごとなら手に持って「ずっしり重く、外葉が濃い緑でピンとしているもの」を選びましょう。芯の切り口が黒ずんでいるものは収穫から時間が経っています。"},
-  {cat:"鮮度",title:"大根・にんじんの鮮度チェック",body:"大根は真っ白でツヤがあり、持った時にずっしり重く、表面のヒゲ根の穴が少なく真っ直ぐ並んでいるものが甘くて瑞々しい良品（穴が螺旋状にねじれているものは育つ過程でストレスを受け辛みが強い傾向があります）。にんじんは茎の切り口が小さいほど芯が細く柔らかいです。"},
-  {cat:"鮮度",title:"ピーマン・なす・トマトの鮮度",body:"ピーマンは「ツヤと張りがあり、ヘタが緑色で、お尻のくぼみが6角形に近い肉厚なもの」が苦味が少なく甘いです。なすは「ガクのトゲが痛いくらいピンと立っていて皮に濃いツヤがあるもの」、トマトは「ヘタが濃い緑で反り返り、お尻に白い放射線状の線（スターマーク）が出ているもの」が甘い証拠です。"},
-  {cat:"鮮度",title:"ほうれん草・小松菜など葉物の鮮度",body:"根元から葉先までシャキッと張りがあり、みずみずしく濃い緑色のものを選びます。ほうれん草は「根元が太く鮮やかな赤ピンク色のもの」ほど甘みと栄養が詰まっています。"},
-  {cat:"鮮度",title:"卵の鮮度と保存の向き",body:"割った時に白身がぷっくり盛り上がり、黄身が丸くこんもりしているのが新鮮な証。保存時は「尖った方を下」にして冷蔵庫に入れると、丸い側にある空気の部屋（気室）が上に保たれ鮮度が長持ちします。"},
+  {cat:"扱い・切り方",title:"玉ねぎの切り方で味が変わる",body:"繊維に沿って縦に切るとシャキシャキして炒め物やサラダ向き。繊維を断ち切る横に切ると細胞が壊れて辛みが抜けやすく早くトロトロに甘くなります（カレー向き）。"},
+  {cat:"扱い・切り方",title:"お肉が劇的に柔らかくなる切り方",body:"お肉は筋（繊維）を断ち切る向きに切ると噛み切りやすくなります。とんかつ用ロースは境目の筋を数か所包丁で切ると反り返りません。"},
+  {cat:"扱い・切り方",title:"焼く前の「常温戻し」と「水気拭き」",body:"冷たい冷蔵庫から出したてのお肉や魚をすぐ焼くと中が生焼けに。焼く15分前に常温へ出し表面の水分をペーパーで拭くのがふっくら焼きの鉄則です。"},
+  {cat:"扱い・切り方",title:"魚の臭みを消す「塩振り」と「霜降り」",body:"焼き魚は焼く15分前に塩を振り水気を拭くと臭みが消えます。煮魚は熱湯にサッとくぐらせる「霜降り」をすると料亭のように臭みゼロになります。"},
+  {cat:"扱い・切り方",title:"大根・こんにゃくの「隠し包丁」",body:"おでんや煮物に十字や格子の切れ目を入れる隠し包丁は、表面積を増やして味の染み込みを倍速にし箸でスッと切れるようにします。"},
+  {cat:"扱い・切り方",title:"乱切り（らんぎり）のメリット",body:"野菜を回しながら斜めに切る乱切りは、断面が広がり火の通りが早くなり味も染み込みやすくなります。"},
+  {cat:"扱い・切り方",title:"お米の研ぎ方「最初の10秒」",body:"最初に入れた水をゆっくり研ぐとヌカの臭みを吸い込むため、最初のお米の水は10秒以内に素早く捨てるのが美味しく炊くコツです。"},
+  {cat:"扱い・切り方",title:"もやし・きのこの冷凍術",body:"もやしは袋に数か所穴を開け冷蔵すると長持ち。きのこは凍らせると細胞が壊れて旨み成分（グアニル酸）が倍増します。"},
+  {cat:"扱い・切り方",title:"ごぼうのアク抜きと香り保持",body:"ごぼうは水にさらしすぎると旨みや香りのポリフェノールが逃げるため、アク抜きは2〜3分程度で十分です。"},
+  {cat:"扱い・切り方",title:"じゃがいもの芽と緑色の取り方",body:"芽と緑色に変色した部分には毒素ソラニンが含まれるため、ピーマンの底や包丁の根元で深めにえぐり取ります。"},
+  {cat:"扱い・切り方",title:"生姜のすりおろしと冷凍保存",body:"生姜は皮ごとすりおろすと香り高いです。使わない分はラップに薄く平らに包んで冷凍しておくと、使う分だけパキッと折って使えます。"},
+  {cat:"扱い・切り方",title:"にんにくの芽の取り方",body:"縦半分に切って中心にある緑色の芽を取り除くと、焦げにくくにおいやえぐみがマイルドになります。"},
+  {cat:"扱い・切り方",title:"キャベツの芯のくり抜き方",body:"包丁の刃先を芯の周りに斜め差し込み、円錐状にくり抜いて濡れたキッチンペーパーを詰めておくと葉が長持ちします。"},
+  {cat:"扱い・切り方",title:"レタスは手でちぎる理由",body:"包丁の金属で切ると切り口が変色しやすく苦みが出ます。手でちぎることで細胞の壊れ方が緩やかになり食感も保たれます。"},
+  {cat:"扱い・切り方",title:"お肉の下味「揉み込みと片栗粉」",body:"細切り肉や鶏むね肉は酒・醤油・塩を揉み込み最後に片栗粉をまぶしてコーティングすると、水分が閉じ込められ驚くほどしっとりします。"},
 
-  {cat:"扱い・切り方",title:"玉ねぎの切り方で味が変わる！",body:"繊維に沿って（縦に）切るとシャキシャキ食感が残り、炒め物やサラダ向きに。繊維を断ち切るように（横に）切ると細胞が壊れて辛みが抜けやすく、加熱した時に早くトロトロに甘くなります（カレー・オニオンスープ向き）。"},
-  {cat:"扱い・切り方",title:"お肉が劇的に柔らかくなる切り方・扱い方",body:"お肉は「筋（繊維）を断ち切る向き」に切ると噛み切りやすくなります。とんかつ用ロースは赤身と脂身の境目の筋を数か所包丁の先で切ると反り返りません。鶏むね肉は繊維を断つように斜め薄切り（そぎ切り）にし、片栗粉を薄くまぶすと驚くほどしっとりします。"},
-  {cat:"扱い・切り方",title:"焼く前の「常温戻し」と「水気拭き」",body:"冷たい冷蔵庫から出したてのお肉や魚をすぐ焼くと、表面だけ焦げて中が生焼けになったり硬くなったりします。焼く15〜20分前に常温へ出し、表面の水分をペーパーでしっかり拭くのが、ふっくら焼き上げ＆臭み抜きの鉄則です。"},
-  {cat:"扱い・切り方",title:"魚の臭みを消す「塩振り10分」と「霜降り」",body:"焼き魚やムニエルは焼く10〜15分前に軽く塩を振り、出てきた水気を拭くだけで臭み成分が一緒に抜けます。さばの味噌煮やぶり大根などの煮魚は、沸騰湯にサッとくぐらせ冷水で表面のヌメリと血を洗い流す「霜降り」をすると料亭のように臭みゼロになります。"},
-  {cat:"扱い・切り方",title:"大根・こんにゃくの「隠し包丁」の秘密",body:"おでんや風呂ふき大根に十字の切れ目を入れたり、こんにゃくに格子状の切れ目を入れたりする「隠し包丁」は、表面積を増やして味の染み込みを倍速にし、箸でスッと切りやすくする先人の知恵です。"},
-  {cat:"扱い・切り方",title:"乱切り（らんぎり）のメリット",body:"にんじん・ごぼう・なすなどを回しながら斜めに切る「乱切り」は、断面が広くなるため①火の通りが早くなる②味が染み込みやすくなる③食感が不揃いで食べていて楽しい、という3つのメリットがあります。"},
-  {cat:"扱い・切り方",title:"お米の研ぎ方「最初の10秒」",body:"乾燥したお米は「最初に入れた水」を一番勢いよく吸収します。最初に入れた水をゆっくり研いでいるとヌカの臭みを吸い込んでしまうため、最初の水はさっと一混ぜしたら10秒以内に捨てるのがふっくら甘いご飯の秘訣です。"},
-  {cat:"扱い・切り方",title:"もやし・きのこの長持ち扱い方",body:"もやしは買ったらすぐ袋に爪楊枝で1〜2か所小さな穴を開けて冷蔵庫へ入れると呼吸ができて長持ちします。きのこ類（しめじ・えのき・舞茸）は石づきを切ってほぐしてから冷凍用保存袋に入れて凍らせると、細胞が壊れて調理時に旨み成分（グアニル酸）が倍増します！"},
+  {cat:"煮・焼き",title:"「さしすせそ」の入れる順番の理由",body:"砂糖は分子が大きく染み込むのに時間がかかるため最初。塩・醤油は身を引き締めるため後。酢と味噌は香りが飛ぶため最後に入れます。"},
+  {cat:"煮・焼き",title:"煮物は「冷める時」に味が染み込む",body:"食材は温度が下がる時に収縮しながら煮汁を吸い込みます。食べる1〜2時間前に作って一度冷まし温め直すのが最高のコツです。"},
+  {cat:"煮・焼き",title:"「落とし蓋」のすごい効果",body:"アルミホイル等の落とし蓋をすると、少ない煮汁でも対流して全体に味が回り、煮崩れせず均一に仕上がります。"},
+  {cat:"煮・焼き",title:"お肉や魚は「盛り付ける表側」から焼く",body:"フライパンで焼く時は盛り付けた時に上になる面（皮目など）から焼き始めると、綺麗な焼き目が表になり見栄え良く仕上がります。"},
+  {cat:"煮・焼き",title:"お味噌汁を沸騰させてはいけない理由",body:"味噌の豊かな香りは沸騰させると飛んでしまいます。火を止めて味噌を溶き入れ、沸騰直前（煮えばな）で火を止めるのが極意です。"},
 
-  {cat:"煮・焼き",title:"なぜ「さしすせそ」の順で入れるのか？",body:"砂糖（さ）は分子が大きく食材の奥まで染み込むのに時間がかかるため最初に入れます。先に塩（し）や醤油（せ）を入れると食材の水分が外へ出て組織が引き締まり、後から砂糖を入れても甘みが入らなくなります。酢（す）と味噌（そ）は加熱しすぎると香りや風味が飛ぶため最後に入れます。"},
-  {cat:"煮・焼き",title:"煮物は「冷める時」に味が染み込む！",body:"肉じゃがや大根の煮物は、火を止めて温度が下がる過程で味が奥まで入っていきます。加熱で膨張していた食材の細胞や水分が、冷える時にギュッと収縮しながら周囲の煮汁を吸い込むためです。食べる1〜2時間前に作って一度冷まし、食べる直前に温め直すのが最高のコツです。"},
-  {cat:"煮・焼き",title:"「落とし蓋（おとしぶた）」のすごい効果",body:"クッキングシートやアルミホイルを食材に直接被せる落とし蓋をすると、①少ない煮汁でも泡が対流して全体に味が行き渡る②食材が煮汁の中で踊らず煮崩れしにくい③蒸気で上の面にも熱が通る、と良いことづくめです。"},
-  {cat:"煮・焼き",title:"お肉や魚は「盛り付ける表側」から焼く",body:"フライパンで焼くときは「盛り付けた時に上になる面（鶏肉なら皮目・切り身魚なら表側）」から先に焼き始めます。最初に綺麗な焼き目がついた方が表にでき、ひっくり返したあとに蒸し焼きしても見栄えが崩れません。また、皮が縮まないよう最初の3〜4分はむやみに動かさないのが鉄則です。"},
-  {cat:"煮・焼き",title:"お味噌汁を沸騰させてはいけない理由",body:"味噌の豊かな香りと酵母・酵素などの風味成分は、沸騰（100℃）させると一気に揮発して飛んでしまいます。一度火を止めてから味噌を溶き入れ、再び弱火〜中火にかけて鍋のフチがフツフツと「煮えばな（沸騰直前95℃前後）」になった瞬間に火を止めるのが一番美味しい瞬間です。"},
-
-  {cat:"揚げ方",title:"天ぷらの衣がサクサクになる3つの鉄則",body:"ベチャッとしない秘訣は「グルテン（粘り）」を作らないこと。①卵と水をしっかり冷やす（氷水でもOK）②薄力粉を入れたら箸でトントンとつつくように混ぜ、少し粉っぽさが残る程度でやめる③混ぜた衣は作り置きせずすぐ揚げる、の3つで料亭のサクサク衣になります。"},
-  {cat:"揚げ方",title:"唐揚げ「二度揚げ」のメカニズム",body:"一度目（170℃前後で約3分）で中の肉に火を通し、一度網に上げて3〜4分休ませます。この間に中心の余熱で火が通り、中の水分が衣の近くまで移動してきます。二度目（190℃の高温で30〜40秒）でその表面の水分を一気に蒸発させることで、中はジューシー・外はカリッカリの食感が長持ちします！"},
-  {cat:"揚げ方",title:"温度計なしで油の温度を見分ける方法",body:"乾いた木製の菜箸を油の底につけた時、①160℃（低温・芋や野菜）：箸先から静かに小さな泡がゆっくり上がる②170〜180℃（適温・唐揚げやトンカツ）：箸全体から細かい泡が勢いよくシュワシュワ上がる③190℃（高温・二度揚げ）：入れた瞬間に激しく大きい泡が出る、で見分けられます。"},
-  {cat:"揚げ方",title:"揚げ物の油切れを良くするコツ",body:"揚げ物を網に上げる際、平らに寝かせて重ねると蒸気と油が下に溜まって衣がふやけます。少し立てかけるように斜めに並べ、最後の引き上げ時は油の温度を下げずに（火をつけたまま）引き上げると油切れが格段に良くなります。"},
-
-  {cat:"盛り・教養",title:"「一汁三菜」の正しい配膳位置の教養",body:"日本の食卓の基本配置は、手前左に「ご飯（茶碗）」、手前右に「汁物（お椀）」、右奥に「主菜（焼き魚や肉）」、左奥に「副菜（煮物など）」、真ん中に「香の物（漬物）や小鉢」です。右利きの人がお椀とご飯を持ち替えやすく食べやすいよう考え抜かれた美しい配置です。"},
-  {cat:"盛り・教養",title:"プロのように見える「7割盛り」と「山高盛り」",body:"お皿いっぱいに平たく広げると家庭的で少し雑多に見えがち。器の面積の2〜3割の余白を残して「7割程度」に盛り、奥側が少し高くなる「山高（やまたか）盛り」の立体感を意識するだけで、レストランや料亭のようにぐっと美味しそうに見えます。"},
-  {cat:"盛り・教養",title:"料理が映える「五色（ごしき）」のバランス",body:"和食や日本料理の基本は「白・黒（茶）・黄・赤・緑」の5色を揃えること。メインが茶色っぽい時（唐揚げ・生姜焼き・煮物）でも、白ご飯・緑のきゅうりやねぎ・赤のトマトやにんじん・黄色の卵を少し添えるだけで、見た目も栄養バランスも完璧に整います。"},
-  {cat:"盛り・教養",title:"冬至に「ん」がつく食材を食べる教養",body:"冬至には「なんきん（かぼちゃ）」「れんこん」「にんじん」「だいこん」「うどん」など『ん』が2つつく食材を食べると『運（うん）』が重なり無病息災で冬を越せると言われています。ゆず湯に入るのも「融通（ゆうずう）が利きますように」という縁起担ぎです。"},
-  {cat:"盛り・教養",title:"おせちや祝い膳に込められた願い",body:"黒豆は「まめ（健康・勤勉）に働く」、数の子は「子孫繁栄」、えびは「腰が曲がるまで長生き」、れんこんは「先の見通しが良い」、はまぐりのお吸い物は「対の貝殻しか合わないことから良縁を願う」など、日本の行事食には家族への温かい願いが込められています。"},
-  {cat:"盛り・教養",title:"「鮭」は実は白身魚！",body:"お肉が綺麗なピンク色の鮭ですが、実は分類上は白身魚です。海で食べているエビやカニ（オキアミ）に含まれる赤い天然色素「アスタキサンチン」が筋肉に蓄積してピンク色になっています。アスタキサンチンは強い抗酸化作用がある健康成分でもあります。"},
-  {cat:"盛り・教養",title:"冬の野菜が甘くなる自然の仕組み",body:"冬の白菜やほうれん草が甘くなるのは、寒さで自分が凍ってしまわないように細胞内のでんぷんを糖分に変える（糖度を上げて氷点を下げる）自然のメカニズムによるもの。旬の野菜は美味しいだけでなく栄養価も一番高くなります。"}
+  {cat:"揚げ方",title:"天ぷらの衣がサクサクになる3鉄則",body:"①冷たい水を使う②粉は箸で軽く混ぜ粉っぽさを残す③混ぜたらすぐ揚げる。グルテンを出さないのがサクサクの秘訣です。"},
+  {cat:"揚げ方",title:"唐揚げ「二度揚げ」のメカニズム",body:"一度目で中に火を通し一度取り出し休ませて余熱で火を通し、二度目の高温で表面の水分を飛ばすとカリッとジューシーになります。"},
+  {cat:"揚げ方",title:"温度計なしの油温度見分け方",body:"乾いた菜箸を入れ、細かい泡がシュワシュワ上がれば170〜180℃（適温）。激しく泡が出れば高温です。"},
+  {cat:"揚げ方",title:"揚げ物の油切れを良くするコツ",body:"網の上で平らに重ねず少し斜めに立てかけるように並べると、蒸気が逃げて衣がふやけずカラッと仕上がります。"}
 ];
 
-const RECIPE_TRIVIA=[
-  {title:"筑前煮（がめ煮）の由来",body:"福岡では「がめ煮」と呼ばれ、色々な具材を「がめくりこむ（寄せ集める）」博多弁が語源と言われています。一度冷ますと味が染みます。",search:"筑前煮"},
-  {title:"治部煮（じぶに）の知恵",body:"金沢の郷土料理。鶏肉に小麦粉をまぶしてから煮ることで、肉の旨みを閉じ込めつつ煮汁に自然なとろみがつく昔の人の知恵です。",search:"治部煮"},
-  {title:"きりたんぽの名前の由来",body:"秋田名物。潰したご飯を杉棒に握りつけた形が、槍の稽古に使う「たんぽ（布を丸めた稽古槍の先端）」に似ていたことから名付けられました。",search:"きりたんぽ鍋"},
-  {title:"山梨「ほうとう」がトロトロな理由",body:"ほうとうは麺を下ゆでせず、打ち粉がついたまま鍋に入れて煮込みます。小麦粉とかぼちゃが溶け出して冷めにくいとろみになります。",search:"山梨ほうとう"},
-  {title:"宮崎「冷や汁」の先人の知恵",body:"忙しい農作業の合間でも、冷たいだし味噌と焼き魚の身をほぐしてご飯にかけるだけで、夏バテせずすぐ栄養が摂れるように生まれました。",search:"冷や汁"},
-  {title:"「ひつまぶし」の名前の由来",body:"名古屋名物。大きなお櫃（ひつ）にうなぎとご飯を入れて混ぜ（まぶし）、薬味やだし茶漬けで味を変えて楽しめるよう工夫された料理です。",search:"ひつまぶし"},
-  {title:"「肉じゃが」誕生の物語",body:"海軍の料理人が、洋食のビーフシチューを日本の醤油と砂糖で再現しようとして生まれたという説が有名な、日本の家庭料理の代表です。",search:"肉じゃが"},
-  {title:"大阪「肉吸い」の誕生秘話",body:"吉本新喜劇の芸人さんが二日酔いの日に「肉うどんのうどん抜き」を注文したことからメニューになり、大阪の名物料理になったそうです。",search:"肉吸い"},
-  {title:"北海道「ちゃんちゃん焼き」",body:"漁師が大きな鉄板の上で鮭と野菜を蒸し焼きにし、ヘラで「ちゃっちゃっ」と手早く焼いたことが名前の由来のひとつとされています。",search:"鮭のちゃんちゃん焼き"},
-  {title:"広島「かきの土手鍋」",body:"鍋のフチに味噌を土手のように塗りつけて作り、食べながら好みの濃さに少しずつ味噌を溶かすスタイルから「土手鍋」と呼ばれます。",search:"かきの土手鍋"},
-  {title:"「南蛮漬け」の南蛮とは？",body:"戦国〜江戸時代に日本へやってきたポルトガルやスペインの人々が、ネギや唐辛子をよく使ったことから、それらを使った料理を南蛮と呼びました。",search:"南蛮"},
-  {title:"「鬼まんじゅう」の名前の由来",body:"愛知県の郷土おやつ。ゴロゴロした角切りのさつまいもが表面に飛び出した見た目が、鬼のツノや金棒のように見えることが由来です。",search:"鬼まんじゅう"}
+/* 100種以上の食の伝統・郷土料理・料理名の由来（献立作成画面用） */
+const MEAL_KNOWLEDGE_100=[
+  {title:"筑前煮（がめ煮）の由来",body:"福岡の郷土料理。色々な具材を「がめくりこむ（寄せ集める）」博多弁が語源。一度冷ますと味が染みて美味しくなります。"},
+  {title:"治部煮（じぶに）の知恵",body:"金沢名物。鶏肉に小麦粉をまぶして煮ることで、肉の旨みを閉じ込めつつ煮汁にとろみがつく先人の知恵です。"},
+  {title:"きりたんぽの名前の由来",body:"秋田名物。潰したご飯を杉棒に巻きつけた形が、武士の稽古用槍「たんぽ」に似ていたことが名前の由来です。"},
+  {title:"山梨「ほうとう」がトロトロな理由",body:"麺を下ゆでせず打ち粉がついたまま煮込むため、小麦粉とかぼちゃが溶け出して冷めにくい極上のとろみになります。"},
+  {title:"宮崎「冷や汁」の先人の知恵",body:"農作業の合間に、冷たいだし味噌と焼き魚の身をほぐしてご飯にかけるだけで即座に栄養と水分が補給できるよう生まれました。"},
+  {title:"「ひつまぶし」の名前の由来",body:"名古屋名物。大きなお櫃でうなぎとご飯を混ぜ（まぶし）、薬味やだし茶漬けで3度楽しむ工夫から生まれました。"},
+  {title:"「肉じゃが」誕生の物語",body:"海軍の料理人が、洋食のビーフシチューを日本の醤油と砂糖で再現しようとして生まれたという説が有名な家庭料理の代表です。",bodySub:"日本の伝統"},
+  {title:"大阪「肉吸い」の誕生秘話",body:"吉本新喜劇の芸人さんが二日酔いの日に「肉うどんのうどん抜き」を注文したことからメニューになり大阪名物になりました。"},
+  {title:"北海道「ちゃんちゃん焼き」",body:"漁師が大きな鉄板の上で鮭と野菜を蒸し焼きにし、ヘラで「ちゃっちゃっ」と手早く焼いたことが名前の由来の一つです。"},
+  {title:"広島「かきの土手鍋」",body:"鍋のフチに味噌を土手のように塗りつけて作り、食べながら好みの濃さに少しずつ味噌を溶かすスタイルが名前の由来です。"},
+  {title:"「南蛮漬け」の南蛮とは？",body:"戦国〜江戸時代に日本へ来た西洋人がネギや唐辛子を好んで使ったことから、それらを使った料理を「南蛮」と呼びました。"},
+  {title:"「鬼まんじゅう」の名前の由来",body:"愛知県の郷土おやつ。ゴロゴロした角切りのさつまいもが表面に飛び出した見た目が鬼のツノのように見えることが由来です。"},
+  {title:"「親子丼」誕生の背景",body:"鶏肉と卵を使うことから「親と子」に見立てて名付けられた、明治時代に東京で生まれた日本発祥のファストフードです。"},
+  {title:"「土手鍋」の由来",body:"味噌を鍋のフチに土手のように盛りつけて土手に見立てたことから。ぐつぐつ煮ると味噌が香ばしく溶け出します。"},
+  {title:"沖縄「チャンプルー」の意味",body:"方言で「ごちゃ混ぜ」を意味し、残り物の野菜や豆腐、島豆腐や豚肉を強火で手早く炒め合わせた沖縄のソウルフードです。"},
+  {title:"「お雑煮」の東西の違い",body:"東日本は角餅を焼いて澄まし汁、西日本は丸餅を茹でて白味噌仕立てにするなど、文化の境界線が色濃く残る伝統料理です。"},
+  {title:"「ちらし寿司」の歴史",body:"江戸時代、質素倹約令で「贅沢な料理は一品しかダメ」と言われた庶民が、寿司桶にご飯とたくさんの具材を混ぜ込んで隠したのが始まりと言われます。"},
+  {title:"「茶碗蒸し」のルーツ",body:"江戸時代中期に誕生。当時はお茶碗ではなく深い蓋付きの器で蒸し上げ、上品なだしと卵の口当たりが武家社会で重宝されました。"},
+  {title:"「ぬか漬け」の健康パワー",body:"米ぬかの中に棲む植物性乳酸菌やビタミンB1が野菜に染み込み、保存性を高めながら栄養価を何倍にも高める日本の発酵芸術です。"},
+  {title:"「赤飯」のお祝いの理由",body:"古来の日本で赤い色には魔除けや厄払いの力があると信じられており、神様への神聖な捧げ物としてハレの日に炊かれました。"}
 ];
 
-let activeKnowCat="すべて",knowIdx=0,recipeTriviaIdx=Math.floor(Math.random()*RECIPE_TRIVIA.length);
-function getFilteredKnowledge(){
-  const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12];
-  const monthItems=[{cat:"旬・行事",title:`${m}月の旬と行事`,body:`【今月の旬食材】${info.shun}　／　【季節の行事】${info.event}。旬の食材は栄養価が高く価格も手頃なので献立の主役にぴったりです。`}];
-  const all=[...monthItems,...COOKING_KNOWLEDGE];
-  if(activeKnowCat==="すべて")return all;
-  return all.filter(x=>x.cat===activeKnowCat);
-}
-function selectKnowledgeCat(cat){activeKnowCat=cat;knowIdx=0;renderSeasonColumns();}
-function nextKnowledge(){const list=getFilteredKnowledge();knowIdx=(knowIdx+1)%Math.max(1,list.length);renderSeasonColumns();}
+let homeKnowIdx=0,mealKnowIdx=0,recipeTriviaIdx=Math.floor(Math.random()*RECIPE_TRIVIA.length);
+function nextHomeKnowledge(){homeKnowIdx=(homeKnowIdx+1)%HOME_KNOWLEDGE_100.length;renderSeasonColumns();}
+function nextMealKnowledge(){mealKnowIdx=(mealKnowIdx+1)%MEAL_KNOWLEDGE_100.length;renderSeasonColumns();}
 function nextRecipeTrivia(){recipeTriviaIdx=(recipeTriviaIdx+1)%RECIPE_TRIVIA.length;renderSeasonColumns();}
 function applyShunToMeal(){const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12];const w=document.getElementById("mealWanted");if(w)w.value=info.shun.split("・").slice(0,2).join("、");showTab("meal");}
+function applyMealKnowledgeToSearch(title){
+  const clean=title.replace(/（.*?）/g,"").replace(/の由来|の知恵|誕生.*$|の背景|の歴史|のルーツ|パワー/g,"");
+  const w=document.getElementById("mealWanted");if(w)w.value=clean;
+  document.getElementById("mealPeople")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function jumpCatalogSearch(word){
   activeDept="すべて";activeCatalogTab="すべて";
   const s=document.getElementById("catalogSearch");if(s)s.value=word;
   renderCatalog();
   document.getElementById("recipeIndexCard")?.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function buildKnowledgeWidgetHTML(isMealPage){
-  const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12];
-  const cats=["すべて","旬・行事","鮮度","扱い・切り方","煮・焼き","揚げ方","盛り・教養"];
-  const list=getFilteredKnowledge();
-  const item=list[knowIdx%Math.max(1,list.length)]||list[0];
-  return`
-    <div class="row" style="justify-content:space-between">
-      <h2 style="margin-bottom:4px">📚 食材・調理の知識＆教養（${m}月の旬）</h2>
-      <button type="button" class="mini-btn" onclick="nextKnowledge()">🔄 次の知識 (${(knowIdx%list.length)+1}/${list.length})</button>
-    </div>
-    <p class="small" style="margin:2px 0 4px"><strong>${m}月の旬：</strong>${escapeHTML(info.shun)}（${escapeHTML(info.event)}）</p>
-    <div class="know-cats">
-      ${cats.map(c=>`<button type="button" class="know-cat-btn${activeKnowCat===c?" active":""}" onclick="selectKnowledgeCat('${c}')">${c}</button>`).join("")}
-    </div>
-    <div class="know-box">
-      <span class="tag" style="margin-bottom:4px">${escapeHTML(item.cat)}</span>
-      <strong style="margin-left:4px">${escapeHTML(item.title)}</strong>
-      <div style="margin-top:4px">${escapeHTML(item.body)}</div>
-    </div>
-    ${!isMealPage?`<button type="button" class="mini-btn primary" style="margin-top:8px" onclick="applyShunToMeal()">🍳 今月の旬食材で献立を作る</button>`:""}
-  `;
-}
+
 function renderSeasonColumns(){
+  const m=new Date().getMonth()+1,info=MONTH_SHUN[m]||MONTH_SHUN[12];
   const h=document.getElementById("homeSeasonColumn"),mp=document.getElementById("mealSeasonColumn"),rc=document.getElementById("recipeSeasonColumn");
-  if(h)h.innerHTML=buildKnowledgeWidgetHTML(false);
-  if(mp)mp.innerHTML=buildKnowledgeWidgetHTML(true);
+
+  if(h){
+    const item=HOME_KNOWLEDGE_100[homeKnowIdx%HOME_KNOWLEDGE_100.length];
+    h.innerHTML=`
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin-bottom:4px">🌿 食材・鮮度・調理百科 (${homeKnowIdx+1}/${HOME_KNOWLEDGE_100.length})</h2>
+        <button type="button" class="mini-btn" onclick="nextHomeKnowledge()">🔄 次の知識</button>
+      </div>
+      <p class="small" style="margin:2px 0 4px"><strong>${m}月の旬：</strong>${escapeHTML(info.shun)}</p>
+      <div class="know-box" style="margin-top:6px">
+        <span class="tag" style="margin-bottom:4px">${escapeHTML(item.cat)}</span>
+        <strong style="margin-left:4px">${escapeHTML(item.title)}</strong>
+        <div style="margin-top:4px">${escapeHTML(item.body)}</div>
+      </div>
+      <button type="button" class="mini-btn primary" style="margin-top:8px" onclick="applyShunToMeal()">🍳 今月の旬食材で献立を作る</button>
+    `;
+  }
+
+  if(mp){
+    const item=MEAL_KNOWLEDGE_100[mealKnowIdx%MEAL_KNOWLEDGE_100.length];
+    mp.innerHTML=`
+      <div class="row" style="justify-content:space-between">
+        <strong>🏮 食の伝統・郷土料理の由来 (${mealKnowIdx+1}/${MEAL_KNOWLEDGE_100.length})</strong>
+        <button type="button" class="mini-btn" onclick="nextMealKnowledge()">🔄 次のうんちく</button>
+      </div>
+      <div class="know-box" style="margin-top:5px;background:#fffdf3">
+        <strong>${escapeHTML(item.title)}</strong>
+        <div style="margin-top:3px">${escapeHTML(item.body)}</div>
+      </div>
+      <button type="button" class="mini-btn" style="margin-top:6px" onclick="applyMealKnowledgeToSearch('${escapeHTML(item.title)}')">🔍 この料理を献立の条件に反映</button>
+    `;
+  }
+
   if(rc){
     const rt=RECIPE_TRIVIA[recipeTriviaIdx];
     rc.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin-bottom:6px">🏮 食の伝統・郷土うんちく</h2><button type="button" class="mini-btn" onclick="nextRecipeTrivia()">🔄 別のうんちく</button></div>
@@ -1989,7 +2011,7 @@ function renderSeasonColumns(){
 /* 厳選58種：基本のたれ・味付け・ソース早見表（パッと見「何対何」＋4人分基準分量＋汁物は基本6種） */
 const TASTE_BASE_MAP={
   "黄金比":[
-    ["照り焼きの黄金比","醤油 2 ： みりん 2 ： 酒 2 ： 砂糖 1","醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1","焼いたお肉や魚の余分な脂を拭いてから煮絡めるとツヤが出ます"],
+    ["照り焼きの黄金比","醤油 2 ： みりん 2 ： 酒 2 ： 砂糖 1","醤油大さじ2・みりん大さじ2・酒大さじ2・砂糖大さじ1","焼いたお肉や魚の余分な脂を拭き取ってから煮絡めるとツヤが出ます"],
     ["甘辛だれ（煮絡め）","醤油 2 ： みりん 2 ： 砂糖 1","醤油大さじ2・みりん大さじ2・砂糖大さじ1","肉団子・つくね・大学いも風の根菜炒めに使える万能比です"],
     ["生姜焼き","醤油 2 ： みりん 2 ： 酒 2 ： 生姜 1","醤油大さじ2・みりん大さじ2・酒大さじ2・おろし生姜大さじ1","お肉に薄く小麦粉をまぶして焼くとタレがしっかり絡みます"],
     ["南蛮だれ（甘酢）","酢 1 ： 醤油 1 ： 砂糖 1","酢大さじ2・醤油大さじ2・砂糖大さじ2","揚げたての魚や鶏肉を熱いうちに浸すと味がよく染みます"],

@@ -63,14 +63,46 @@ header .sub{color:rgba(248,240,223,.82);font-size:12.5px;letter-spacing:.04em}
 h2{font-family:var(--hand);display:inline-block;font-size:18.5px;margin:0 0 12px;padding:0 6px 2px;background:linear-gradient(transparent 65%,#e4ecd6 65%);letter-spacing:.03em}
 h3{font-size:15px;margin:15px 0 8px;color:#514437;border-left:3px solid var(--mustard);padding-left:8px}
 .page-title{font-family:var(--hand);display:inline-flex;align-items:center;gap:6px;margin:8px 0 14px;padding:6px 16px 6px 12px;font-size:19px;background:linear-gradient(90deg,#fff9eb,#f7ecd6);border:1px solid #d9c8ab;border-left:6px solid var(--terra);border-radius:3px 14px 14px 3px;box-shadow:2px 2px 0 rgba(95,78,54,.12)}
-button,.btn{border:1px solid #d1c2aa;background:#fffdf8;border-radius:10px;padding:10px 14px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(95,78,54,.13);transition:transform .1s,box-shadow .1s,background .15s}
-button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(95,78,54,.1)}
-button.active,.primary{background:var(--accent);color:#fffdf7;border-color:var(--accent-deep)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.mini-btn{padding:4px 9px;font-size:11.5px;border-radius:8px;background:#faf3e2;border-color:#d8c6a8}
-.mini-btn.active{background:var(--accent);color:#fffdf7;border-color:var(--accent-deep)}
 
-/* 木製消しゴムはんこボタン＆円形和紙ダイヤルメニュー */
+button,.btn{
+  border:1px solid #d1c2aa;background:#fffdf8;border-radius:10px;padding:10px 14px;
+  font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 0 rgba(95,78,54,.13);transition:transform .1s,box-shadow .1s,background .15s;
+}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(95,78,54,.1)}
+button.active{background:var(--accent);color:#fffdf7;border-color:var(--accent-deep)}
+button.primary, .primary{
+  background:linear-gradient(140deg, #4b5e43, #364430) !important;
+  color:#fffdf7 !important;
+  border-color:#2b3826 !important;
+  font-weight:700;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.mini-btn{
+  padding:5px 10px;font-size:12px;border-radius:8px;
+  background:#faf3e2;border:1px solid #cbbba0;
+  color:var(--ink) !important;
+  font-weight:700;
+}
+.mini-btn.primary{
+  background:linear-gradient(140deg, #44563c, #34432e) !important;
+  color:#fffdf7 !important;
+  border-color:#24301f !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.mini-btn.active{
+  background:var(--accent) !important;
+  color:#fffdf7 !important;
+  border-color:var(--accent-deep) !important;
+}
+
+.dish-price-pill{
+  font-size:11.5px;color:var(--muted);background:#f6efe3;
+  padding:2px 7px;border-radius:5px;border:1px solid #decbb0;
+}
+
 .radial-backdrop{position:fixed;inset:0;z-index:1100;background:rgba(36,28,20,.42);backdrop-filter:blur(2.5px)}
 .radial-menu{position:fixed;left:0;top:0;z-index:1150;width:304px;height:304px;margin-left:-152px;margin-top:-152px;pointer-events:none;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s;transform:scale(.3);opacity:0}
 .radial-menu.show{transform:scale(1);opacity:1}
@@ -126,7 +158,6 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px;font-wei
 .small{font-size:12px;color:var(--muted)}
 .full{width:100%;margin-top:10px}
 
-/* ショートカットカード＆木製はんこ風アイコンバッジ */
 .shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .shortcut-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border-radius:10px;background:#fffdf6;border:1.5px solid #cbbca4;box-shadow:2px 3px 0 rgba(100,82,60,.12);text-align:center;position:relative}
 .shortcut-card::before{content:"";position:absolute;top:5px;left:6px;width:6px;height:6px;border-radius:50%;background:#ebe1ce;border:1px solid #b5a387}
@@ -202,9 +233,8 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 .week-bar-day{font-size:10px;font-weight:700;margin-top:4px;white-space:nowrap}
 .week-bar-sub{font-size:8.5px;color:var(--muted);min-height:12px;line-height:12px}
 
-/* 1品別 栄養詳細モーダル（表・一覧・レーダーチャート） */
-.nut-modal-backdrop{position:fixed;inset:0;z-index:1300;background:rgba(36,28,20,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:12px}
-.nut-modal{width:100%;max-width:820px;max-height:90vh;overflow-y:auto;background:var(--paper);border:2px solid #cbbba0;border-radius:14px;padding:16px;box-shadow:0 16px 36px rgba(30,22,14,.35)}
+.nut-modal-backdrop{position:fixed;inset:0;z-index:1300;background:rgba(36,28,20,.55);backdrop-filter:blur(2.5px);display:grid;place-items:center;padding:12px}
+.nut-modal{width:100%;max-width:840px;max-height:92vh;overflow-y:auto;background:var(--paper);border:2px solid #cbbba0;border-radius:14px;padding:16px;box-shadow:0 16px 36px rgba(30,22,14,.35)}
 .nut-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1.5px dashed #d6c8b2;padding-bottom:10px;margin-bottom:12px}
 .nut-tab-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .nut-radar-wrap{display:grid;grid-template-columns:minmax(250px,305px) 1fr;gap:14px;align-items:center;background:#fcf9f1;border:1px dashed #d6c8b2;border-radius:12px;padding:12px;margin-bottom:12px}
@@ -224,7 +254,6 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
 .nut-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px;margin-top:8px}
 .nut-mini-card{background:#fffefa;border:1px solid var(--line);border-radius:11px;padding:10px;box-shadow:2px 2px 0 rgba(95,78,54,.07)}
 
-/* アレルギー・お弁当・特売・リカバリーUI */
 .allergy-panel{background:#fff6f5!important;border:1.5px solid #e7b3ad!important;border-radius:11px;padding:11px;margin:10px 0}
 .allergy-chip-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .allergy-chip{padding:5px 10px;font-size:12px;border-radius:18px;background:#fffdf9;border:1px solid #dec2be;box-shadow:none;color:var(--ink)}
@@ -332,9 +361,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <div><h1>うちのごはん</h1><div class="sub">毎日のごはんノート・栄養バランス＆レシピ手帳</div></div>
   </div>
 </header>
-<!-- === 修正版 PART 1/10 ここまで === -->
 
-<!-- === 修正版 PART 2/10 ここから === -->
 <main>
 <div id="homePage">
   <h2 class="page-title">📅 ごはん手帳・月間ページ</h2>
@@ -480,8 +507,8 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <select id="mealTime"><option value="15">15分以内</option><option value="30" selected>30分以内</option><option value="45">45分以内</option><option value="60">60分以内</option><option value="90">時間は気にしない</option></select>
     <label>料理のテーマ</label>
     <select id="mealTheme"><option value="auto" selected>おまかせ（和食・洋食・中華を日替わり）</option><option value="和食">和食中心</option><option value="洋食">洋食中心</option><option value="中華">中華中心</option></select>
-    <div class="notice">🍚 和食のご飯時は基本「白ごはん」で、たまに混ぜご飯・味ご飯が登場します。1品ずつの細かい栄養表＆レーダーチャートも確認できます。</div>
-    <button class="primary full" id="makeLocalPlan">⚡ レシピから今すぐ作成（0.1秒・完全無料）</button>
+    <div class="notice">🍚 和食・洋食・中華の定食は基本「白ごはん」（和食はたまに混ぜご飯）、夕食の主食はパン・トースト原則なし（洋風シチュー/ポタージュ等のみ例外）で、朝昼夕の食材被りを抑えてバランスよく高速作成します。</div>
+    <button class="primary full" id="makeLocalPlan">⚡ レシピから今すぐ作成（超高速・完全無料）</button>
     <button class="full" id="makePlan">✨ AIを使って献立を作成する（高速並列版）</button>
   </section>
   <section class="card">
@@ -504,8 +531,8 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <div class="calendar-grid" id="calendarGrid"></div>
     <div class="grid" style="margin-top:10px">
       <button type="button" class="mini-btn primary" id="exportWeekIcsBtn">📅 今週の献立をスマホ予定(.ics)</button>
-      <button type="button" class="mini-btn" id="copyWeekMenuFamilyBtn" style="background:#e9f7eb;border-color:#94cfa0">💬 今週の夕飯一覧をLINE用コピー</button>
-      <button type="button" class="mini-btn" id="printWeekMenuBtn" style="grid-column:1/-1">🖨 週間献立・栄養を印刷 / PDF</button>
+      <button type="button" class="mini-btn" id="copyWeekMenuFamilyBtn" style="background:#e9f7eb;border-color:#94cfa0;color:#204825">💬 今週の夕飯一覧をLINE用コピー</button>
+      <button type="button" class="mini-btn" id="printWeekMenuBtn" style="grid-column:1/-1;color:var(--ink)">🖨 週間献立・栄養を印刷 / PDF</button>
     </div>
     <div id="calendarShareStatus" class="small" style="margin-top:6px"></div>
   </section>
@@ -746,9 +773,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <div id="variationList"></div>
   </section>
 </div>
-<!-- === 修正版 PART 2/10 ここまで === -->
 
-<!-- === 修正版 PART 3/10 ここから === -->
 <div id="shoppingPage" class="hidden">
   <h2 class="page-title">🛒 買い物リスト</h2>
   <section class="card" id="shoppingListCard">
@@ -1066,9 +1091,7 @@ details.dish-detail .dish-body{margin-top:8px;padding-top:8px;border-top:1px das
     <span class="fab-lbl" id="fabLbl">ホーム</span>
   </span>
 </button>
-<!-- === 修正版 PART 3/10 ここまで === -->
 
-<!-- === 修正版 PART 4/10 ここから === -->
 <script>
 (function(){
   try{
@@ -1116,7 +1139,6 @@ const formatYen=v=>Math.round(Number(v||0)).toLocaleString("ja-JP")+"円";
 const dateKey=date=>{const d=new Date(date);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const persistAll=()=>{saveData(STORAGE.recipes,recipes);saveData(STORAGE.inventory,inventory);saveData(STORAGE.variations,variations);saveData(STORAGE.mealPlans,mealPlans);saveData(STORAGE.shopping,shopping);saveData(STORAGE.purchases,purchases);saveData(STORAGE.bentoHistory,bentoHistory);saveData(STORAGE.cookingHistory,cookingHistory);saveData(STORAGE.prepStocks,prepStocks);saveData(STORAGE.familyProfile,familyProfile);saveData(STORAGE.mealDiaries,mealDiaries);saveData(STORAGE.stapleShopping,stapleShopping);saveData(STORAGE.savedMoney,savedMoney);saveData(STORAGE.bargains,bargains);};
 
-/* 写真保存時の軽量圧縮（localStorageパンク防止） */
 function compressImageDataUrl(dataUrl,maxW=820,quality=0.76){
   return new Promise(res=>{
     if(!dataUrl)return res(null);
@@ -1136,7 +1158,6 @@ function compressImageDataUrl(dataUrl,maxW=820,quality=0.76){
   });
 }
 
-/* 木製はんこボタン＆和紙墨色円形ダイヤルメニュー */
 const CLOSE_SVG=`<path d="M18 6L6 18M6 6l12 12"/>`;
 const FAB_PRESETS={
   pan:`<circle cx="10.5" cy="13" r="6"/><path d="M15 17.5l5 4.5"/><circle cx="10.5" cy="13" r="2"/>`,
@@ -1149,7 +1170,7 @@ const FAB_PRESETS={
 };
 const TABS_META=[
   {id:"home",ico:"🏠",lbl:"ホーム",svg:`<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>`},
-  {id:"meal",ico:"🍽",lbl:"献立",svg:`<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 5c0 2 1 2 1 4M14 4c0 2 1 2 1 4"/><path d="M3 12h18"/>`},
+  {id:"meal",ico:"🍽",lbl:"献立",svg:`<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 5c0 2 1 2 1 4M14 4c0 2 1 2 1 4M3 12h18"/>`},
   {id:"calendar",ico:"📅",lbl:"カレン",svg:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>`},
   {id:"recipe",ico:"📖",lbl:"レシピ",svg:`<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/>`},
   {id:"shopping",ico:"🛒",lbl:"買い物",svg:`<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.5L21 8H7"/>`},
@@ -1251,14 +1272,18 @@ function closeRadial(){
 })();
 
 const STAPLE_RE=/(ご飯|ごはん|白米|雑穀|玄米|むすび|おにぎり|おこわ|赤飯|炊き込み|鶏飯|ハヤシライス|太巻き|パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|うどん|そば|蕎麦|パスタ|スパゲティ|スパゲッティ|ペペロンチーノ|カルボナーラ|ボロネーゼ|ミートソース|ナポリタン|麺|ラーメン|チャーハン|炒飯|ピラフ|ドリア|雑炊|おかゆ|七草がゆ|丼|カレーライス|オムライス|焼きそば|そうめん|ほうとう|ちゃんぽん|皿うどん|バターライス)/;
-const HEAVY_STAPLE_RE=/(丼|チャーハン|炒飯|ピラフ|ドリア|オムライス|カレー|ラーメン|焼きそば|焼うどん|パスタ|スパゲティ|ペペロンチーノ|カルボナーラ|ミートソース|ナポリタン|ほうとう|ちゃんぽん|皿うどん|うどん|そば|お好み焼き)/;
+const HEAVY_STAPLE_RE=/(丼|チャーハン|炒飯|ピラフ|ドリア|オムライス|カレー|ハヤシライス|ラーメン|焼きそば|焼うどん|パスタ|スパゲティ|スパゲッティ|ペペロンチーノ|カルボナーラ|ミートソース|ナポリタン|ほうとう|ちゃんぽん|皿うどん|うどん|そば|お好み焼き)/;
 const SOUP_RE=/(汁|スープ|みそ汁|味噌汁|豚汁|けんちん|ポタージュ|チャウダー|吸い物|すまし|雑煮|だご汁|のっぺい|肉吸い|ミネストローネ)/;
 const DRINK_RE=/^(牛乳|ミルク|豆乳|コーヒー|紅茶|お茶|緑茶|麦茶|ジュース|オレンジジュース|カフェオレ|ヨーグルト|飲むヨーグルト|ホットミルク)$/;
+const PAN_BREAD_RE=/(食パン|バタートースト|トースト|ロールパン|クロワッサン|ベーグル|バゲット|サンドイッチ|揚げパン)/;
 const PAN_ONIGIRI_RE=/(パン|トースト|クロワッサン|ベーグル|ロールパン|バゲット|サンドイッチ|むすび|おにぎり|そうめん|恵方巻)/;
-const HEAVY_MORNING_RE=/(ラーメン|中華麺|焼きそば|焼そば|ナポリタン|パスタ|スパゲティ|カルボナーラ|ミートソース|ペペロンチーノ|チャーハン|炒飯|カツ丼|牛丼|カレー|ちゃんぽん|皿うどん|ドリア|ラザニア|グラタン)/;
+const NIGHT_LIGHT_STAPLE_RE=/(食パン|バタートースト|トースト|ロールパン|クロワッサン|ベーグル|バゲット|サンドイッチ|揚げパン|むすび|おにぎり|そうめん|七草がゆ)/;
+const WESTERN_SOUP_STEW_RE=/(シチュー|ポタージュ|クラムチャウダー|ミネストローネ|ビーフストロガノフ)/;
+const BREAKFAST_HEAVY_RE=/(鍋|すき焼き|しゃぶしゃぶ|もつ鍋|水炊き|土手鍋|カツ|フライ|唐揚げ|から揚げ|からあげ|天ぷら|角煮|牛すじ|ステーキ|カレー|シチュー|ハヤシ|餃子|焼売|ラザニア|グラタン|ドリア|麻婆|酢豚|回鍋肉|南蛮|油淋鶏|山賊|手羽|ロースト)/;
+const HEAVY_MORNING_RE=/(ラーメン|中華麺|焼きそば|焼そば|ナポリタン|パスタ|スパゲティ|カルボナーラ|ミートソース|ペペロンチーノ|チャーハン|炒飯|カツ丼|牛丼|カレー|ハヤシライス|ちゃんぽん|皿うどん|ドリア|ラザニア|グラタン)/;
 const SIMPLE_EGG_RE=/(ゆで卵|ゆでたまご|ゆで玉子|温泉卵|温泉たまご|半熟卵|味玉|煮卵|^生卵$|^卵かけご飯$|^目玉焼き$)/;
 const MEAT_FISH_RE=/(肉|鶏|豚|牛|とり|ぶた|うし|チキン|ポーク|ビーフ|ミート|ハンバーグ|唐揚げ|から揚げ|からあげ|生姜焼き|照り焼き|焼肉|とんかつ|カツ|ステーキ|ソテー|ベーコン|ウインナー|ソーセージ|ハム|肉じゃが|麻婆|回鍋肉|青椒肉絲|酢豚|餃子|焼売|ロールキャベツ|シチュー|筑前煮|鮭|サーモン|さけ|シャケ|さば|サバ|ぶり|ブリ|たら|タラ|あじ|アジ|さんま|いわし|まぐろ|かつお|ほっけ|ししゃも|魚|シーフード|えび|エビ|海老|いか|イカ|たこ|タコ|あさり|はまぐり|かき|牡蠣|ほたて|うなぎ|鯛|ツナ|カニ|ムニエル|煮付け|塩焼き|味噌煮|ホイル焼き|南蛮|水炊き|もつ鍋|すき焼き|角煮|とり天|山賊焼き|手羽|チャンプルー|ラザニア|ボロネーゼ)/;
-const MAIN_RE=/(ハンバーグ|グラタン|ラザニア|唐揚げ|から揚げ|からあげ|照り焼き|生姜焼き|焼き鮭|塩焼き|煮付け|味噌煮|ホイル焼き|ムニエル|ステーキ|ソテー|カツ|フライ|天ぷら|肉じゃが|麻婆|炒め|回鍋肉|青椒肉絲|酢豚|餃子|焼売|オムレツ|卵焼き|だし巻き|目玉焼きとウインナー|ベーコンエッグ|ハムエッグ|納豆|焼肉|ロールキャベツ|シチュー|筑前煮|ぶり大根|チャンプルー|とり天|南蛮)/;
+const MAIN_RE=/(ハンバーグ|グラタン|ラザニア|唐揚げ|から揚げ|からあげ|照り焼き|生姜焼き|焼き鮭|塩焼き|煮付け|味噌煮|ホイル焼き|ムニエル|ステーキ|ソテー|カツ|フライ|天ぷら|肉じゃが|麻婆|炒め|回鍋肉|青椒肉絲|酢豚|餃子|焼売|オムレツ|卵焼き|だし巻き|目玉焼きとウインナー|ベーコンエッグ|ハムエッグ|納豆|焼肉|ロールキャベツ|シチュー|筑前煮|ぶり大根|チャンプルー|とり天|南蛮|豆腐のねぎ塩ステーキ)/;
 
 function fixRecipeCategory(name,cat){
   const n=String(name||"");
@@ -1290,7 +1315,6 @@ function buildRichSteps(styleCode,name,ingStr){
   return (templates[styleCode]||templates.S).join("\n");
 }
 
-/* レシピ百科 Part1 */
 const CATALOG_PART1=`
 白ごはん|主食|ご飯もの,和食|5|160|none|G|お米 2.5合|最初の水はすぐ捨て30分浸水させると芯なくふっくら甘く炊けます
 わかめご飯|主食|ご飯もの,和食|10|190|none|G|お米 2.5合,乾燥わかめ 大さじ2,塩 小さじ1|わかめの水気をしっかり絞ってから混ぜるとご飯がベチャッとしません
@@ -1385,10 +1409,7 @@ const CATALOG_PART1=`
 豚なすの味噌炒め|主菜|豚肉,炒め物,季節料理,和食|15|440|meat|S|豚バラ肉 200g,なす 4本,ピーマン 2個,味噌 大さじ2,砂糖 大さじ1,みりん 大さじ1|なすは皮に斜めの切れ目を入れ油を少し多めに絡めてから焼くと綺麗な紫になります
 ゴーヤチャンプルー|主菜|豚肉,卵,炒め物,郷土料理,季節料理,和食|15|420|meat|S|豚バラ肉 150g,ゴーヤ 1本,木綿豆腐 1丁,卵 2個,醤油 大さじ1.5,かつお節 1袋|沖縄の定番。ゴーヤはワタをしっかり取って塩砂糖を揉むと苦味がマイルドになります
 `;
-<!-- === 修正版 PART 4/10 ここまで === -->
 
-<!-- === 修正版 PART 5/10 ここから === -->
-/* レシピ百科 Part2 */
 const CATALOG_PART2=`
 鶏むね肉の照り焼き|主菜|鶏肉,和食|15|520|meat|Y|鶏むね肉 500g,片栗粉 大さじ2,醤油 大さじ2,みりん 大さじ2,砂糖 大さじ1|そぎ切り＋片栗粉の効果で安いむね肉でも驚くほどしっとり柔らかくなります
 鶏もも肉の照り焼き|主菜|鶏肉,和食|20|780|meat|Y|鶏もも肉 500g,醤油 大さじ2,みりん 大さじ2,料理酒 大さじ2,砂糖 大さじ1|皮目から触らずこんがり焼いてからたれを絡めるとパリッと照りが出ます
@@ -1418,12 +1439,16 @@ const CATALOG_PART2=`
 よだれ鶏|主菜|鶏肉,蒸し料理,中華|20|520|meat|M|鶏むね肉 450g,長ねぎ 1/2本,醤油 大さじ2.5,酢 大さじ2,砂糖 大さじ1.5,ごま油 大さじ1,ラー油 適量|酒蒸しにした鶏肉に刻みねぎたっぷりの甘辛酢だれをかけます
 鶏むね肉のねぎ塩蒸し|主菜|鶏肉,蒸し料理,和食|15|480|meat|M|鶏むね肉 450g,長ねぎ 1本,料理酒 大さじ2,ごま油 大さじ1.5,鶏ガラスープの素 小さじ2|酒を振って5分蒸し、余熱でさらに5分置くのがパサつかないコツです
 しっとり鶏ハム|主菜|鶏肉,蒸し料理,洋食|25|450|meat|M|鶏むね肉 450g,砂糖 小さじ2,塩 小さじ1.5,塩・こしょう 少々|砂糖と塩を揉み込んでラップできつく巻き、沸騰湯に7分入れて放置します
-月見つくね|主菜|鶏肉,卵,季節料理,和食|20|620|meat|Y|鶏ひき肉 350g,長ねぎ 1/2本,卵 4個,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 大さじ1|お月見にもおすすめ。卵黄を絡めながら食べると絶品です
+月見つくね|主菜|鶏肉,卵,季節料理,和食|20|620|meat|Y|鶏ひき肉 350g,長ねぎ 1/2本,卵 4個,醤油 大さじ2.5,みりん 大さじ2.5,砂糖 小さじ1|お月見にもおすすめ。卵黄を絡めながら食べると絶品です
 鶏とカシューナッツの炒め|主菜|鶏肉,炒め物,中華|15|680|meat|S|鶏もも肉 300g,ピーマン 3個,玉ねぎ 1/2個,ナッツ 50g,醤油 大さじ2,オイスターソース 大さじ1|鶏肉に下味と片栗粉を揉み込んで炒めるとたれがツヤよく絡みます
 カオマンガイ風蒸し鶏ご飯|主菜|鶏肉,ご飯もの,蒸し料理,中華|25|720|meat|G|お米 2.5合,鶏もも肉 350g,長ねぎ 1/2本,生姜 1かけ,鶏ガラスープの素 小さじ2,醤油 大さじ2|研いだお米の上に鶏肉と生姜を乗せて一緒に炊くだけで専門店の味になります
 博多水炊き|主菜|鶏肉,鍋,郷土料理,和食|30|860|meat|P|鶏もも肉 400g,キャベツ 1/3個,豆腐 1丁,長ねぎ 1本,だしの素 小さじ2,ポン酢 適量|福岡の定番鍋。鶏肉をしっかり煮出したスープが決め手です
 きりたんぽ鍋|主菜|鶏肉,鍋,ご飯もの,郷土料理,季節料理,和食|30|880|meat|P|鶏もも肉 300g,ごぼう 1本,長ねぎ 2本,舞茸 1パック,お米 2合,醤油 大さじ3,だしの素 小さじ2|秋田名物。潰したご飯（市販きりたんぽ可）を最後にサッと煮ます
 
+朝焼き鮭（半切れ）|主菜|魚介,和食|10|580|fish|Y|鮭切り身 2切れ|朝用に半切れずつ焼くことで手軽で経済的な和朝食の定番になります
+豆腐のねぎ塩ステーキ|主菜|和食|10|240|soy|Y|木綿豆腐 2丁,長ねぎ 1/2本,ごま油 大さじ1,塩・こしょう 少々|水切りした豆腐をこんがり焼き、ごま油とねぎ塩だれを絡めます
+ハムエッグ|主菜|卵,豚肉,洋食|8|320|egg|Y|卵 4個,ハム 4枚,サラダ油 小さじ1|フライパンでハムを軽く焼いてから上に卵を割り落とし蒸し焼きにします
+納豆オムレツ|主菜|卵,和食|10|240|egg|Y|卵 4個,納豆 2パック,長ねぎ 1/3本,醤油 小さじ1|付属のたれを混ぜた納豆を半熟卵でふんわり包む栄養満点おかずです
 だし巻き卵|主菜|卵,和食|10|200|egg|Y|卵 4個,だしの素 小さじ1,醤油 小さじ1,砂糖 小さじ1|卵焼き器を中火でよく温め、半熟のうちに手前へ巻きながら3回に分けて焼きます
 厚焼き玉子（甘め）|主菜|卵,和食|10|200|egg|Y|卵 4個,砂糖 大さじ2,塩 小さじ1/3,サラダ油 大さじ1|お弁当にも人気。砂糖が入るので2回目以降は弱火〜中火で丁寧に焼きます
 茶碗蒸し|副菜|卵,蒸し料理,鶏肉,魚介,郷土料理,和食|20|420|egg|M|卵 3個,鶏もも肉 100g,ちくわ 2本,しいたけ 2個,だしの素 小さじ2,醤油 小さじ2|卵1個に対しだし汁150mlが黄金比。弱火で蓋をずらして蒸すとスが入りません
@@ -1507,7 +1532,6 @@ const CATALOG_PART2=`
 鶏肉とキャベツの和風パスタ|主食|スパゲティ,鶏肉,季節料理,和食|18|580|meat|R|パスタ 360g,鶏もも肉 200g,キャベツ 4枚,醤油 大さじ2.5,にんにく 1かけ|パスタが茹で上がる1分前にキャベツも同じ鍋で一緒に茹でると時短＆シャキシャキです
 `;
 
-/* レシピ百科 Part3 */
 const CATALOG_PART3=`
 わかめと豆腐の味噌汁|汁物|汁・スープ,和食|10|150|soy|J|豆腐 1/2丁,乾燥わかめ 大さじ1,だしの素 小さじ2,味噌 大さじ4|豆腐を煮すぎないことと、味噌を入れたあとに沸騰させないのが秘訣です
 もやしとねぎの味噌汁|汁物|汁・スープ,和食|10|110|none|J|もやし 1/2袋,長ねぎ 1/3本,だしの素 小さじ2,味噌 大さじ3|もやしはシャキッと感を残すため2分ほど煮て味噌を溶きます
@@ -1569,10 +1593,7 @@ const CATALOG_PART3=`
 ウインナーとコーンのソテー|副菜|豚肉,弁当,洋食|10|260|meat|S|ウインナー 6本,コーン缶 1/2缶,バター 10g|コーンの水気を切って炒めるとバターの風味が際立ち彩りも綺麗です
 野沢菜の油炒め|小鉢|炒め物,郷土料理,和食|10|180|none|S|野沢菜漬け 150g,ごま油 大さじ1,ごま 大さじ1,醤油 小さじ1|長野名物。古漬けの野沢菜を刻んでごま油で炒めるとご飯のお供に最高です
 `;
-<!-- === 修正版 PART 5/10 ここまで === -->
 
-<!-- === 修正版 PART 6/10 ここから === -->
-/* デザート100種類 */
 const CATALOG_DESSERT=`
 カスタードプリン|デザート|プリン・ゼリー,卵,洋食|25|260|egg|C|卵 3個,牛乳 350ml,砂糖 大さじ5|カラメルを先に作り、卵液をこしてから弱火で蒸し焼きにするとスが入らず滑らかです
 生クリームなめらかプリン|デザート|プリン・ゼリー,卵,洋食|25|380|egg|C|卵黄 3個,牛乳 250ml,生クリーム 100ml,砂糖 大さじ4|全卵ではなく卵黄と生クリームを使うと専門店のようなとろける口当たりになります
@@ -1679,7 +1700,6 @@ HMで簡単スコーン|デザート|ケーキ・焼き菓子,洋食|25|240|none
 チーズ蒸しパン|デザート|ケーキ・焼き菓子,蒸し料理,卵,洋食|20|280|egg|C|ホットケーキミックス 150g,スライスチーズ 3枚,牛乳 120ml,卵 1個,砂糖 大さじ2|牛乳で溶かしたチーズを混ぜて12分蒸すとふわしゅわ食感の蒸しパンになります
 `;
 
-/* 食材名寄せ・全国スーパー相場・詳細栄養計算 */
 const extractIngredients=t=>String(t||"").split(/\n/).map(l=>l.trim()).filter(Boolean);
 const normalizeFoodName=v=>String(v||"").trim().replace(/\s+/g,"").toLowerCase();
 
@@ -1709,7 +1729,7 @@ const FOOD_RULES=[
   [/くるみ/,"くるみ"],[/ナッツ/,"ナッツ"],[/きなこ/,"きなこ"],[/練乳/,"練乳"],[/バニラアイス/,"バニラアイス"],[/ビスケット/,"ビスケット"],[/カステラ/,"カステラ"],[/粉寒天/,"粉寒天"],[/ゼラチン/,"ゼラチン"],[/蒸し黒豆/,"蒸し黒豆"]
 ];
 const PANTRY_SEASONING_RE=/^(醤油|みりん|料理酒|砂糖|塩|塩・こしょう|味噌|酢|ごま油|オリーブオイル|サラダ油|だしの素|鶏ガラスープの素|コンソメ|ポン酢|めんつゆ|ケチャップ|マヨネーズ|オイスターソース|ソース|焼肉のたれ|片栗粉|小麦粉|パン粉|ごま|わさび|からし|豆板醤|ラー油|カレー粉|青のり|はちみつ|きなこ|抹茶|ココア|シナモン|バニラエッセンス|乾燥わかめ|乾燥ひじき|かつお節|塩昆布)$/;
-const SEASONING_RE=/(醤油|みりん|料理酒|酒|砂糖|塩|こしょう|味噌|酢|油|オイル|だし|スープ|コンソメ|ブイヨン|ソース|たれ|つゆ|ドレッシング|ケチャップ|マヨネーズ|ポン酢|めんつゆ|片栗粉|小麦粉|米粉|天ぷら粉|パン粉|ごま|生姜|にんにく|わさび|からし|マスタード|七味|一味|唐辛子|豆板醤|コチュジャン|甜麺醤|カレー|ルウ|はちみつ|ジャム|バター|チーズ|海苔|わかめ|ひじき|昆布|かつお節|青のり|切り干し大根|高野豆腐|乾燥|缶|スパイス|ハーブ|ローリエ|パセリ|バジル|ゼラチン|寒天|きなこ|抹茶|ココア|あん|チョコ)/;
+const SEASONING_RE=/(醤油|みりん|料理酒|酒|砂糖|塩|こしょう|味噌|酢|油|オイル|だし|スープ|コンソメ|ブイヨン|ソース|たれ|つゆ|ドレッシング|ケチャップ|マヨネーズ|ポン酢|めんつゆ|片栗粉|小麦粉|米粉|天ぷら粉|パン粉|ごま|生姜|にんにく|わさび|からし|マスタード|七味|一味|唐辛子|豆板醤|コチュジャン|甜麺醤|カレー|ルウ|はちみつ|ジャム|バター|チーズ|海苔|わかめ|ひじき|昆布|かつお節|青のり|切り干し大根|高野豆腐|乾燥|缶|スパイス|ハーブ|ローリエ|パセリ|バジル|ゼラチン|寒天|きなこ|抹茶|ココア|あん|チョコ|バニラエッセンス|練乳)/;
 const BOTTLE_RE=/(醤油|みりん|料理酒|酢|油|オイル|ポン酢|めんつゆ|つゆ|ソース|たれ|ドレッシング)/;
 const MEAT_ITEMS=new Set(["鶏もも肉","鶏むね肉","鶏ささみ","鶏手羽先","鶏手羽元","鶏ひき肉","鶏肉","豚こま肉","豚バラ肉","豚ロース肉","豚しゃぶしゃぶ用","豚ひき肉","豚肉","合いびき肉","牛肉"]);
 const VEG_ITEMS=new Set(["玉ねぎ","にんじん","大根","キャベツ","白菜","レタス","もやし","長ねぎ","なす","ピーマン","パプリカ","ズッキーニ","冬瓜","きゅうり","トマト","ミニトマト","トマト缶","かぼちゃ","ごぼう","れんこん","ほうれん草","小松菜","水菜","ブロッコリー","アスパラガス","しめじ","えのき","舞茸","しいたけ","きくらげ","大葉","たけのこ水煮","菜の花","オクラ","ゴーヤ","ニラ"]);
@@ -1740,7 +1760,8 @@ function scaleIngredientsText(ingText,fromPeople,toPeople){
     if(!m)return line;
     const rawNum=m[2].includes("/")?Number(m[2].split("/")[0])/Number(m[2].split("/")[1]):Number(m[2]);
     if(!Number.isFinite(rawNum)||rawNum<=0)return line;
-    return`${m[1]}${fmtNum(rawNum*sc)}${m[3]||""}${m[4]||""}`;
+    const scaledVal=Math.max(0.1,rawNum*sc);
+    return`${m[1]}${fmtNum(scaledVal)}${m[3]||""}${m[4]||""}`;
   }).join("\n");
 }
 
@@ -1803,13 +1824,13 @@ function calcRealisticCostFor4(ingredientsText,fallbackBudget){
       else total+=Math.round(item.amount*15);
       return;
     }
+    if(SEASONING_RE.test(item.name)&&!MARKET_PRICES[item.name]){total+=15;return;}
     const p=getLearnedPrice(item.name,item.amount,item.unit);
     total+=p.price;
   });
   return Math.max(60,Math.round(total/10)*10);
 }
 
-/* 基本栄養DB（13項目算出用） */
 const NUTRITION_DB={
   "お米":[342,6.1,0.9,77.1,0,{合:150,膳:65,杯:65,袋:5000}],"もち米":[342,6.0,1.0,77.0,0,{合:150}],
   "食パン":[248,8.9,4.1,44.4,1.25,{枚:60,斤:360}],"ロールパン":[306,9.5,8.6,47.3,1.15,{個:30}],"クロワッサン":[430,8.0,25.8,43.0,1.0,{個:40}],
@@ -1875,9 +1896,7 @@ const NUTRITION_DB={
   "焼き海苔":[188,41.4,3.7,44.3,1.3,{枚:3}],"生姜":[28,0.9,0.3,6.6,0,{かけ:15,大さじ:15,小さじ:5}],"にんにく":[136,6.4,0.8,27.5,0,{かけ:8,大さじ:15,小さじ:5}],
   "塩昆布":[145,14.0,0.5,24.0,18.0,{袋:30}]
 };
-<!-- === 修正版 PART 6/10 ここまで === -->
 
-<!-- === 修正版 PART 7/10 ここから === -->
 const MICRO_NUTRITION_DB={
   "お米":[0.5,5,0.8,0,0.08,0,88],"もち米":[0.6,6,0.7,0,0.09,0,90],"食パン":[4.2,29,0.6,0,0.07,0,95],
   "ロールパン":[2.4,39,0.8,14,0.08,0,100],"クロワッサン":[1.9,28,0.7,100,0.06,0,85],"うどん":[0.8,9,0.2,0,0.02,0,9],
@@ -1983,7 +2002,7 @@ function calcDishNutritionFull(ingredientsText,people=4,recipeName="",category="
     kcal+=75*ppl;f+=8.3*ppl;
     breakdown.push({name:"吸油(揚げ油目安)",grams:8,kcal:75,protein:0,fat:8.3,carbs:0,salt:0,fiber:0,calcium:0,iron:0,vitA:0,vitB1:0,vitC:0,potassium:0,veg:0});
   }
-  let res={kcal:Math.round(kcal/ppl),protein:Number((p/ppl).toFixed(1)),fat:Number((f/ppl).toFixed(1)),carbs:Number((c/ppl).toFixed(1)),salt:Number((salt/ppl).toFixed(1)),veg:Math.round(veg/ppl),fiber:Number((fiber/ppl).toFixed(1)),calcium:Math.round(ca/ppl),iron:Number((fe/ppl).toFixed(1)),vitA:Math.round(va/ppl),vitB1:Number((vb1/ppl).toFixed(2)),vitC:Math.round(vc/ppl),potassium:Math.round(k/ppl)};
+  let res={kcal:Math.round(kcal/ppl),protein:Number((p/ppl).toFixed(1)),fat:Number((f/ppl).toFixed(1)),carbs:Number((c/ppl).toFixed(1)),salt:Number((salt/ppl).toFixed(1)),veg:Math.round(veg/ppl),fiber:Number((fiber/ppl).toFixed(1)),calcium:Math.round(ca/ppl),iron:Number((fe/ppl).toFixed(1)),vitA:Math.round(iva/ppl),vitB1:Number((ivb1/ppl).toFixed(2)),vitC:Math.round(vc/ppl),potassium:Math.round(k/ppl)};
   if(res.kcal<=0){
     const fb={主食:[300,6,2,62,0.5,0,1.5,15,0.6,0,0.08,0,90],主菜:[320,20,18,12,1.8,30,1.2,40,1.5,60,0.22,8,320],副菜:[95,3.5,3.5,11,0.9,70,2.2,45,0.8,90,0.07,22,220],汁物:[65,3.5,2,6,1.6,45,1.4,45,0.7,40,0.05,8,170],小鉢:[55,3,2,6,0.8,50,1.6,40,0.7,50,0.04,12,150],デザート:[220,4,9,30,0.2,0,0.6,55,0.4,50,0.04,4,110]}[category]||[180,8,7,20,1.0,20,1.2,30,0.8,30,0.08,5,160];
     res={kcal:fb[0],protein:fb[1],fat:fb[2],carbs:fb[3],salt:fb[4],veg:fb[5],fiber:fb[6],calcium:fb[7],iron:fb[8],vitA:fb[9],vitB1:fb[10],vitC:fb[11],potassium:fb[12]};
@@ -1995,10 +2014,21 @@ function calcNutritionFromIngredients(ingredientsText,people=4,recipeName="",cat
   return calcDishNutritionFull(ingredientsText,people,recipeName,category).nut;
 }
 
+function getRecipeBasePeople(r){
+  if(!r)return 4;
+  if(Number(r.basePeople)>0)return Number(r.basePeople);
+  if(String(r.id||"").startsWith("preset-"))return 4;
+  return Math.max(1,Number(r.people||4));
+}
+
 function getRecipeNutrition(r){
   if(!r)return{kcal:0,protein:0,fat:0,carbs:0,salt:0,veg:0,fiber:0,calcium:0,iron:0,vitA:0,vitB1:0,vitC:0,potassium:0};
-  const auto=calcNutritionFromIngredients(r.ingredients||"",r.people||4,r.name||"",r.category||"");
   const n=r.nutrition;
+  if(n&&n.fiber!=null&&(Number(n.kcal)>0||Number(n.protein)>0||Number(n.fat)>0||Number(n.carbs)>0)){
+    return n;
+  }
+  const basePpl=getRecipeBasePeople(r);
+  const auto=calcNutritionFromIngredients(r.ingredients||"",basePpl,r.name||"",r.category||"");
   if(n&&(Number(n.kcal)>0||Number(n.protein)>0||Number(n.fat)>0||Number(n.carbs)>0)){
     return{
       kcal:Number(n.kcal)>0?Math.round(Number(n.kcal)):auto.kcal,
@@ -2083,7 +2113,7 @@ const PRESET_RECIPES=[...CATALOG_PART1.trim().split("\n"),...CATALOG_PART2.trim(
       if(/(白ごはん|わかめご飯|雑穀ご飯|梅しそご飯|ゆかり|おにぎり|お赤飯)/.test(name))slots.push("bento");
     }else if(fixedCat==="汁物")slots.push("breakfast","lunch","dinner");
     else if(fixedCat==="主菜"){
-      if(/(納豆|だし巻き|厚焼き玉子|目玉焼き|スクランブル|焼き鮭|さばの塩焼き|豆腐ステーキ|ハム|鶏むね肉のねぎ塩蒸し)/.test(name))slots.push("breakfast");
+      if(/(納豆|だし巻き|厚焼き玉子|目玉焼き|スクランブル|焼き鮭|さばの塩焼き|豆腐ステーキ|ハム|鶏むね肉のねぎ塩蒸し)/.test(name)||(!BREAKFAST_HEAVY_RE.test(name)&&Number(time||20)<=25))slots.push("breakfast");
       slots.push("lunch","dinner");
       if(!BENTO_EXCLUDE_RE.test(name))slots.push("bento");
     }else{
@@ -2093,7 +2123,7 @@ const PRESET_RECIPES=[...CATALOG_PART1.trim().split("\n"),...CATALOG_PART2.trim(
     const ings=(ingStr||"").split(",").map(s=>s.trim()).join("\n");
     return{
       id:"preset-"+name,name,category:fixedCat,tags,themes:themes.length?themes:["和食"],
-      protein:protein||"none",people:4,time:Number(time)||15,budget:Number(budget)||200,mealSlot:slots,
+      protein:protein||"none",people:4,basePeople:4,time:Number(time)||15,budget:Number(budget)||200,mealSlot:slots,
       ingredients:ings,steps:buildSuperDetailedSteps(styleCode||"S",name,ingStr||"",buildRichSteps(styleCode||"S",name,ingStr||"")),
       memo:memo||"",rating:4,nutrition:calcNutritionFromIngredients(ings,4,name,fixedCat)
     };
@@ -2125,7 +2155,7 @@ function addCatalogToMyRecipes(name,asWant=false){
   const p=PRESET_RECIPES.find(x=>x.name===name);
   if(!p)return alert("レシピデータが見つかりませんでした。");
   const realCost=calcRealisticCostFor4(p.ingredients,p.budget);
-  recipes.unshift({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:realCost,nutrition:p.nutrition||getRecipeNutrition(p),wantToCook:!!asWant,rating:4,memo:p.memo,videoUrl:"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});
+  recipes.unshift({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,basePeople:p.basePeople||4,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:realCost,nutrition:p.nutrition||getRecipeNutrition(p),wantToCook:!!asWant,rating:4,memo:p.memo,videoUrl:"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});
   persistAll();renderRecipes(document.getElementById("recipeSearch")?.value||"");renderVariations();renderRecipeRanking();
   alert(`「${p.name}」をマイレシピに追加しました！`);
 }
@@ -2155,7 +2185,7 @@ function renderCatalog(){
     const nut=getRecipeNutrition(r);
     const scaledIng=scaleIngredientsText(r.ingredients,4,scalePeople);
     const stepLines=r.steps.split("\n").map(s=>`<li>${escapeHTML(s)}</li>`).join("");
-    const regId="cat_"+uid();if(typeof _nutDishReg!=="undefined")_nutDishReg.set(regId,{cat:r.category,r:{...r,people:scalePeople,ingredients:scaledIng},mealPeers:null});
+    const regId="cat_"+uid();if(typeof _nutDishReg!=="undefined")_nutDishReg.set(regId,{cat:r.category,r:{...r,people:scalePeople,basePeople:scalePeople,ingredients:scaledIng,nutrition:nut},mealPeers:null});
     const alg=(typeof detectTextAllergens==="function")?detectTextAllergens(r.name+" "+r.ingredients):{hits:[]};
     const algTag=alg.hits.length?` <span class="tag danger" style="font-size:10px;padding:1px 6px">🚨 ${alg.hits.map(h=>h.label).join(",")}</span>`:"";
     return`<details class="idx-item"><summary><span>${idx+1}. ${escapeHTML(r.name)}${algTag}</span><span class="small">${escapeHTML(r.category)}・約${r.time}分・${nut.kcal}kcal・${scalePeople}人約${formatYen(realCost)}</span></summary><div class="idx-detail"><div class="row" style="margin-bottom:4px">${r.tags.map(tg=>`<span class="tag">${escapeHTML(tg)}</span>`).join("")}<button type="button" class="mini-btn" onclick="openDishNutritionModal('${regId}')">📊 グラフ・詳細表</button></div>${renderNutritionBadgeHTML(nut,true,"1人分の栄養価")}<div><strong>材料（${scalePeople}人分）：</strong><br>${escapeHTML(scaledIng).replace(/\n/g,"、")}</div><div style="margin-top:5px"><strong>詳しい作り方：</strong><ol class="dish-steps">${stepLines}</ol></div>${r.memo?`<div class="dish-tip">💡 ${escapeHTML(r.memo)}</div>`:""}<div class="actions" style="margin-top:8px"><button type="button" class="mini-btn primary" data-cat-name="${escapeHTML(r.name)}" onclick="addCatalogToMyRecipes(this.dataset.catName,false)">📖 マイレシピ保存</button><button type="button" class="mini-btn" data-cat-name="${escapeHTML(r.name)}" onclick="addCatalogToMyRecipes(this.dataset.catName,true)">📌 作りたい！に追加</button><button type="button" class="mini-btn" data-cat-name="${escapeHTML(r.name)}" onclick="useCatalogForMeal(this.dataset.catName)">🍽 献立に使う</button></div></div></details>`;
@@ -2173,6 +2203,7 @@ function sanitizeData(){
     mealDiaries=Array.isArray(mealDiaries)?mealDiaries.filter(d=>d&&typeof d==="object"):[];
     recipes.forEach(r=>{
       const f=fixRecipeCategory(r.name,r.category);if(f!==r.category){r.category=f;changed=true;}
+      if(!r.basePeople){r.basePeople=Number(r.people||4);changed=true;}
       const p=presetMap.get(r.name);
       if(p){
         if(!r.steps&&p.steps){r.steps=p.steps;changed=true;}
@@ -2183,12 +2214,27 @@ function sanitizeData(){
     });
     mealPlans.forEach(day=>["breakfast","lunch","dinner"].forEach(t=>{
       const m=day.menu?.[t];if(!m||typeof m!=="object")return;const st=m["主食"];
-      if(st&&(fixRecipeCategory(st.name,"主食")!=="主食"||(t==="dinner"&&day.theme==="和食"&&PAN_ONIGIRI_RE.test(st.name))||(t==="breakfast"&&HEAVY_MORNING_RE.test(st.name)))){
+      const hasWesternSoup=WESTERN_SOUP_STEW_RE.test([m["主菜"]?.name||"",m["汁物"]?.name||""].join(" "));
+      if(st&&(fixRecipeCategory(st.name,"主食")!=="主食"||(t==="dinner"&&((PAN_BREAD_RE.test(st.name)&&!(day.theme==="洋食"&&hasWesternSoup))||(day.theme==="和食"&&PAN_ONIGIRI_RE.test(st.name))))||(t==="breakfast"&&HEAVY_MORNING_RE.test(st.name)))){
         if(fixRecipeCategory(st.name,"主食")==="主菜"&&!m["主菜"])m["主菜"]={...st,category:"主菜"};
-        m["主食"]={...PRESET_RECIPES[0],people:day.people||4,budget:Math.round(PRESET_RECIPES[0].budget*(day.people||4)/4)};changed=true;
+        m["主食"]={...PRESET_RECIPES[0],people:day.people||4,basePeople:4,budget:Math.round(PRESET_RECIPES[0].budget*(day.people||4)/4)};changed=true;
       }
-      const sp=m["汁物"];if(sp&&DRINK_RE.test(String(sp.name||""))){const alt=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁")||PRESET_RECIPES[0];m["汁物"]={...alt,people:day.people||4,budget:Math.round(alt.budget*(day.people||4)/4)};changed=true;}
-      MEAL_CATEGORIES.forEach(c=>{const d=m[c];if(!d)return;const p=presetMap.get(m[c]?.name);if(p){if(!m[c].steps&&p.steps){m[c].steps=p.steps;changed=true;}if(!m[c].memo&&p.memo){m[c].memo=p.memo;changed=true;}if((!m[c].nutrition||m[c].nutrition.fiber==null)&&p.nutrition){m[c].nutrition=p.nutrition;changed=true;}}});
+      const sp=m["汁物"];if(sp&&DRINK_RE.test(String(sp.name||""))){const alt=PRESET_RECIPES.find(x=>x.name==="わかめと豆腐の味噌汁")||PRESET_RECIPES[0];m["汁物"]={...alt,people:day.people||4,basePeople:4,budget:Math.round(alt.budget*(day.people||4)/4)};changed=true;}
+      MEAL_CATEGORIES.forEach(c=>{
+        const d=m[c];if(!d)return;
+        const p=presetMap.get(d.name);
+        if(p){
+          if(!d.steps&&p.steps){d.steps=p.steps;changed=true;}
+          if(!d.memo&&p.memo){d.memo=p.memo;changed=true;}
+          if(!d.basePeople){d.basePeople=4;changed=true;}
+          if(p.nutrition){d.nutrition={...p.nutrition};changed=true;}
+        }else if(!d.basePeople){
+          const ur=recipes.find(x=>x.name===d.name);
+          d.basePeople=ur?Number(ur.basePeople||ur.people||4):4;
+          d.nutrition=calcNutritionFromIngredients(d.ingredients||"",d.basePeople,d.name||"",d.category||c);
+          changed=true;
+        }
+      });
     }));
     if(changed)persistAll();
   }catch(_){}
@@ -2211,10 +2257,7 @@ function showTab(name){
   if(name==="settings"){loadFamilyProfileSettings();renderMenuOrderSettings();}
   window.scrollTo({top:0,behavior:"smooth"});
 }
-<!-- === 修正版 PART 7/10 ここまで === -->
 
-<!-- === 修正版 PART 8/10 ここから === -->
-/* マルチキッチンタイマー（バックグラウンド・スリープでも時刻ベースで正確計測） */
 let activeTimers=[],sharedAudioCtx=null;
 function unlockTimerAudio(){
   try{
@@ -2250,9 +2293,10 @@ function syncTimers(){
 function quickStartTimer(min,label){
   unlockTimerAudio();
   const remSec=Math.max(1,Math.round(min*60));
-  const name=(document.getElementById("timerName")?.value.trim())||label||`${min}分タイマー`;
+  const name=label||(document.getElementById("timerName")?.value.trim())||`${min}分タイマー`;
   activeTimers.push({id:uid(),name,remSec,endAt:Date.now()+remSec*1000,paused:false,beeped:false});
   renderTimers();
+  if(currentTab!=="recipe")alert(`⏲「${name}」（${min}分）のタイマーを開始しました！（レシピタブで確認できます）`);
 }
 document.getElementById("addTimerBtn")?.addEventListener("click",()=>{
   unlockTimerAudio();
@@ -2282,7 +2326,6 @@ function renderTimers(){
 setInterval(()=>{if(syncTimers())renderTimers();},500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&syncTimers())renderTimers();});
 
-/* 料理写真からレシピ検索 */
 let dishPhotoDataUrl="";
 document.getElementById("dishPhotoInput")?.addEventListener("change",e=>{
   const f=e.target.files?.[0];if(!f)return;
@@ -2394,7 +2437,6 @@ document.getElementById("googleLensDishBtn")?.addEventListener("click",async()=>
   if(st)st.innerHTML=copied?"📋 <strong>写真をクリップボードにコピーしました！</strong> Google画像検索の「📷」を押して貼り付けてください。":"🌐 Google画像検索を開きました！検索バー右の「📷」から写真を選択してください。";
 });
 
-/* ネット・SNS動画取り込み */
 const VIDEO_HOST_RE=/(youtube\.com|youtu\.be|instagram\.com\/(?:reel|tv|p)|tiktok\.com|vt\.tiktok\.com|x\.com|twitter\.com)/i;
 function getYouTubeId(url){const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:"";}
 function getSnsPlatformLabel(url){const u=String(url||"").toLowerCase();if(u.includes("youtube.com")||u.includes("youtu.be"))return"▶ YouTube動画";if(u.includes("instagram.com"))return"📷 Instagram動画/投稿";if(u.includes("tiktok.com"))return"🎵 TikTok動画";if(u.includes("x.com")||u.includes("twitter.com"))return"𝕏 X動画/投稿";return"🎬 動画リンク";}
@@ -2448,7 +2490,7 @@ function parseSnsRecipeText(rawText,urlInput=""){
   const ingredients=ingLines.join("\n"),steps=stepLines.map((s,i)=>`${i+1}. ${s}`).join("\n");
   const catGuess=fixRecipeCategory(name,SOUP_RE.test(name)?"汁物":STAPLE_RE.test(name)?"主食":MEAT_FISH_RE.test(name)?"主菜":/(ケーキ|プリン|クッキー|ゼリー|スイーツ|パンケーキ|パフェ|団子|アイス)/.test(name)?"デザート":"副菜");
   const budget=Math.round(calcRealisticCostFor4(ingredients,320)*people/4),nutrition=calcNutritionFromIngredients(ingredients,people,name,catGuess);
-  return{name,category:catGuess,people,ingredients,steps,time,budget,nutrition,videoUrl,sourceUrl,memo:memoLines.join("\n")};
+  return{name,category:catGuess,people,basePeople:people,ingredients,steps,time,budget,nutrition,videoUrl,sourceUrl,memo:memoLines.join("\n")};
 }
 function applyParsedToForm(parsed){
   document.getElementById("recipeEditId").value="";
@@ -2474,7 +2516,7 @@ document.getElementById("quickSaveSnsBtn")?.addEventListener("click",()=>{
   const raw=document.getElementById("snsRecipePaste")?.value.trim(),url=document.getElementById("snsRecipeUrl")?.value.trim()||"";
   if(!raw&&!url)return alert("③の欄にSNS本文、または②の欄に動画リンクを貼り付けてください。");
   const parsed=parseSnsRecipeText(raw,url);
-  const recipe={id:uid(),name:parsed.name,category:parsed.category,people:parsed.people,ingredients:parsed.ingredients,steps:parsed.steps,time:parsed.time,budget:parsed.budget,nutrition:parsed.nutrition,wantToCook:true,rating:5,memo:parsed.memo,videoUrl:parsed.videoUrl,sourceUrl:parsed.sourceUrl,photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null};
+  const recipe={id:uid(),name:parsed.name,category:parsed.category,people:parsed.people,basePeople:parsed.people,ingredients:parsed.ingredients,steps:parsed.steps,time:parsed.time,budget:parsed.budget,nutrition:parsed.nutrition,wantToCook:true,rating:5,memo:parsed.memo,videoUrl:parsed.videoUrl,sourceUrl:parsed.sourceUrl,photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null};
   recipes.unshift(recipe);persistAll();document.getElementById("snsRecipePaste").value="";document.getElementById("snsRecipeUrl").value="";
   const st=document.getElementById("snsParseStatus");if(st)st.innerHTML=`📌 <strong>「${escapeHTML(recipe.name)}」</strong>をマイレシピに直接保存しました！`;renderAll();
 });
@@ -2484,7 +2526,7 @@ document.getElementById("saveVideoLinkOnlyBtn")?.addEventListener("click",()=>{
   const parsed=parseSnsRecipeText(raw,url),customTitle=prompt("この動画レシピの料理名を入力してください：",parsed.name);
   if(customTitle===null)return;
   const finalName=customTitle.trim()||parsed.name,finalCat=fixRecipeCategory(finalName,parsed.category);
-  const recipe={id:uid(),name:finalName,category:finalCat,people:parsed.people,ingredients:parsed.ingredients,steps:parsed.steps,time:parsed.time,budget:parsed.budget,nutrition:parsed.nutrition,wantToCook:true,rating:5,memo:parsed.memo||"SNS動画から保存",videoUrl:parsed.videoUrl||url,sourceUrl:parsed.sourceUrl,photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null};
+  const recipe={id:uid(),name:finalName,category:finalCat,people:parsed.people,basePeople:parsed.people,ingredients:parsed.ingredients,steps:parsed.steps,time:parsed.time,budget:parsed.budget,nutrition:parsed.nutrition,wantToCook:true,rating:5,memo:parsed.memo||"SNS動画から保存",videoUrl:parsed.videoUrl||url,sourceUrl:parsed.sourceUrl,photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null};
   recipes.unshift(recipe);persistAll();document.getElementById("snsRecipeUrl").value="";document.getElementById("snsRecipePaste").value="";
   const st=document.getElementById("snsParseStatus");if(st)st.innerHTML=`🎬 <strong>「${escapeHTML(recipe.name)}」</strong>を動画リンク付きで保存しました！`;renderAll();
 });
@@ -2503,7 +2545,6 @@ document.getElementById("fetchUrlRecipe")?.addEventListener("click",async()=>{
   if(st)st.innerHTML=`🌐 新しいタブでURLを開きました！動画リンクだけ保存する場合は「🎬 動画・投稿URLだけで登録」、文章もある場合はコピーして③欄へ貼り付けてください。`;
 });
 
-/* マイレシピ・圧縮写真保存・単位換算対応の在庫自動減算 */
 function clearRecipeForm(){
   ["recipeEditId","recipeName","recipeIngredients","recipeSteps","recipeMemo","recipeVideoUrl","recipeSourceUrl","recipePhoto","recipeKcal","recipeProtein","recipeFat","recipeCarbs","recipeSalt"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   if(document.getElementById("recipeCategory"))document.getElementById("recipeCategory").value="主菜";
@@ -2537,18 +2578,18 @@ document.getElementById("saveRecipe")?.addEventListener("click",async()=>{
     salt:sv!==""&&Number(sv)>=0?Number(Number(sv).toFixed(1)):autoNut.salt,
     veg:autoNut.veg,fiber:autoNut.fiber,calcium:autoNut.calcium,iron:autoNut.iron,vitA:autoNut.vitA,vitB1:autoNut.vitB1,vitC:autoNut.vitC,potassium:autoNut.potassium
   };
-  const recipe={id:editId||uid(),name,category:cat,people:ppl,ingredients:ings,steps:document.getElementById("recipeSteps").value.trim(),time:numOr(document.getElementById("recipeTime").value,0),budget:numOr(document.getElementById("recipeBudget").value,0),nutrition,wantToCook:document.getElementById("recipeWantToCook")?.checked||false,rating:Number(document.getElementById("recipeRating").value)||5,memo:document.getElementById("recipeMemo").value.trim(),videoUrl:document.getElementById("recipeVideoUrl")?.value.trim()||"",sourceUrl:document.getElementById("recipeSourceUrl").value.trim()||ex?.sourceUrl||"",photo,createdAt:ex?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:ex?.cookedCount||0,lastCooked:ex?.lastCooked||null};
+  const recipe={id:editId||uid(),name,category:cat,people:ppl,basePeople:ppl,ingredients:ings,steps:document.getElementById("recipeSteps").value.trim(),time:numOr(document.getElementById("recipeTime").value,0),budget:numOr(document.getElementById("recipeBudget").value,0),nutrition,wantToCook:document.getElementById("recipeWantToCook")?.checked||false,rating:Number(document.getElementById("recipeRating").value)||5,memo:document.getElementById("recipeMemo").value.trim(),videoUrl:document.getElementById("recipeVideoUrl")?.value.trim()||"",sourceUrl:document.getElementById("recipeSourceUrl").value.trim()||ex?.sourceUrl||"",photo,createdAt:ex?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:ex?.cookedCount||0,lastCooked:null};
   recipes=ex?recipes.map(r=>r.id===editId?recipe:r):[recipe,...recipes];persistAll();clearRecipeForm();renderAll();alert(ex?"レシピを更新しました。":"レシピを登録しました。");
 });
 document.getElementById("cancelRecipeEdit")?.addEventListener("click",clearRecipeForm);
 document.getElementById("loadPresetRecipes")?.addEventListener("click",()=>{
-  let added=0;PRESET_RECIPES.slice(0,40).forEach(p=>{if(!recipes.some(r=>r.name===p.name&&r.category===p.category)){recipes.push({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:calcRealisticCostFor4(p.ingredients,p.budget),nutrition:p.nutrition||getRecipeNutrition(p),wantToCook:false,rating:4,memo:p.memo||"",videoUrl:"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});added++;}});
+  let added=0;PRESET_RECIPES.slice(0,40).forEach(p=>{if(!recipes.some(r=>r.name===p.name&&r.category===p.category)){recipes.push({id:uid(),name:p.name,category:p.category,themes:p.themes,people:p.people,basePeople:p.basePeople||4,ingredients:p.ingredients,steps:p.steps,time:p.time,budget:calcRealisticCostFor4(p.ingredients,p.budget),nutrition:p.nutrition||getRecipeNutrition(p),wantToCook:false,rating:4,memo:p.memo||"",videoUrl:"",sourceUrl:"",photo:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null});added++;}});
   persistAll();renderAll();alert(added?`基本料理を${added}品マイレシピに追加しました！`:"基本料理はすでに登録されています。");
 });
 function editRecipe(id){
   const r=recipes.find(x=>x.id===id);if(!r)return;const nut=getRecipeNutrition(r);
   if(document.getElementById("recipePhoto"))document.getElementById("recipePhoto").value="";
-  document.getElementById("recipeEditId").value=r.id;document.getElementById("recipeName").value=r.name||"";document.getElementById("recipeCategory").value=r.category||"主菜";document.getElementById("recipePeople").value=r.people||4;document.getElementById("recipeIngredients").value=r.ingredients||"";document.getElementById("recipeSteps").value=r.steps||"";document.getElementById("recipeTime").value=r.time||30;document.getElementById("recipeBudget").value=r.budget||0;
+  document.getElementById("recipeEditId").value=r.id;document.getElementById("recipeName").value=r.name||"";document.getElementById("recipeCategory").value=r.category||"主菜";document.getElementById("recipePeople").value=getRecipeBasePeople(r);document.getElementById("recipeIngredients").value=r.ingredients||"";document.getElementById("recipeSteps").value=r.steps||"";document.getElementById("recipeTime").value=r.time||30;document.getElementById("recipeBudget").value=r.budget||0;
   document.getElementById("recipeKcal").value=nut.kcal;document.getElementById("recipeProtein").value=nut.protein;document.getElementById("recipeFat").value=nut.fat;document.getElementById("recipeCarbs").value=nut.carbs;document.getElementById("recipeSalt").value=nut.salt;
   if(document.getElementById("recipeWantToCook"))document.getElementById("recipeWantToCook").checked=!!r.wantToCook;
   if(document.getElementById("recipeVideoUrl"))document.getElementById("recipeVideoUrl").value=r.videoUrl||"";
@@ -2632,7 +2673,6 @@ function renderVariations(){const sel=document.getElementById("variationRecipe")
 document.getElementById("saveVariation")?.addEventListener("click",()=>{const rid=document.getElementById("variationRecipe").value,nm=document.getElementById("variationName").value.trim();if(!rid||!nm)return alert("元のレシピとアレンジ名を入力してください。");variations.unshift({id:uid(),recipeId:rid,name:nm,ingredients:document.getElementById("variationIngredients").value,steps:document.getElementById("variationSteps").value,memo:document.getElementById("variationMemo").value,createdAt:todayString()});persistAll();["variationName","variationIngredients","variationSteps","variationMemo"].forEach(id=>document.getElementById(id).value="");renderVariations();alert("アレンジを保存しました！");});
 function deleteVariation(id){if(confirm("このアレンジを削除しますか？")){variations=variations.filter(v=>v.id!==id);persistAll();renderVariations();}}
 
-/* レシート一括登録（2行分割OCR対応） */
 const STOCK_CATEGORIES=["野菜・果物","肉・魚","卵・乳製品","主食・粉類","調味料","ソース・たれ","油類","スパイス・香辛料","だし・スープ類","乾物・缶詰","その他"];
 let receiptBatchItems=[],receiptPhotoDataUrl="";
 function guessStockCategory(name){
@@ -2734,7 +2774,6 @@ document.getElementById("commitReceiptBatchBtn")?.addEventListener("click",()=>{
   persistAll();renderReceiptBatch();renderAll();alert(`🎉 ${valid.length}品（合計 ${formatYen(totalYen)}）を在庫と食材費にまとめて登録しました！`);
 });
 
-/* つくりおき・在庫（残り少し補充アラート連動） */
 function getPrepDaysLeft(p){const made=new Date((p.date||todayString())+"T00:00:00"),limit=new Date(made);limit.setDate(limit.getDate()+(Number(p.daysLimit)||3));return Math.round((limit-new Date(todayString()+"T00:00:00"))/86400000);}
 function renderPrepStocks(){
   const box=document.getElementById("prepStockList");if(!box)return;
@@ -2783,7 +2822,6 @@ function renderInventory(){
   }
 }
 
-/* 特売チラシメモ → 献立へ即反映 */
 function extractBargainFoodNames(){
   return bargains.map(b=>{
     const first=String(b.text||"").trim().split(/[\s　:：/／0-9０-９]/)[0]||b.text;
@@ -2815,7 +2853,6 @@ document.getElementById("useBargainsForMealBtn")?.addEventListener("click",()=>{
   applyBargainsToMealInput();showTab("meal");
 });
 
-/* 「あと1品！」5分・火を使わない副菜ジェネレーター */
 const NO_FIRE_SIDE_RE=/(レンジ|和え|ナムル|冷奴|酢の物|コールスロー|塩昆布|無限ピーマン|おかか和え|ごま和え|からし和え)/;
 function isQuickNoFireDish(r){
   if(!["副菜","小鉢"].includes(r.category))return false;
@@ -2842,10 +2879,7 @@ function generateQuickNoFireSides(targetId){
 }
 document.getElementById("homeQuickSideBtn")?.addEventListener("click",()=>generateQuickNoFireSides("homeQuickSideResult"));
 document.getElementById("mealQuickSideBtn")?.addEventListener("click",()=>generateQuickNoFireSides("mealQuickSideResult"));
-<!-- === 修正版 PART 8/10 ここまで === -->
 
-<!-- === 修正版 PART 9/10 ここから === -->
-/* 特定原材料・主要アレルゲン判定＆代替品エンジン */
 const ALLERGY_DEFS=[
   {id:"egg",label:"🥚 卵",check:t=>{
     const s=String(t||"").replace(/(豆乳プリン|抹茶プリン|ほうじ茶プリン|マンゴープリン|杏仁豆腐)/g,"");
@@ -2937,9 +2971,8 @@ function renderAllergyUI(){
   const bb=document.getElementById("bentoAllergyBar");if(bb)bb.innerHTML=summaryHTML;
 }
 
-/* 1品別 栄養詳細モーダル（表・一覧・7軸レーダーチャート） */
 const _nutDishReg=new Map(),_nutDayReg=new Map();
-let _nutModalState={mode:"dish",regId:null,scale:"meal",showOverlay:true,dayView:"table",daySlotFilter:"all"};
+let _nutModalState={mode:"dish",regId:null,scale:"meal",showOverlay:true,dayView:"table",daySlotFilter:"all",periodType:"day",periodDate:todayString()};
 
 function getNutrientTargets(scale="meal"){
   const tk=Number(familyProfile?.targetKcal)||2000,ts=Number(familyProfile?.targetSalt)||7.5,div=scale==="meal"?3:1;
@@ -2957,6 +2990,17 @@ function getNutrientTargets(scale="meal"){
     vitB1:{label:"ビタミンB1",unit:"mg",target:Number((1.2/div).toFixed(2))},
     vitC:{label:"ビタミンC",unit:"mg",target:Math.round(100/div)},
     veg:{label:"野菜摂取量",unit:"g",target:Math.round(350/div)}
+  };
+}
+
+function avgNutritionList(nuts){
+  const cnt=nuts.length;if(!cnt)return sumNutrition([]);
+  const tot=sumNutrition(nuts);
+  return{
+    kcal:Math.round(tot.kcal/cnt),protein:Number((tot.protein/cnt).toFixed(1)),fat:Number((tot.fat/cnt).toFixed(1)),
+    carbs:Number((tot.carbs/cnt).toFixed(1)),salt:Number((tot.salt/cnt).toFixed(1)),veg:Math.round(tot.veg/cnt),
+    fiber:Number((tot.fiber/cnt).toFixed(1)),calcium:Math.round(tot.calcium/cnt),iron:Number((tot.iron/cnt).toFixed(1)),
+    vitA:Math.round(tot.vitA/cnt),vitB1:Number((tot.vitB1/cnt).toFixed(2)),vitC:Math.round(tot.vitC/cnt),potassium:Math.round(tot.potassium/cnt)
   };
 }
 
@@ -2981,34 +3025,105 @@ function buildRadarSVG(nut,targets,overlayNut=null,compact=false){
 
 function openDishNutritionModal(regId){const entry=_nutDishReg.get(regId);if(!entry)return;_nutModalState={..._nutModalState,mode:"dish",regId};renderNutritionModal();document.getElementById("dishNutModalBackdrop")?.classList.remove("hidden");}
 function openDayNutritionModal(dayRegId){const entry=_nutDayReg.get(dayRegId);if(!entry)return;_nutModalState={..._nutModalState,mode:"day",regId:dayRegId};renderNutritionModal();document.getElementById("dishNutModalBackdrop")?.classList.remove("hidden");}
+function openPeriodNutritionModal(periodType="day",dateStr=dateKey(selectedCalendarDate)){_nutModalState={..._nutModalState,mode:"period",periodType,periodDate:dateStr||todayString()};renderNutritionModal();document.getElementById("dishNutModalBackdrop")?.classList.remove("hidden");}
 function closeNutritionModal(){document.getElementById("dishNutModalBackdrop")?.classList.add("hidden");}
 document.getElementById("dishNutModalBackdrop")?.addEventListener("click",e=>{if(e.target.id==="dishNutModalBackdrop")closeNutritionModal();});
 function setNutModalOpt(k,v){_nutModalState[k]=v;renderNutritionModal();}
-function registerDayNutEntry(title,people,slots){const id="day_"+uid();_nutDayReg.set(id,{title,people,slots});return id;}
+function registerDayNutEntry(title,people,slots){if(_nutDayReg.size>120)_nutDayReg.clear();const id="day_"+uid();_nutDayReg.set(id,{title,people,slots});return id;}
+
+function buildTargetComparisonTable(nut,targets){
+  return Object.keys(targets).map(k=>{
+    const tg=targets[k],val=Number(nut[k]||0),pct=Math.round((val/Math.max(0.01,tg.target))*100);
+    let cls="",judge="適正";
+    if(tg.limit){if(pct>=120){cls="warn";judge=k==="salt"?"⚠️ 塩分多め":"多め";}else if(pct>=80){judge="しっかり";}else{cls="low";judge="控えめ";}}
+    else{if(pct>=80){cls="high";judge="🌟 豊富";}else if(pct>=40){judge="良好";}else{cls="low";judge="控えめ";}}
+    return`<tr><td>${tg.label}</td><td><strong>${val}${tg.unit}</strong></td><td>${tg.target}${tg.unit}</td><td><span class="nut-bar-bg"><span class="nut-bar-fill ${cls}" style="width:${Math.min(100,pct)}%"></span></span><strong>${pct}%</strong></td><td><span class="tag${cls==="warn"?" warn":""}" style="font-size:10.5px;padding:1px 6px">${judge}</span></td></tr>`;
+  }).join("");
+}
 
 function renderNutritionModal(){
   const titleEl=document.getElementById("dishNutModalTitle"),subEl=document.getElementById("dishNutModalSub"),bodyEl=document.getElementById("dishNutModalBody");
   if(!bodyEl)return;
+
+  if(_nutModalState.mode==="period"){
+    const pType=_nutModalState.periodType||"day",pDate=_nutModalState.periodDate||todayString();
+    const plans=Array.isArray(mealPlans)?mealPlans:[];
+    const pBtns=[
+      ["breakfast","🌅 朝食"],["lunch","☀️ 昼食"],["dinner","🌙 夕食"],
+      ["day","📅 1日"],["week","📊 1週間"],["month","🗓 1ヶ月"],
+      ["monthlyCmp","📈 月ごと比較"],["yearlyCmp","📆 年ごと比較"]
+    ].map(([k,lbl])=>`<button type="button" class="mini-btn${pType===k?" active":""}" onclick="setNutModalOpt('periodType','${k}')">${lbl}</button>`).join("");
+    const datePicker=`<div class="row" style="margin-bottom:8px"><span class="small">基準日：</span><input type="date" value="${escapeHTML(pDate)}" style="width:auto;padding:5px 8px;font-size:12px" onchange="setNutModalOpt('periodDate',this.value)"></div>`;
+
+    if(pType==="monthlyCmp"||pType==="yearlyCmp"){
+      const isMonth=(pType==="monthlyCmp");
+      const grp=new Map();
+      plans.forEach(d=>{
+        const key=isMonth?String(d.date||"").slice(0,7):String(d.date||"").slice(0,4);
+        if(!key)return;if(!grp.has(key))grp.set(key,[]);
+        grp.get(key).push(getDayNutritionSummary(d).total);
+      });
+      const keys=[...grp.keys()].sort().reverse();
+      if(titleEl)titleEl.textContent=isMonth?"📈 月ごとの栄養バランス比較（1日平均）":"📆 年ごとの栄養バランス比較（1日平均）";
+      if(subEl)subEl.textContent=`保存されている献立データから、${isMonth?"月":"年"}別の1人1日平均栄養を比較します`;
+      const targets=getNutrientTargets("day");
+      const rowsHTML=keys.length?keys.map(k=>{
+        const list=grp.get(k),avg=avgNutritionList(list),pfc=calcPFCRatio(avg);
+        return`<tr><td>${escapeHTML(isMonth?k.replace("-","年")+"月":k+"年")} (${list.length}日)</td><td><strong>${avg.kcal}</strong></td><td>${avg.protein}g (${pfc.p}%)</td><td>${avg.fat}g (${pfc.f}%)</td><td>${avg.carbs}g (${pfc.c}%)</td><td>${avg.salt}g</td><td>${avg.fiber}g</td><td>${avg.veg}g</td><td>${avg.calcium}mg</td><td>${avg.iron}mg</td><td>${avg.vitC}mg</td></tr>`;
+      }).join(""):`<tr><td colspan="11" class="muted" style="text-align:center">比較できる保存献立がありません。</td></tr>`;
+      const curAvg=keys.length?avgNutritionList(grp.get(keys[0])):sumNutrition([]);
+      const prevAvg=keys.length>1?avgNutritionList(grp.get(keys[1])):null;
+      bodyEl.innerHTML=`<div class="nut-tab-bar">${pBtns}</div>${keys.length?`<div class="nut-radar-wrap"><div>${buildRadarSVG(curAvg,targets,prevAvg,false)}<div class="row small" style="justify-content:center;gap:10px;margin-top:4px"><span><span class="pfc-dot" style="background:#4f6347"></span>最新(${escapeHTML(keys[0])})</span>${prevAvg?`<span><span class="pfc-dot" style="background:#c96f55"></span>前回(${escapeHTML(keys[1])})</span>`:""}</div></div><div><h3 style="margin-top:0">⚖️ 最新期間の平均バランス</h3>${renderNutritionBadgeHTML(curAvg,true,"1日平均(1人)")}<div class="notice">${prevAvg?`前回(${escapeHTML(keys[1])})と比較：カロリー ${curAvg.kcal-prevAvg.kcal>=0?"+":""}${curAvg.kcal-prevAvg.kcal}kcal ／ 塩分 ${(curAvg.salt-prevAvg.salt)>=0?"+":""}${(curAvg.salt-prevAvg.salt).toFixed(1)}g ／ 野菜 ${curAvg.veg-prevAvg.veg>=0?"+":""}${curAvg.veg-prevAvg.veg}g`:"2つ以上の期間が記録されると前回との比較が表示されます。"}</div></div></div>`:""}<div class="nut-table-wrap"><table class="nut-table"><thead><tr><th>期間 (日数)</th><th>kcal</th><th>P (%)</th><th>F (%)</th><th>C (%)</th><th>塩分</th><th>繊維</th><th>野菜</th><th>Ca</th><th>鉄分</th><th>VitC</th></tr></thead><tbody>${rowsHTML}</tbody></table></div>`;
+      return;
+    }
+
+    let scale="day",nut=sumNutrition([]),overlay=null,subDesc="",periodLabel="",extraTable="";
+    const dObj=new Date(pDate+"T00:00:00");
+    if(pType==="breakfast"||pType==="lunch"||pType==="dinner"){
+      scale="meal";const day=plans.find(x=>x.date===pDate);
+      const slotName={breakfast:"朝食",lunch:"昼食",dinner:"夕食"}[pType];
+      periodLabel=`${formatDateJP(pDate)}の${slotName}`;subDesc=`1食あたり目標（1日目標の1/3）との比較`;
+      nut=getMealSlotNutrition(day?.menu?.[pType]);
+      if(day){overlay=avgNutritionList([getMealSlotNutrition(day.menu?.breakfast),getMealSlotNutrition(day.menu?.lunch),getMealSlotNutrition(day.menu?.dinner)].filter(x=>x.kcal>0));}
+    }else if(pType==="day"){
+      const day=plans.find(x=>x.date===pDate);periodLabel=`${formatDateJP(pDate)}（1日合計）`;subDesc=`1日の栄養目標との比較`;
+      nut=day?getDayNutritionSummary(day).total:sumNutrition([]);
+    }else if(pType==="week"){
+      const week=getWeekDates(dObj),wd=["日","月","火","水","木","金","土"];
+      const active=week.map((w,i)=>({w,wd:wd[i],p:plans.find(x=>x.date===w.dk)})).filter(x=>x.p);
+      periodLabel=`${week[0].d.getMonth()+1}/${week[0].d.getDate()}〜${week[6].d.getMonth()+1}/${week[6].d.getDate()}（週間平均）`;
+      subDesc=`記録${active.length}日分の1日平均（1日目標との比較）`;
+      nut=avgNutritionList(active.map(x=>getDayNutritionSummary(x.p).total));
+      if(active.length)extraTable=`<h3>📅 曜日別の栄養比較</h3><div class="nut-table-wrap"><table class="nut-table"><thead><tr><th>日付</th><th>kcal</th><th>P</th><th>F</th><th>C</th><th>塩分</th><th>繊維</th><th>野菜</th></tr></thead><tbody>${active.map(x=>{const dn=getDayNutritionSummary(x.p).total;return`<tr><td>${x.w.d.getMonth()+1}/${x.w.d.getDate()}(${x.wd})</td><td>${dn.kcal}</td><td>${dn.protein}g</td><td>${dn.fat}g</td><td>${dn.carbs}g</td><td>${dn.salt}g</td><td>${dn.fiber}g</td><td>${dn.veg}g</td></tr>`;}).join("")}</tbody></table></div>`;
+    }else if(pType==="month"){
+      const ym=pDate.slice(0,7),mPlans=plans.filter(x=>String(x.date||"").startsWith(ym)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+      periodLabel=`${dObj.getFullYear()}年${dObj.getMonth()+1}月（月間平均）`;
+      subDesc=`記録${mPlans.length}日分の1日平均（1日目標との比較）`;
+      nut=avgNutritionList(mPlans.map(x=>getDayNutritionSummary(x).total));
+      if(mPlans.length)extraTable=`<h3>📅 日別の栄養推移</h3><div class="nut-table-wrap"><table class="nut-table"><thead><tr><th>日付</th><th>kcal</th><th>P</th><th>F</th><th>C</th><th>塩分</th><th>野菜</th></tr></thead><tbody>${mPlans.map(x=>{const dn=getDayNutritionSummary(x.p).total;return`<tr><td>${x.date.slice(5)}</td><td>${dn.kcal}</td><td>${dn.protein}g</td><td>${dn.fat}g</td><td>${dn.carbs}g</td><td>${dn.salt}g</td><td>${dn.veg}g</td></tr>`;}).join("")}</tbody></table></div>`;
+    }
+    const targets=getNutrientTargets(scale);
+    if(titleEl)titleEl.textContent=`📊 ${periodLabel}`;
+    if(subEl)subEl.textContent=subDesc;
+    bodyEl.innerHTML=`<div class="nut-tab-bar">${pBtns}</div>${datePicker}${nut.kcal>0?`<div class="nut-radar-wrap"><div>${buildRadarSVG(nut,targets,overlay,false)}<div class="row small" style="justify-content:center;gap:10px;margin-top:4px"><span><span class="pfc-dot" style="background:#4f6347"></span>この期間</span>${overlay?`<span><span class="pfc-dot" style="background:#c96f55"></span>この日の1食平均</span>`:""}<span><span class="pfc-dot" style="background:#c77d63"></span>点線=100%</span></div></div><div><h3 style="margin-top:0">⚖️ PFCバランス＆合計</h3>${renderNutritionBadgeHTML(nut,true,"1人分")}</div></div><div class="nut-table-wrap"><table class="nut-table"><thead><tr><th>栄養素</th><th>実績(1人)</th><th>目標基準</th><th>充足率</th><th>判定</th></tr></thead><tbody>${buildTargetComparisonTable(nut,targets)}</tbody></table></div>${extraTable}`:`<p class="muted">この期間（${escapeHTML(periodLabel)}）に保存されている献立データはありません。</p>`}`;
+    return;
+  }
+
   const targets=getNutrientTargets(_nutModalState.scale);
   const scaleBtns=`<div class="nut-tab-bar">
     <button type="button" class="mini-btn${_nutModalState.scale==="meal"?" active":""}" onclick="setNutModalOpt('scale','meal')">🍽 1食目安(1/3日分)基準</button>
     <button type="button" class="mini-btn${_nutModalState.scale==="day"?" active":""}" onclick="setNutModalOpt('scale','day')">📅 1日目標(${Number(familyProfile?.targetKcal)||2000}kcal)基準</button>
+    <button type="button" class="mini-btn primary" onclick="openPeriodNutritionModal('day',dateKey(selectedCalendarDate))">📈 朝昼夕・週・月・年別比較</button>
   </div>`;
 
   if(_nutModalState.mode==="dish"){
     const entry=_nutDishReg.get(_nutModalState.regId);if(!entry)return;
-    const{cat,r,mealPeers}=entry,nut=getRecipeNutrition(r),full=calcDishNutritionFull(r.ingredients||"",r.people||4,r.name||"",r.category||cat);
+    const{cat,r,mealPeers}=entry,basePpl=getRecipeBasePeople(r),nut=getRecipeNutrition(r),full=calcDishNutritionFull(r.ingredients||"",basePpl,r.name||"",r.category||cat);
     const mealSum=(Array.isArray(mealPeers)&&mealPeers.length>1)?sumNutrition(mealPeers.map(x=>getRecipeNutrition(x))):null;
     const useOverlay=Boolean(mealSum&&_nutModalState.showOverlay);
     if(titleEl)titleEl.textContent=`📊 ${r.name}（1人分の細かい栄養バランス）`;
-    if(subEl)subEl.textContent=`区分：${cat||r.category||"料理"} ／ 調理約${Number(r.time||0)}分 ／ ${r.people||4}人分レシピを1人分換算`;
-    const tableRows=Object.keys(targets).map(k=>{
-      const tg=targets[k],val=Number(nut[k]||0),pct=Math.round((val/Math.max(0.01,tg.target))*100);
-      let cls="",judge="適正";
-      if(tg.limit){if(pct>=120){cls="warn";judge=k==="salt"?"⚠️ 塩分多め":"多め";}else if(pct>=80){judge="しっかり";}else{cls="low";judge="控えめ";}}
-      else{if(pct>=80){cls="high";judge="🌟 豊富";}else if(pct>=40){judge="良好";}else{cls="low";judge="控えめ";}}
-      return`<tr><td>${tg.label}</td><td><strong>${val}${tg.unit}</strong></td><td>${tg.target}${tg.unit}</td><td><span class="nut-bar-bg"><span class="nut-bar-fill ${cls}" style="width:${Math.min(100,pct)}%"></span></span><strong>${pct}%</strong></td><td><span class="tag${cls==="warn"?" warn":""}" style="font-size:10.5px;padding:1px 6px">${judge}</span></td></tr>`;
-    }).join("");
+    if(subEl)subEl.textContent=`区分：${cat||r.category||"料理"} ／ 調理約${Number(r.time||0)}分 ／ ${basePpl}人分レシピを1人分換算`;
+    const tableRows=buildTargetComparisonTable(nut,targets);
     const bdRows=full.breakdown.length?full.breakdown.map(b=>`<tr><td>${escapeHTML(b.name)}</td><td>${b.grams}g</td><td>${b.kcal}</td><td>${b.protein}g</td><td>${b.fat}g</td><td>${b.carbs}g</td><td>${b.fiber}g</td><td>${b.salt}g</td><td>${b.calcium}mg</td><td>${b.iron}mg</td><td>${b.vitC}mg</td></tr>`).join("")
       :`<tr><td colspan="11" class="muted" style="text-align:center">材料テキストが未登録のためカテゴリ平均で算出しています</td></tr>`;
     bodyEl.innerHTML=`${scaleBtns}
@@ -3089,17 +3204,25 @@ function renderDishItemHTML(cat,r,swapInfo=null,mealPeers=null){
   const stepLines=String(r.steps||"").split(/\n/).map(s=>s.replace(/^\d+[\.\、\)]\s*/,"").trim()).filter(Boolean);
   const stepsHTML=stepLines.length?`<div style="margin-top:6px"><strong>詳しい作り方：</strong><ol class="dish-steps">${stepLines.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ol></div>`:"";
   const tipHTML=r.memo?`<div class="dish-tip">💡 <strong>ポイント・コツ：</strong>${escapeHTML(r.memo)}</div>`:"";
-  return`<details class="dish-detail"><summary><div class="row"><span class="tag">${escapeHTML(cat)}</span><strong>${escapeHTML(r.name)}</strong>${algBadge}<span class="small">${Number(r.time||0)}分 / 約${formatYen(r.budget||0)} / <strong>${nut.kcal}kcal</strong></span><span class="tag" style="background:#fff6df;border-color:#e5ca87;color:#8a6214">📖 作り方・栄養 ▼</span></div><div class="row" style="gap:4px">${nutBtn}${swapBtn}</div></summary><div class="dish-body">${renderNutritionBadgeHTML(nut,true,"1人分の栄養価")}${r.videoUrl?renderVideoBlockHTML(r.videoUrl):""}${r.ingredients?`<div><strong>材料（${Number(r.people||4)}人分）：</strong><br>${escapeHTML(r.ingredients).replace(/\n/g,"<br>")}</div>`:""}${stepsHTML}${tipHTML}</div></details>`;
+  const ppl=Math.max(1,Number(r.people||4)),basePpl=getRecipeBasePeople(r);
+  const totalCost=Number(r.budget||0),perCost=Math.round(totalCost/ppl);
+  const costDisp=ppl>1?`1人約${formatYen(perCost)} (計${formatYen(totalCost)})`:`約${formatYen(totalCost)}`;
+  const scaledIng=scaleIngredientsText(r.ingredients||"",basePpl,ppl);
+
+  return`<details class="dish-detail"><summary><div class="row"><span class="tag">${escapeHTML(cat)}</span><strong>${escapeHTML(r.name)}</strong>${algBadge}<span class="dish-price-pill">${Number(r.time||0)}分 / ${costDisp} / <strong>${nut.kcal}kcal</strong></span><span class="tag" style="background:#fff6df;border-color:#e5ca87;color:#8a6214">📖 作り方・栄養 ▼</span></div><div class="row" style="gap:4px">${nutBtn}${swapBtn}</div></summary><div class="dish-body">${renderNutritionBadgeHTML(nut,true,"1人分の栄養価")}${r.videoUrl?renderVideoBlockHTML(r.videoUrl):""}${scaledIng?`<div><strong>材料（${ppl}人分）：</strong><br>${escapeHTML(scaledIng).replace(/\n/g,"<br>")}</div>`:""}${stepsHTML}${tipHTML}</div></details>`;
 }
 
-/* 献立エンジン */
 const getInventoryNames=()=>inventory.filter(i=>Number(i.amount)>0).map(i=>i.name);
 const recipeUsesInventory=r=>getInventoryNames().filter(n=>((r.name||"")+" "+(r.ingredients||"")).includes(n));
 const parseKeywords=s=>String(s||"").split(/[、,，\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
 const getEffectiveAvoid=inputStr=>[inputStr,familyProfile?.avoid].filter(Boolean).join("、");
 const recipeMatchesAvoid=(r,avoid)=>parseKeywords(avoid).some(w=>((r.name||"")+" "+(r.ingredients||"")).toLowerCase().includes(w));
 const countWantedMatches=(r,wanted)=>parseKeywords(wanted).filter(w=>((r.name||"")+" "+(r.ingredients||"")).toLowerCase().includes(w)).length;
-function estimateCostForPeople(r,people){const base4=r.ingredients?calcRealisticCostFor4(r.ingredients,r.budget):(Number(r.budget)||200)*4/Math.max(1,Number(r.people||4));return Math.round(base4*people/4);}
+function estimateCostForPeople(r,people){
+  if(r._cost4!=null)return Math.round(r._cost4*people/4);
+  const base4=r.ingredients?calcRealisticCostFor4(r.ingredients,r.budget):(Number(r.budget)||200)*4/Math.max(1,getRecipeBasePeople(r));
+  return Math.round(base4*people/4);
+}
 function inferTheme(r){
   if(Array.isArray(r.themes)&&r.themes.length){if(r.name==="白ごはん")return["和食"];return r.themes;}
   const t=(r.name||"")+" "+(r.ingredients||"");
@@ -3109,11 +3232,67 @@ function inferTheme(r){
   return["和食"];
 }
 function shareMainIngredient(a,b){const keys=["卵","たまご","もやし","豆腐","キャベツ","じゃがいも","大根","鮭","さば","鶏","豚","牛","えび","なす","かぼちゃ"];return keys.some(k=>String(a||"").includes(k)&&String(b||"").includes(k));}
-function getAllRecipePool(){
-  const user=recipes.filter(r=>r.category!=="デザート").map(r=>({...r,category:fixRecipeCategory(r.name,r.category),themes:inferTheme(r),nutrition:getRecipeNutrition(r),isUserRecipe:true}));
-  const preset=PRESET_RECIPES.filter(p=>p.category!=="デザート"&&!user.some(u=>u.name===p.name&&u.category===p.category)).map(p=>({...p,isUserRecipe:false}));
-  return[...user,...preset];
+
+const DISH_VEG_RULES=[
+  ["キャベツ",/キャベツ/],["白菜",/白菜/],["大根",/大根/],["じゃがいも",/じゃがいも/],["もやし",/もやし/],
+  ["なす",/なす/],["かぼちゃ",/かぼちゃ/],["青菜",/(ほうれん草|小松菜|水菜|菜の花|ニラ)/],["トマト",/トマト/],
+  ["きゅうり",/きゅうり/],["根菜",/(ごぼう|れんこん|里芋|さつまいも)/],["きのこ",/(しめじ|えのき|舞茸|しいたけ)/],
+  ["わかめ",/わかめ/],["ピーマン",/ピーマン/]
+];
+function analyzeDishMeta(r){
+  if(r._meta)return r._meta;
+  const txt=(r.name||"")+" "+(r.ingredients||"");
+  let prot="none";
+  if(/(牛|ビーフ|すき焼き|もつ鍋|合いびき|合挽き|ハンバーグ|メンチカツ|ラザニア|ミートソース|ハヤシ)/.test(txt))prot="beef";
+  else if(/(豚|ポーク|ベーコン|ウインナー|ソーセージ|ハム|とんかつ|角煮|回鍋肉|酢豚|生姜焼き|餃子|焼売|豚汁)/.test(txt))prot="pork";
+  else if(/(鶏|とり|チキン|ささみ|手羽|かしわ|親子丼|唐揚げ|から揚げ|からあげ|油淋鶏|チキン南蛮|とり天|山賊|水炊き|つくね)/.test(txt))prot="chicken";
+  else if(r.protein==="fish"||/(鮭|サーモン|さば|ぶり|たら|たい|あじ|さんま|いわし|かつお|まぐろ|うなぎ|えび|いか|たこ|あさり|はまぐり|かき|ほたて|ツナ|明太子|ちくわ|カニカマ|魚)/.test(txt))prot="fish";
+  else if(r.protein==="egg"||/(卵|玉子|たまご|オムレツ|かに玉|天津飯)/.test(txt))prot="egg";
+  else if(r.protein==="soy"||/(豆腐|納豆|油揚げ|厚揚げ|冷奴)/.test(txt))prot="soy";
+
+  let style="other";
+  if(/(揚げ|唐揚げ|から揚げ|からあげ|カツ|フライ|天ぷら|南蛮|酢豚|エビマヨ)/.test(r.name||""))style="fried";
+  else if(/(うどん|そば|蕎麦|そうめん|ラーメン|中華麺|パスタ|スパゲティ|スパゲッティ|焼きそば|ちゃんぽん|皿うどん|ほうとう)/.test(r.name||""))style="noodle";
+  else if(/(丼|チャーハン|炒飯|ピラフ|オムライス|カレー|ハヤシ|ビビンバ|ドリア)/.test(r.name||""))style="riceBowl";
+  else if(/(鍋|すき焼き|しゃぶしゃぶ|おでん|水炊き)/.test(r.name||""))style="pot";
+  else if(/(汁|スープ|ポタージュ|チャウダー|吸い物|雑煮)/.test(r.name||""))style="soup";
+  else if(/(煮|角煮|シチュー|肉じゃが|筑前煮|ぶり大根|お浸し|甘露煮)/.test(r.name||""))style="simmer";
+  else if(/(炒め|回鍋肉|青椒肉絲|プルコギ|チャンプルー)/.test(r.name||""))style="stir";
+  else if(/(焼き|ステーキ|ムニエル|つくね|ハンバーグ|餃子|焼売|トースト)/.test(r.name||""))style="grill";
+  else if(/(蒸し|茶碗蒸し|ホイル焼き|ちゃんちゃん焼き|酒蒸し)/.test(r.name||""))style="steam";
+  else if(/(和え|ナムル|サラダ|コールスロー|冷奴|酢の物|たたき|冷しゃぶ|冷や汁)/.test(r.name||""))style="cold";
+
+  const vegs=[];DISH_VEG_RULES.forEach(([k,re])=>{if(re.test(txt))vegs.push(k);});
+  const isPan=PAN_BREAD_RE.test(r.name||""),isWesternSoup=WESTERN_SOUP_STEW_RE.test(r.name||"");
+  const lunchGenre=style==="noodle"?"noodle":(style==="riceBowl"?"riceBowl":"setmeal");
+  const meta={prot,style,vegs,isPan,isWesternSoup,lunchGenre,blob:txt.toLowerCase(),isBreakfastOk:!BREAKFAST_HEAVY_RE.test(r.name||"")};
+  r._meta=meta;
+  return meta;
 }
+
+PRESET_RECIPES.forEach(p=>{
+  p._cost4=calcRealisticCostFor4(p.ingredients,p.budget);
+  analyzeDishMeta(p);
+});
+
+let _fastPoolCache=null,_fastPoolSig="";
+function getAllRecipePool(){
+  const sig=`${recipes.length}|${recipes.map(r=>r.updatedAt||"").join(",")}|${purchases.length}`;
+  if(_fastPoolCache&&_fastPoolSig===sig)return _fastPoolCache;
+  const user=recipes.filter(r=>r.category!=="デザート").map(r=>{
+    const cat=fixRecipeCategory(r.name,r.category),bp=getRecipeBasePeople(r);
+    const obj={...r,category:cat,basePeople:bp,themes:inferTheme(r),nutrition:getRecipeNutrition(r),isUserRecipe:true};
+    obj._cost4=r.ingredients?calcRealisticCostFor4(r.ingredients,r.budget):(Number(r.budget)||200)*4/Math.max(1,bp);
+    analyzeDishMeta(obj);
+    return obj;
+  });
+  const userKeys=new Set(user.map(u=>u.name+"|"+u.category));
+  const preset=PRESET_RECIPES.filter(p=>p.category!=="デザート"&&!userKeys.has(p.name+"|"+p.category)).map(p=>({...p,basePeople:4,isUserRecipe:false,_cost4:p._cost4,_meta:p._meta}));
+  _fastPoolCache=[...user,...preset];
+  _fastPoolSig=sig;
+  return _fastPoolCache;
+}
+
 function getMonthRemainingInfo(ym,people,monthlyLimit){const spent=(Array.isArray(purchases)?purchases:[]).filter(p=>String(p.date||"").slice(0,7)===ym).reduce((s,p)=>s+(Number(p.price)||0),0),cap=monthlyLimit*people;return{ym,cap,spent,remaining:Math.max(0,cap-spent)};}
 function calcDailyBudgetPlan(startDate,days,people){
   const monthlyLimit=Math.max(3000,numOr(document.getElementById("mealMonthlyLimit")?.value,24000)),considerRem=document.getElementById("mealConsiderRemaining")?.checked??true;
@@ -3132,74 +3311,248 @@ function updateMealBudgetStatus(){
   const algNote=(activeAlg||familyProfile?.avoid)?`<br>・自動除外：${activeAlg?`<strong>${escapeHTML(activeAlg)}</strong>`:""}${activeAlg&&familyProfile?.avoid?" ／ ":""}${familyProfile?.avoid?escapeHTML(familyProfile.avoid):""}`:"";
   box.innerHTML=`<div><strong>📊 月間食材費の見通し（${people}人分・${days}日間）</strong></div><div class="small" style="margin-top:4px">・月間上限：<strong>${formatYen(plan.monthlyLimit)}</strong>/人（世帯計 <strong>${formatYen(curInfo.cap)}</strong>）<br>・今月（${curYM}）の購入済み額：<strong>${formatYen(curInfo.spent)}</strong> ／ 残り予算：<strong>${formatYen(curInfo.remaining)}</strong><br>・今回の1日上限ペース：<strong>約${formatYen(targetDailyPerPerson)}</strong>/人 ／ 期間上限計：<strong>${formatYen(estTotalPeriod)}</strong>${algNote}</div>`;
 }
-function minCostInCategory(cat,people,avoid,slot,theme){
-  let pool=getAllRecipePool().filter(r=>r.category===cat&&isRecipeAllergySafe(r,avoid)&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name));
+
+function allowDinnerStapleRecipe(r,theme,hasWesternSoup){
+  const m=analyzeDishMeta(r);
+  if(m.isPan)return theme==="洋食"&&hasWesternSoup&&!/トースト/.test(r.name||"");
+  if(NIGHT_LIGHT_STAPLE_RE.test(r.name||""))return false;
+  if(theme==="和食"&&PAN_ONIGIRI_RE.test(r.name||""))return false;
+  return true;
+}
+
+function minCostInCategory(cat,people,avoid,slot,theme,safePool=null){
+  let pool=(safePool||getAllRecipePool()).filter(r=>r.category===cat&&(safePool||isRecipeAllergySafe(r,avoid))&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name));
   if(slot==="breakfast"&&cat==="主食")pool=pool.filter(r=>!HEAVY_MORNING_RE.test(r.name));
-  if(slot==="dinner"&&cat==="主食"&&theme==="和食")pool=pool.filter(r=>!PAN_ONIGIRI_RE.test(r.name));
+  if(slot==="dinner"&&cat==="主食")pool=pool.filter(r=>!NIGHT_LIGHT_STAPLE_RE.test(r.name));
   if((slot==="lunch"||slot==="dinner")&&cat==="主菜")pool=pool.filter(r=>r.protein==="meat"||r.protein==="fish"||MEAT_FISH_RE.test(r.name));
   return pool.length?Math.min(...pool.map(r=>estimateCostForPeople(r,people))):0;
 }
-function pickBudgetSafeRecipe(cat,opt,maxCostAllowed,usedNames,recentNames,lastProtein,required=true,avoidRecipes=[]){
-  let allCat=getAllRecipePool().filter(r=>r.category===cat&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&isRecipeAllergySafe(r,opt.avoid));
-  if(opt.slot==="breakfast"&&cat==="主食")allCat=allCat.filter(r=>!HEAVY_MORNING_RE.test(r.name));
-  if(opt.slot==="dinner"&&cat==="主食"&&opt.theme==="和食")allCat=allCat.filter(r=>!PAN_ONIGIRI_RE.test(r.name));
-  if(cat==="主食"&&!opt.allowHeavyStaple){const simple=allCat.filter(r=>!HEAVY_STAPLE_RE.test(r.name));if(simple.length)allCat=simple;}
-  if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜")allCat=allCat.filter(r=>r.protein==="meat"||r.protein==="fish"||MEAT_FISH_RE.test(r.name));
-  if((cat==="副菜"||cat==="小鉢")&&avoidRecipes.length){const flt=allCat.filter(r=>!avoidRecipes.some(a=>a&&(a.name===r.name||shareMainIngredient(a.name,r.name))));if(flt.length)allCat=flt;}
-  if(opt.theme){const themed=allCat.filter(r=>inferTheme(r).includes(opt.theme));if(themed.length)allCat=themed;}
+
+function pickBalancedRecipe(cat,opt,maxCostAllowed,tracker,required=true){
+  const poolBase=opt.byCat?.[cat]||getAllRecipePool().filter(r=>r.category===cat&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&isRecipeAllergySafe(r,opt.avoid));
+  let allCat=poolBase;
+
+  if(opt.slot==="breakfast"){
+    if(cat==="主食")allCat=allCat.filter(r=>!HEAVY_MORNING_RE.test(r.name));
+    if(cat==="主菜")allCat=allCat.filter(r=>analyzeDishMeta(r).isBreakfastOk);
+  }
+  if(opt.slot==="dinner"&&cat==="主食"){
+    allCat=allCat.filter(r=>allowDinnerStapleRecipe(r,opt.theme,opt.hasWesternSoup));
+  }
+  if(cat==="主食"&&!opt.allowHeavyStaple){
+    const simple=allCat.filter(r=>!HEAVY_STAPLE_RE.test(r.name));
+    if(simple.length)allCat=simple;
+  }
+  if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜"){
+    const mf=allCat.filter(r=>r.protein==="meat"||r.protein==="fish"||MEAT_FISH_RE.test(r.name));
+    if(mf.length)allCat=mf;
+  }
+  if(tracker?.dayUsedNames){
+    const nonDup=allCat.filter(r=>r.name==="白ごはん"||!tracker.dayUsedNames.has(r.name));
+    if(nonDup.length)allCat=nonDup;
+  }
+  if((cat==="副菜"||cat==="小鉢")&&opt.avoidRecipes?.length){
+    const flt=allCat.filter(r=>!opt.avoidRecipes.some(a=>a&&(a.name===r.name||shareMainIngredient(a.name,r.name))));
+    if(flt.length)allCat=flt;
+  }
+  if(opt.theme){
+    const themed=allCat.filter(r=>inferTheme(r).includes(opt.theme)||(cat==="主食"&&!opt.allowHeavyStaple&&r.name==="白ごはん"));
+    if(themed.length)allCat=themed;
+  }
   if(!allCat.length)return null;
+
   if(cat==="主食"&&opt.theme==="和食"&&!opt.allowHeavyStaple){
-    const hasWanted=opt.wanted&&allCat.some(r=>countWantedMatches(r,opt.wanted)>0&&estimateCostForPeople(r,opt.people)<=maxCostAllowed);
+    const hasWanted=opt.wantedKws?.length&&allCat.some(r=>opt.wantedKws.some(w=>analyzeDishMeta(r).blob.includes(w))&&estimateCostForPeople(r,opt.people)<=maxCostAllowed);
     if(!hasWanted){
-      const whiteRice=allCat.find(r=>r.name==="白ごはん"),flavoredRice=allCat.filter(r=>r.name!=="白ごはん"&&/(ご飯|ごはん|飯|おこわ|ちらし)/.test(r.name)&&!HEAVY_STAPLE_RE.test(r.name)&&estimateCostForPeople(r,opt.people)<=maxCostAllowed);
-      if(opt.flavoredTurn&&flavoredRice.length){const flt=flavoredRice.filter(r=>!recentNames.includes(r.name)),pool=flt.length?flt:flavoredRice,picked=pool[Math.floor(Math.random()*pool.length)];return{...picked,people:opt.people,budget:estimateCostForPeople(picked,opt.people),nutrition:getRecipeNutrition(picked)};}
-      if(whiteRice)return{...whiteRice,people:opt.people,budget:estimateCostForPeople(whiteRice,opt.people),nutrition:getRecipeNutrition(whiteRice)};
+      const whiteRice=allCat.find(r=>r.name==="白ごはん");
+      const flavoredRice=allCat.filter(r=>r.name!=="白ごはん"&&/(ご飯|ごはん|飯|おこわ|ちらし)/.test(r.name)&&!HEAVY_STAPLE_RE.test(r.name)&&estimateCostForPeople(r,opt.people)<=maxCostAllowed);
+      if(opt.flavoredTurn&&flavoredRice.length){
+        const cool=flavoredRice.filter(r=>(opt.dayIdx-(tracker?.lastUsedDay?.get(r.name)??-99))>=4);
+        const pickPool=cool.length?cool:flavoredRice;
+        const picked=pickPool[Math.floor(Math.random()*pickPool.length)];
+        return{...picked,basePeople:getRecipeBasePeople(picked),people:opt.people,budget:estimateCostForPeople(picked,opt.people),nutrition:getRecipeNutrition(picked)};
+      }
+      if(whiteRice&&opt.slot!=="breakfast")return{...whiteRice,basePeople:getRecipeBasePeople(whiteRice),people:opt.people,budget:estimateCostForPeople(whiteRice,opt.people),nutrition:getRecipeNutrition(whiteRice)};
+      if(whiteRice&&opt.slot==="breakfast"&&!opt.preferBreakfastBread&&Math.random()<0.65)return{...whiteRice,basePeople:getRecipeBasePeople(whiteRice),people:opt.people,budget:estimateCostForPeople(whiteRice,opt.people),nutrition:getRecipeNutrition(whiteRice)};
     }
   }
-  let cands=allCat.filter(r=>estimateCostForPeople(r,opt.people)<=maxCostAllowed&&Number(r.time||0)<=opt.maxTime&&(!r.mealSlot||r.mealSlot.includes(opt.slot)));
-  if(!cands.length)cands=allCat.filter(r=>estimateCostForPeople(r,opt.people)<=maxCostAllowed&&(!r.mealSlot||r.mealSlot.includes(opt.slot)));
+
+  let cands=allCat.filter(r=>estimateCostForPeople(r,opt.people)<=maxCostAllowed&&Number(r.time||0)<=opt.maxTime&&(!r.mealSlot||r.mealSlot.includes(opt.slot)||(opt.slot==="breakfast"&&cat==="主菜"&&analyzeDishMeta(r).isBreakfastOk)));
+  if(!cands.length)cands=allCat.filter(r=>estimateCostForPeople(r,opt.people)<=maxCostAllowed&&Number(r.time||0)<=opt.maxTime);
   if(!cands.length)cands=allCat.filter(r=>estimateCostForPeople(r,opt.people)<=maxCostAllowed);
   if(!cands.length&&!required)return null;
-  if(!cands.length){const ch=[...allCat].sort((a,b)=>estimateCostForPeople(a,opt.people)-estimateCostForPeople(b,opt.people))[0];return{...ch,people:opt.people,budget:estimateCostForPeople(ch,opt.people),nutrition:getRecipeNutrition(ch)};}
+  if(!cands.length){
+    const cheapPool=[...allCat].sort((a,b)=>estimateCostForPeople(a,opt.people)-estimateCostForPeople(b,opt.people)).slice(0,5);
+    const ch=cheapPool.sort((a,b)=>(tracker?.lastUsedDay?.get(a.name)??-99)-(tracker?.lastUsedDay?.get(b.name)??-99))[0];
+    return{...ch,basePeople:getRecipeBasePeople(ch),people:opt.people,budget:estimateCostForPeople(ch,opt.people),nutrition:getRecipeNutrition(ch)};
+  }
+
+  const invNames=opt.invNames||[],wantedKws=opt.wantedKws||[];
   const scored=cands.map(r=>{
-    const cost=estimateCostForPeople(r,opt.people);let s=0;
-    if(r.isUserRecipe)s+=18;if(cat==="主食"&&r.name==="白ごはん")s+=35;if((opt.slot==="lunch"||opt.slot==="dinner")&&cat==="主菜"&&r.protein==="meat")s+=8;
-    s+=Math.min(20,(cost/Math.max(1,opt.people))*0.05)+recipeUsesInventory(r).length*15+countWantedMatches(r,opt.wanted)*20+Number(r.rating||3)*2;
-    if(cat==="主菜"&&lastProtein&&r.protein&&r.protein===lastProtein)s-=22;
-    if(r.name!=="白ごはん"){if(usedNames.has(r.name))s-=45;if(recentNames.includes(r.name))s-=30;}
-    return{r,s:s+Math.random()*8};
+    const m=analyzeDishMeta(r),cost=estimateCostForPeople(r,opt.people);
+    let s=0;
+    if(r.isUserRecipe)s+=18;
+    if(cat==="主食"){
+      if(opt.allowHeavyStaple&&HEAVY_STAPLE_RE.test(r.name))s+=48;
+      else if(!opt.allowHeavyStaple&&r.name==="白ごはん")s+=(opt.theme==="洋食"?12:38);
+    }
+    s+=Number(r.rating||3)*2;
+    for(const n of invNames)if(m.blob.includes(n))s+=14;
+    for(const w of wantedKws)if(m.blob.includes(w))s+=22;
+    s+=Math.min(12,(cost/Math.max(1,opt.people))*0.04);
+
+    if(tracker&&r.name!=="白ごはん"){
+      const lastDay=tracker.lastUsedDay.get(r.name);
+      if(lastDay!=null){
+        const gap=opt.dayIdx-lastDay;
+        if(gap===0)s-=400;
+        else if(gap<=3)s-=260;
+        else if(gap<=6)s-=140;
+        else if(gap<=10)s-=60;
+      }
+      const lastSlotDay=tracker.lastSlotUsed[opt.slot]?.get(r.name);
+      if(lastSlotDay!=null&&(opt.dayIdx-lastSlotDay)<=7)s-=160;
+      s-=(tracker.usedCount.get(r.name)||0)*35;
+
+      if(m.prot!=="none"){
+        const dCnt=tracker.dayProteinCounts[m.prot]||0;
+        if(dCnt>0)s-=(cat==="主菜"?140:70)*dCnt;
+        if(cat==="主菜"&&tracker.prevDaySlotMain[opt.slot]===m.prot)s-=95;
+        if(opt.slot==="dinner"&&cat==="主菜"&&tracker.prevDinnerProtein===m.prot)s-=110;
+      }
+      if(m.style!=="other"&&(tracker.dayStyles[m.style]||0)>0){
+        if(m.style==="fried")s-=110;
+        else if(m.style==="noodle")s-=180;
+        else s-=55;
+      }
+      m.vegs.forEach(v=>{const vc=tracker.dayVegs[v]||0;if(vc>0)s-=32*vc;});
+
+      if(opt.slot==="breakfast"&&cat==="主食"){
+        if(opt.preferBreakfastBread&&m.isPan)s+=45;
+        if(!opt.preferBreakfastBread&&m.isPan)s-=80;
+      }
+      if(opt.slot==="lunch"&&(cat==="主食"||cat==="主菜")){
+        if(tracker.dayHasNoodle&&m.style==="noodle")s-=200;
+        if(tracker.prevDayLunchGenre&&m.lunchGenre===tracker.prevDayLunchGenre)s-=90;
+      }
+    }
+    return{r,s:s+Math.random()*9};
   }).sort((a,b)=>b.s-a.s);
+
   const picked=scored[Math.floor(Math.random()*Math.min(3,scored.length))].r;
-  return{...picked,people:opt.people,budget:estimateCostForPeople(picked,opt.people),nutrition:getRecipeNutrition(picked)};
+  return{...picked,basePeople:getRecipeBasePeople(picked),people:opt.people,budget:estimateCostForPeople(picked,opt.people),nutrition:getRecipeNutrition(picked)};
 }
+
 function getSlotBudgets(people){return{breakfast:Math.max(0,numOr(document.getElementById("breakfastBudget")?.value,200))*people,lunch:Math.max(0,numOr(document.getElementById("lunchBudget")?.value,250))*people,dinner:Math.max(0,numOr(document.getElementById("dinnerBudget")?.value,350))*people};}
+
 function generateLocalPlan(){
-  const people=Math.min(40,Math.max(1,Number(document.getElementById("mealPeople").value)||4)),days=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||30)),startDate=document.getElementById("mealStartDate").value||todayString();
-  const avoid=getEffectiveAvoid(document.getElementById("mealAvoid").value.trim()),wanted=document.getElementById("mealWanted").value.trim(),maxTime=Number(document.getElementById("mealTime").value)||30,selTheme=document.getElementById("mealTheme")?.value||"auto";
-  const usedNames=new Set(),recentNames=[],result=[],budgetPlan=calcDailyBudgetPlan(startDate,days,people);let lastMainProtein="",carryOver=0,washokuRiceCount=0;
+  const people=Math.min(40,Math.max(1,Math.round(Number(document.getElementById("mealPeople").value)||4)));
+  const days=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||30));
+  const startDate=document.getElementById("mealStartDate").value||todayString();
+  const avoid=getEffectiveAvoid(document.getElementById("mealAvoid").value.trim());
+  const wanted=document.getElementById("mealWanted").value.trim();
+  const maxTime=Number(document.getElementById("mealTime").value)||30;
+  const selTheme=document.getElementById("mealTheme")?.value||"auto";
+
+  const safePool=getAllRecipePool().filter(r=>!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&isRecipeAllergySafe(r,avoid));
+  const byCat={};MEAL_CATEGORIES.forEach(c=>byCat[c]=safePool.filter(r=>r.category===c));
+  const invNames=getInventoryNames().map(n=>n.toLowerCase()),wantedKws=parseKeywords(wanted);
+
+  const budgetPlan=calcDailyBudgetPlan(startDate,days,people);
+  const tracker={
+    lastUsedDay:new Map(),usedCount:new Map(),
+    lastSlotUsed:{breakfast:new Map(),lunch:new Map(),dinner:new Map()},
+    prevDaySlotMain:{breakfast:"",lunch:"",dinner:""},
+    prevDayLunchGenre:"",prevDinnerProtein:"",
+    dayUsedNames:new Set(),dayProteinCounts:{},dayStyles:{},dayVegs:{},dayHasNoodle:false
+  };
+  const recordDish=(dish,dayIdx,slot)=>{
+    if(!dish)return;
+    const m=analyzeDishMeta(dish);
+    tracker.dayUsedNames.add(dish.name);
+    if(dish.name!=="白ごはん"){
+      tracker.lastUsedDay.set(dish.name,dayIdx);
+      tracker.usedCount.set(dish.name,(tracker.usedCount.get(dish.name)||0)+1);
+      tracker.lastSlotUsed[slot].set(dish.name,dayIdx);
+    }
+    if(m.prot!=="none")tracker.dayProteinCounts[m.prot]=(tracker.dayProteinCounts[m.prot]||0)+1;
+    if(m.style!=="other")tracker.dayStyles[m.style]=(tracker.dayStyles[m.style]||0)+1;
+    if(m.style==="noodle")tracker.dayHasNoodle=true;
+    m.vegs.forEach(v=>tracker.dayVegs[v]=(tracker.dayVegs[v]||0)+1);
+  };
+
+  const result=[];let carryOver=0,washokuRiceCount=0,prevBreakfastPan=false;
   for(let i=0;i<days;i++){
-    const{dk,ym}=budgetPlan.dateList[i],baseDayCap=budgetPlan.monthDailyLimit[ym]*people,adj=carryOver>=0?Math.min(baseDayCap*0.2,carryOver):Math.max(-baseDayCap*0.4,carryOver),effectiveDayCap=Math.max(240*people,Math.round(baseDayCap+adj));
-    const budgets={breakfast:Math.max(80*people,Math.round(effectiveDayCap*(budgetPlan.rawB/budgetPlan.rawSum))),lunch:Math.max(100*people,Math.round(effectiveDayCap*(budgetPlan.rawL/budgetPlan.rawSum))),dinner:Math.max(120*people,Math.round(effectiveDayCap*(budgetPlan.rawD/budgetPlan.rawSum)))};
+    const{dk,ym}=budgetPlan.dateList[i],baseDayCap=budgetPlan.monthDailyLimit[ym]*people;
+    const adj=carryOver>=0?Math.min(baseDayCap*0.2,carryOver):Math.max(-baseDayCap*0.4,carryOver);
+    const effectiveDayCap=Math.max(240*people,Math.round(baseDayCap+adj));
+    const budgets={
+      breakfast:Math.max(80*people,Math.round(effectiveDayCap*(budgetPlan.rawB/budgetPlan.rawSum))),
+      lunch:Math.max(100*people,Math.round(effectiveDayCap*(budgetPlan.rawL/budgetPlan.rawSum))),
+      dinner:Math.max(120*people,Math.round(effectiveDayCap*(budgetPlan.rawD/budgetPlan.rawSum)))
+    };
+
+    tracker.dayUsedNames=new Set();tracker.dayProteinCounts={};tracker.dayStyles={};tracker.dayVegs={};tracker.dayHasNoodle=false;
     const menu={},dayTheme=selTheme==="auto"?["和食","和食","洋食","和食","中華"][i%5]:selTheme;
+
     ["breakfast","lunch","dinner"].forEach(slot=>{
-      const sb=budgets[slot],limit=slot==="breakfast"?Math.min(maxTime,15):maxTime,mealTheme=(slot==="dinner"||selTheme!=="auto")?dayTheme:(slot==="breakfast"?(dayTheme==="中華"?"和食":dayTheme):dayTheme),allowHeavy=(slot==="lunch"&&(i%4===2||Math.random()<0.25));
-      let flavoredTurn=false;if(mealTheme==="和食"&&!allowHeavy){flavoredTurn=(washokuRiceCount%6===4);washokuRiceCount++;}
-      const minMain=minCostInCategory("主菜",people,avoid,slot,mealTheme),minSoup=minCostInCategory("汁物",people,avoid,slot,mealTheme),meal={"主食":null,"主菜":null,"副菜":null,"汁物":null,"小鉢":null};
-      meal["主食"]=pickBudgetSafeRecipe("主食",{slot,people,avoid,wanted,maxTime:limit,theme:mealTheme,allowHeavyStaple:allowHeavy,flavoredTurn},Math.max(0,sb-minMain-minSoup),usedNames,recentNames,"",true);
-      const isHeavyStaple=meal["主食"]&&HEAVY_STAPLE_RE.test(meal["主食"].name),rem1=Math.max(0,sb-(meal["主食"]?.budget||0));
-      if(!isHeavyStaple)meal["主菜"]=pickBudgetSafeRecipe("主菜",{slot,people,avoid,wanted,maxTime:limit,theme:mealTheme},Math.max(0,rem1-minSoup),usedNames,recentNames,lastMainProtein,true);
-      meal["汁物"]=pickBudgetSafeRecipe("汁物",{slot,people,avoid,wanted,maxTime:limit,theme:mealTheme},Math.max(0,rem1-(meal["主菜"]?.budget||0)),usedNames,recentNames,"",true);
-      ["主食","主菜","汁物"].forEach(c=>{const p=meal[c];if(p){usedNames.add(p.name);recentNames.push(p.name);if(recentNames.length>15)recentNames.shift();if(c==="主菜"&&p.protein)lastMainProtein=p.protein;}});
+      const sb=budgets[slot],limit=slot==="breakfast"?Math.min(maxTime,15):maxTime;
+      const preferBreakfastBread=(slot==="breakfast"&&!prevBreakfastPan&&(dayTheme==="洋食"||i%3===1));
+      const mealTheme=slot==="breakfast"?(preferBreakfastBread?"洋食":(dayTheme==="中華"?"和食":dayTheme)):(slot==="dinner"||selTheme!=="auto")?dayTheme:dayTheme;
+      const allowHeavy=(slot==="lunch"&&(i%3!==0))||(slot==="dinner"&&i%6===4);
+      let flavoredTurn=false;
+      if(mealTheme==="和食"&&!allowHeavy&&slot!=="breakfast"){flavoredTurn=(washokuRiceCount%5===3);washokuRiceCount++;}
+
+      const minStaple=minCostInCategory("主食",people,avoid,slot,mealTheme,safePool);
+      const minMain=minCostInCategory("主菜",people,avoid,slot,mealTheme,safePool);
+      const minSoup=minCostInCategory("汁物",people,avoid,slot,mealTheme,safePool);
+      const baseOpt={slot,people,avoid,wantedKws,invNames,byCat,dayIdx:i,maxTime:limit,theme:mealTheme,allowHeavyStaple:allowHeavy,flavoredTurn,preferBreakfastBread,hasWesternSoup:false};
+      const meal={"主食":null,"主菜":null,"副菜":null,"汁物":null,"小鉢":null};
+
+      if(slot==="dinner"&&!allowHeavy){
+        meal["主菜"]=pickBalancedRecipe("主菜",baseOpt,Math.max(0,sb-minStaple-minSoup),tracker,true);
+        recordDish(meal["主菜"],i,slot);
+        meal["汁物"]=pickBalancedRecipe("汁物",baseOpt,Math.max(0,sb-minStaple-(meal["主菜"]?.budget||0)),tracker,true);
+        recordDish(meal["汁物"],i,slot);
+        const hasWesternSoup=WESTERN_SOUP_STEW_RE.test([meal["主菜"]?.name||"",meal["汁物"]?.name||""].join(" "));
+        meal["主食"]=pickBalancedRecipe("主食",{...baseOpt,hasWesternSoup},Math.max(0,sb-(meal["主菜"]?.budget||0)-(meal["汁物"]?.budget||0)),tracker,true);
+        recordDish(meal["主食"],i,slot);
+      }else{
+        meal["主食"]=pickBalancedRecipe("主食",baseOpt,Math.max(0,sb-minMain-minSoup),tracker,true);
+        recordDish(meal["主食"],i,slot);
+        const isHeavyStaple=meal["主食"]&&HEAVY_STAPLE_RE.test(meal["主食"].name);
+        const rem1=Math.max(0,sb-(meal["主食"]?.budget||0));
+        if(!isHeavyStaple){
+          meal["主菜"]=pickBalancedRecipe("主菜",baseOpt,Math.max(0,rem1-minSoup),tracker,true);
+          recordDish(meal["主菜"],i,slot);
+        }
+        meal["汁物"]=pickBalancedRecipe("汁物",baseOpt,Math.max(0,rem1-(meal["主菜"]?.budget||0)),tracker,true);
+        recordDish(meal["汁物"],i,slot);
+      }
+
       let rem=sb-((meal["主食"]?.budget||0)+(meal["主菜"]?.budget||0)+(meal["汁物"]?.budget||0));
-      if(rem>0){const s=pickBudgetSafeRecipe("副菜",{slot,people,avoid,wanted,maxTime:limit,theme:mealTheme},rem,usedNames,recentNames,"",false,[meal["主菜"],meal["主食"]]);if(s){meal["副菜"]=s;usedNames.add(s.name);rem-=s.budget;}}
-      if(slot!=="breakfast"&&rem>0){const k=pickBudgetSafeRecipe("小鉢",{slot,people,avoid,wanted,maxTime:limit,theme:mealTheme},rem,usedNames,recentNames,"",false,[meal["主菜"],meal["副菜"],meal["主食"]]);if(k){meal["小鉢"]=k;usedNames.add(k.name);}}
+      if(rem>0){
+        const s=pickBalancedRecipe("副菜",{...baseOpt,avoidRecipes:[meal["主菜"],meal["主食"]]},rem,tracker,false);
+        if(s){meal["副菜"]=s;recordDish(s,i,slot);rem-=s.budget;}
+      }
+      if(slot!=="breakfast"&&rem>0){
+        const k=pickBalancedRecipe("小鉢",{...baseOpt,avoidRecipes:[meal["主菜"],meal["副菜"],meal["主食"]]},rem,tracker,false);
+        if(k){meal["小鉢"]=k;recordDish(k,i,slot);}
+      }
+
+      if(slot==="breakfast")prevBreakfastPan=Boolean(meal["主食"]&&analyzeDishMeta(meal["主食"]).isPan);
+      if(slot==="lunch")tracker.prevDayLunchGenre=analyzeDishMeta(meal["主食"]||meal["主菜"]||{}).lunchGenre||"";
+      const mainP=analyzeDishMeta(meal["主菜"]||meal["主食"]||{}).prot;
+      if(mainP&&mainP!=="none"){tracker.prevDaySlotMain[slot]=mainP;if(slot==="dinner")tracker.prevDinnerProtein=mainP;}
       menu[slot]=meal;
     });
+
     let actualDayCost=0;["breakfast","lunch","dinner"].forEach(t=>MEAL_CATEGORIES.forEach(c=>{actualDayCost+=(menu[t]?.[c]?.budget||0);}));
     carryOver+=(baseDayCap-actualDayCost);
     result.push({id:uid(),date:dk,people,theme:dayTheme,menu,budgets,monthlyLimit:budgetPlan.monthlyLimit,considerRemaining:budgetPlan.considerRem});
   }
-  currentMealResult=result;renderMealResult();alert(`${days}日分（${people}人分）の献立を作成しました！`);
+  currentMealResult=result;renderMealResult();
+  alert(`${days}日分（${people}人分）のバランス献立を作成しました！`);
 }
 document.getElementById("makeLocalPlan")?.addEventListener("click",generateLocalPlan);
 
@@ -3207,24 +3560,26 @@ function swapMealDish(dayIdx,slot,cat){
   const day=currentMealResult[dayIdx];if(!day)return;
   const budgets=day.budgets||getSlotBudgets(day.people),slotBudget=budgets[slot],otherCost=MEAL_CATEGORIES.filter(c=>c!==cat).reduce((s,c)=>s+(day.menu[slot]?.[c]?.budget||0),0),maxAllowed=Math.max(0,slotBudget-otherCost);
   const cur=day.menu[slot]?.[cat],avoid=getEffectiveAvoid(document.getElementById("mealAvoid").value.trim()),wanted=document.getElementById("mealWanted").value.trim();
+  const hasWesternSoup=WESTERN_SOUP_STEW_RE.test([day.menu[slot]?.["主菜"]?.name||"",day.menu[slot]?.["汁物"]?.name||""].join(" "));
   let pool=getAllRecipePool().filter(r=>r.category===cat&&r.name!==cur?.name&&!DRINK_RE.test(r.name)&&!SIMPLE_EGG_RE.test(r.name)&&isRecipeAllergySafe(r,avoid)&&estimateCostForPeople(r,day.people)<=maxAllowed);
   if(slot==="breakfast"&&cat==="主食")pool=pool.filter(r=>!HEAVY_MORNING_RE.test(r.name));
-  if(slot==="dinner"&&cat==="主食"&&day.theme==="和食")pool=pool.filter(r=>!PAN_ONIGIRI_RE.test(r.name));
+  if(slot==="dinner"&&cat==="主食")pool=pool.filter(r=>allowDinnerStapleRecipe(r,day.theme,hasWesternSoup));
   if((slot==="lunch"||slot==="dinner")&&cat==="主菜")pool=pool.filter(r=>r.protein==="meat"||r.protein==="fish"||MEAT_FISH_RE.test(r.name));
   if(!pool.length)return alert(`アレルギー・上限予算（残り${formatYen(maxAllowed)}）内で変更できる別の「${cat}」がありません。`);
   pool.sort((a,b)=>(countWantedMatches(b,wanted)-countWantedMatches(a,wanted))+(recipeUsesInventory(b).length-recipeUsesInventory(a).length)+(Math.random()-0.5)*10);
   const picked=pool[Math.floor(Math.random()*Math.min(4,pool.length))];
-  day.menu[slot][cat]={...picked,people:day.people,budget:estimateCostForPeople(picked,day.people),nutrition:getRecipeNutrition(picked)};renderMealResult();
+  day.menu[slot][cat]={...picked,basePeople:getRecipeBasePeople(picked),people:day.people,budget:estimateCostForPeople(picked,day.people),nutrition:getRecipeNutrition(picked)};renderMealResult();
 }
 
 document.getElementById("makePlan")?.addEventListener("click",async()=>{
   const endpoint=localStorage.getItem(STORAGE.aiEndpoint)||"",code=localStorage.getItem(STORAGE.aiCode)||"";
   if(!endpoint||!code){if(confirm("AI連携が未設定です。内蔵の料理百科から今すぐ作成しますか？"))generateLocalPlan();return;}
   const btn=document.getElementById("makePlan"),old=btn.textContent;btn.disabled=true;let sec=0,doneChunks=0;
-  const totalDays=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||30)),chunks=[];for(let off=0;off<totalDays;off+=4)chunks.push({off,days:Math.min(4,totalDays-off)});
-  const upd=()=>{btn.textContent=`AIで高速作成中… (${doneChunks}/${chunks.length}回完了・${sec}秒)`;};upd();const timer=setInterval(()=>{sec++;upd();},1000);
+  const totalDays=Math.min(49,Math.max(1,Number(document.getElementById("mealDays").value)||30)),chunks=[];
+  for(let off=0;off<totalDays;off+=7)chunks.push({off,days:Math.min(7,totalDays-off)});
+  const upd=()=>{btn.textContent=`AIで超高速作成中… (${doneChunks}/${chunks.length}回完了・${sec}秒)`;};upd();const timer=setInterval(()=>{sec++;upd();},1000);
   try{
-    const people=Math.min(40,Math.max(1,Number(document.getElementById("mealPeople").value)||4)),startDate=document.getElementById("mealStartDate").value||todayString();
+    const people=Math.min(40,Math.max(1,Math.round(Number(document.getElementById("mealPeople").value)||4))),startDate=document.getElementById("mealStartDate").value||todayString();
     const budgetPlan=calcDailyBudgetPlan(startDate,totalDays,people),avgDailyPerPerson=Math.round(budgetPlan.dateList.reduce((s,x)=>s+budgetPlan.monthDailyLimit[x.ym],0)/totalDays);
     const budgets={breakfast:Math.max(80,Math.round(avgDailyPerPerson*(budgetPlan.rawB/budgetPlan.rawSum))),lunch:Math.max(100,Math.round(avgDailyPerPerson*(budgetPlan.rawL/budgetPlan.rawSum))),dinner:Math.max(120,Math.round(avgDailyPerPerson*(budgetPlan.rawD/budgetPlan.rawSum)))};
     const slotBudgets={breakfast:budgets.breakfast*people,lunch:budgets.lunch*people,dinner:budgets.dinner*people};
@@ -3233,8 +3588,8 @@ document.getElementById("makePlan")?.addEventListener("click",async()=>{
     const wanted=document.getElementById("mealWanted").value.trim(),maxTime=Number(document.getElementById("mealTime").value)||30,theme=document.getElementById("mealTheme")?.value||"auto";
     const pantry=inventory.filter(x=>Number(x.amount)>0).map(x=>({name:x.name,amount:x.amount,unit:x.unit})),expiry={};inventory.filter(x=>x.expiry).forEach(x=>expiry[x.name]=x.expiry);
     const previous=mealPlans.slice(-14).flatMap(d=>Object.values(d.menu||{}).flatMap(m=>Object.values(m||{}).filter(Boolean).map(r=>r.name))).slice(-35),existing=recipes.slice(0,25).map(r=>({name:r.name,category:r.category}));
-    const callChunk=async c=>{const r=await fetch(endpoint.replace(/\/$/,"")+"/plan",{method:"POST",headers:{"Content-Type":"application/json","X-App-Code":code},body:JSON.stringify({days:c.days,people,budgets,theme,avoid:avoid.concat(maxTime?[`調理時間${maxTime}分以内`]:[]),wanted:`${wanted} (和食のご飯は基本白ごはん・1ヶ月1人${budgetPlan.monthlyLimit}円以内)`.trim(),existing,previous:previous.slice(-30),pantry,expiry})});const d=await r.json();if(!r.ok)throw new Error(d.error||`献立作成失敗 (${r.status})`);if(!Array.isArray(d.days)||d.days.length<c.days)throw new Error("必要日数が返りませんでした。");doneChunks++;upd();return{off:c.off,days:d.days.slice(0,c.days)};};
-    const responses=[await callChunk(chunks[0])];for(let i=1;i<chunks.length;i+=4){responses.push(...await Promise.all(chunks.slice(i,i+4).map(callChunk)));}
+    const callChunk=async c=>{const r=await fetch(endpoint.replace(/\/$/,"")+"/plan",{method:"POST",headers:{"Content-Type":"application/json","X-App-Code":code},body:JSON.stringify({days:c.days,people,budgets,theme,avoid:avoid.concat(maxTime?[`調理時間${maxTime}分以内`]:[]),wanted:`${wanted} (和食・洋食・中華の定食の基本は白ごはん・夕食の主食はパンやトースト禁止で洋風スープ時のみ例外可・朝昼夕の食材被り禁止・1ヶ月1人${budgetPlan.monthlyLimit}円以内)`.trim(),existing,previous:previous.slice(-30),pantry,expiry})});const d=await r.json();if(!r.ok)throw new Error(d.error||`献立作成失敗 (${r.status})`);if(!Array.isArray(d.days)||d.days.length<c.days)throw new Error("必要日数が返りませんでした。");doneChunks++;upd();return{off:c.off,days:d.days.slice(0,c.days)};};
+    const responses=[];for(let i=0;i<chunks.length;i+=5){responses.push(...await Promise.all(chunks.slice(i,i+5).map(callChunk)));}
     const courseMap={staple:"主食",main:"主菜",side:"副菜",soup:"汁物",kobachi:"小鉢"},dateBase=new Date(startDate+"T00:00:00"),allGenerated=[];
     responses.sort((a,b)=>a.off-b.off).forEach(chunk=>chunk.days.forEach((row,idx)=>{
       const date=new Date(dateBase);date.setDate(date.getDate()+chunk.off+idx);const menu={},rowTheme=row.theme||(theme==="auto"?"日替わり":theme);
@@ -3246,13 +3601,15 @@ document.getElementById("makePlan")?.addEventListener("click",async()=>{
           const ingredients=(dish.ingredients||[]).map(x=>`${x.name} ${x.amount||""}`.trim()).join("\n");
           if(!isRecipeAllergySafe({name:dish.name||"",ingredients},getEffectiveAvoid(rawAvoid)))return;
           const realCost=calcRealisticCostFor4(ingredients,(Number(dish.cost_for_4)||200)),nut=calcNutritionFromIngredients(ingredients,people,dish.name,cat);
-          const recipe={id:uid(),name:dish.name||"料理",category:cat,people,ingredients,steps:Array.isArray(dish.steps)?dish.steps.join("\n"):String(dish.steps||""),time:Number(dish.minutes||0),budget:Math.round(realCost*people/4),nutrition:nut,rating:0,memo:dish.tip||"",photo:null,videoUrl:"",sourceUrl:dish.source_url||"",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null,generatedByAI:true};
+          const recipe={id:uid(),name:dish.name||"料理",category:cat,people,basePeople:people,ingredients,steps:Array.isArray(dish.steps)?dish.steps.join("\n"):String(dish.steps||""),time:Number(dish.minutes||0),budget:Math.round(realCost*people/4),nutrition:nut,rating:0,memo:dish.tip||"",photo:null,videoUrl:"",sourceUrl:dish.source_url||"",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),cookedCount:0,lastCooked:null,generatedByAI:true};
           if(!menu[t][cat])menu[t][cat]=recipe;
         });
-        if(!menu[t]["主食"]){const safeSt=pickBudgetSafeRecipe("主食",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wanted:"",maxTime:30,theme:rowTheme,allowHeavyStaple:false,flavoredTurn:false},slotBudgets[t],new Set(),[], "",true);if(safeSt)menu[t]["主食"]=safeSt;}
+        const hasWesternSoup=WESTERN_SOUP_STEW_RE.test([menu[t]["主菜"]?.name||"",menu[t]["汁物"]?.name||""].join(" "));
+        if(t==="dinner"&&menu[t]["主食"]&&!allowDinnerStapleRecipe(menu[t]["主食"],rowTheme,hasWesternSoup))menu[t]["主食"]=null;
+        if(!menu[t]["主食"]){const safeSt=pickBalancedRecipe("主食",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wantedKws:[],invNames:[],dayIdx:chunk.off+idx,maxTime:30,theme:rowTheme,allowHeavyStaple:false,flavoredTurn:false,hasWesternSoup},slotBudgets[t],null,true);if(safeSt)menu[t]["主食"]=safeSt;}
         if(menu[t]["主食"]&&HEAVY_STAPLE_RE.test(menu[t]["主食"].name))menu[t]["主菜"]=null;
-        else if(!menu[t]["主菜"]){const safeMn=pickBudgetSafeRecipe("主菜",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wanted:"",maxTime:30,theme:rowTheme},slotBudgets[t],new Set(),[], "",true);if(safeMn)menu[t]["主菜"]=safeMn;}
-        if(!menu[t]["汁物"]){const safeSp=pickBudgetSafeRecipe("汁物",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wanted:"",maxTime:30,theme:rowTheme},slotBudgets[t],new Set(),[], "",true);if(safeSp)menu[t]["汁物"]=safeSp;}
+        else if(!menu[t]["主菜"]){const safeMn=pickBalancedRecipe("主菜",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wantedKws:[],invNames:[],dayIdx:chunk.off+idx,maxTime:30,theme:rowTheme},slotBudgets[t],null,true);if(safeMn)menu[t]["主菜"]=safeMn;}
+        if(!menu[t]["汁物"]){const safeSp=pickBalancedRecipe("汁物",{slot:t,people,avoid:getEffectiveAvoid(rawAvoid),wantedKws:[],invNames:[],dayIdx:chunk.off+idx,maxTime:30,theme:rowTheme},slotBudgets[t],null,true);if(safeSp)menu[t]["汁物"]=safeSp;}
         MEAL_CATEGORIES.forEach(c=>{if(!menu[t][c])menu[t][c]=null;});
       });
       allGenerated.push({id:uid(),date:dateKey(date),people,theme:rowTheme,menu,budgets:slotBudgets,monthlyLimit:budgetPlan.monthlyLimit,considerRemaining:budgetPlan.considerRem});
@@ -3270,6 +3627,7 @@ function getDayNutritionSummary(dayPlan){
 
 function renderMealResult(){
   const target=document.getElementById("mealResult");if(!target)return;
+  if(typeof _nutDishReg!=="undefined"){for(const k of _nutDishReg.keys()){if(k.startsWith("d_"))_nutDishReg.delete(k);}}
   if(!currentMealResult.length){target.innerHTML="<p class='muted'>献立がまだありません。</p>";return;}
   const names={breakfast:"🌅 朝食",lunch:"☀️ 昼食",dinner:"🌙 夕食"};let totalPlanCost=0;const dayNuts=[];
   currentMealResult.forEach(day=>{["breakfast","lunch","dinner"].forEach(t=>MEAL_CATEGORIES.forEach(c=>{totalPlanCost+=(day.menu[t]?.[c]?.budget||0);}));dayNuts.push(getDayNutritionSummary(day).total);});
@@ -3306,7 +3664,6 @@ document.getElementById("showMealPrepPlanBtn")?.addEventListener("click",()=>{
   box.innerHTML=`<div class="notice"><strong>🔪 事前仕込み・下ごしらえ段取りまとめ（直近${sourceDays.length}日分）</strong><br>${topVeg.length?`・<strong>野菜のまとめ切り＆冷凍：</strong>${topVeg.map(([n,c])=>`${escapeHTML(n)}(${c}回登場)`).join("、")}は最初にまとめてカットすると平日5分短縮！<br>`:""}${topMeat.length?`・<strong>お肉の下味冷凍：</strong>${topMeat.map(([n,c])=>`${escapeHTML(n)}(${c}回登場)`).join("、")}は小分けにして下味冷凍しておくと焼くだけで完成します。`:""}</div>`;
 });
 
-/* スリム買い物リスト（単位統一換算・手羽先重量修正・代替品・残り少し補充） */
 const PACK_CONVERSION={"ウインナー":{perPack:8,unit:"袋"},"ちくわ":{perPack:5,unit:"袋"},"ハム":{perPack:5,unit:"パック"},"ベーコン":{perPack:5,unit:"パック"},"油揚げ":{perPack:3,unit:"袋"},"厚揚げ":{perPack:2,unit:"パック"},"食パン":{perPack:6,unit:"斤"},"クロワッサン":{perPack:4,unit:"袋"},"ロールパン":{perPack:6,unit:"袋"},"納豆":{perPack:3,unit:"セット(3P)"},"梅干し":{perPack:12,unit:"パック"},"大葉":{perPack:10,unit:"パック"},"ミニトマト":{perPack:15,unit:"パック"},"しめじ":{perPack:1,unit:"パック"},"えのき":{perPack:1,unit:"パック"},"舞茸":{perPack:1,unit:"パック"},"しいたけ":{perPack:6,unit:"パック"},"ピーマン":{perPack:5,unit:"袋"},"きゅうり":{perPack:3,unit:"袋"},"にんじん":{perPack:3,unit:"袋"},"玉ねぎ":{perPack:3,unit:"袋"},"じゃがいも":{perPack:4,unit:"袋"},"長ねぎ":{perPack:2,unit:"袋"},"トマト":{perPack:3,unit:"パック"},"鮭切り身":{perPack:4,unit:"パック"},"さば切り身":{perPack:4,unit:"パック"},"ぶり切り身":{perPack:4,unit:"パック"},"白身魚切り身":{perPack:4,unit:"パック"},"パスタ":{perPack:400,unit:"袋"},"そうめん":{perPack:300,unit:"袋"},"マカロニ":{perPack:150,unit:"袋"},"ラザニアシート":{perPack:8,unit:"箱"},"チーズ":{perPack:150,unit:"袋"},"バター":{perPack:150,unit:"箱"},"カレールウ":{perPack:1,unit:"箱"},"シチュールウ":{perPack:1,unit:"箱"}};
 let openBuyId=null,shoppingOneHand=false;
 document.getElementById("shoppingOneHandBtn")?.addEventListener("click",()=>{shoppingOneHand=!shoppingOneHand;document.getElementById("shoppingListCard")?.classList.toggle("shopping-onehand",shoppingOneHand);const b=document.getElementById("shoppingOneHandBtn");if(b){b.classList.toggle("active",shoppingOneHand);b.textContent=shoppingOneHand?"✅ 片手モード中（解除）":"📱 スーパー片手モード";}});
@@ -3337,7 +3694,11 @@ function buildShoppingFromPlans(){
     else return;
   }
   const rawMap=new Map();
-  targetPlans.forEach(day=>Object.values(day.menu||{}).forEach(meal=>Object.values(meal||{}).forEach(r=>{if(!r)return;extractIngredients(r.ingredients).forEach(l=>{const item=parseIngredientLine(l);if(!item||!item.name||IGNORE_FOODS.has(item.name)||item.amount===0)return;if(!rawMap.has(item.name))rawMap.set(item.name,[]);rawMap.get(item.name).push(item);});})));
+  targetPlans.forEach(day=>Object.values(day.menu||{}).forEach(meal=>Object.values(meal||{}).forEach(r=>{
+    if(!r)return;
+    const scaledIng=scaleIngredientsText(r.ingredients||"",getRecipeBasePeople(r),Number(r.people||day.people||4));
+    extractIngredients(scaledIng).forEach(l=>{const item=parseIngredientLine(l);if(!item||!item.name||IGNORE_FOODS.has(item.name)||item.amount===0)return;if(!rawMap.has(item.name))rawMap.set(item.name,[]);rawMap.get(item.name).push(item);});
+  })));
   const next=[],pushItem=(name,amount,unit,extra={})=>{const est=calcShoppingItemPrice(name,amount,unit);next.push({id:uid(),name,amount,unit,estPrice:est.price,priceSource:est.source,checked:false,purchased:false,price:0,...extra});};
   rawMap.forEach((entries,name)=>{
     if(PANTRY_SEASONING_RE.test(name)){if(hasUsableStock(name))return;pushItem(name,1,BOTTLE_RE.test(name)?"本":"袋・個");return;}
@@ -3345,14 +3706,13 @@ function buildShoppingFromPlans(){
     if(name==="卵"){const nd=entries.reduce((s,e)=>s+(e.unit.includes("パック")?e.amount*10:e.amount),0),st=inventory.filter(s=>canonFoodName(s.name)==="卵"&&Number(s.amount)>0).reduce((s,e)=>s+(String(e.unit||"").includes("パック")?Number(e.amount)*10:Number(e.amount)),0),rm=Math.max(0,nd-st);if(rm>0)pushItem("卵",Math.ceil(rm/10),"パック");return;}
     if(MEAT_ITEMS.has(name)){const ng=entries.reduce((s,e)=>s+toMeatGrams(e.amount,e.unit),0),sg=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,e)=>s+toMeatGrams(Number(e.amount),e.unit||"g"),0),rg=Math.max(0,ng-sg);if(rg>0)pushItem(name,Math.ceil(rg/100)*100,"g");return;}
     if(PACK_CONVERSION[name]){const cfg=PACK_CONVERSION[name],nd=entries.reduce((s,e)=>s+(e.unit===cfg.unit?e.amount*cfg.perPack:e.amount),0),st=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,x)=>s+(x.unit===cfg.unit?Number(x.amount)*cfg.perPack:Number(x.amount)),0),rm=Math.max(0,nd-st);if(rm>0)pushItem(name,Math.max(1,Math.ceil(rm/cfg.perPack)),cfg.unit);return;}
-    /* 異なる単位混在を防ぐため、グラム変換できる場合は主単位またはmlに統一合算 */
     const dbMap=NUTRITION_DB[name]?.[5],primaryUnit=dbMap?Object.keys(dbMap)[0]:null,primaryGrams=primaryUnit?dbMap[primaryUnit]:null;
     const isLiquid=/(牛乳|豆乳|生クリーム|ジュース|サイダー|コーヒー|カルピス)/.test(name);
     if(isLiquid){
       const needMl=entries.reduce((s,e)=>{const g=unitToGrams(name,e.amount,e.unit);return s+(g!=null?g:e.amount*200);},0);
       const stockMl=inventory.filter(s=>canonFoodName(s.name)===name&&Number(s.amount)>0).reduce((s,x)=>{const g=unitToGrams(name,Number(x.amount),x.unit||"ml");return s+(g!=null?g:Number(x.amount)*1000);},0);
-      const remMl=Math.max(0,needMl-stockMl);
-      if(remMl>0)pushItem(name,Math.max(1,Math.ceil(remMl/1000)),"本(1L)");
+      const remMl=Math.max(0,needMl-stockMl),packSize=name==="生クリーム"?200:1000,packLbl=name==="生クリーム"?"パック(200ml)":"本(1L)";
+      if(remMl>0)pushItem(name,Math.max(1,Math.ceil(remMl/packSize)),packLbl);
       return;
     }
     const us={};entries.forEach(e=>{const cu=(e.unit==="枚"&&/^(キャベツ|白菜|レタス)$/.test(name))?"玉":e.unit;if(cu&&cu!=="cm"&&cu!=="かけ")us[cu]=(us[cu]||0)+1;});
@@ -3485,7 +3845,6 @@ function addPurchaseToInventory(p){
   else{inventory.unshift({id:uid(),name:cn,amount:amt,unit:su,expiry:"",category:"その他",stockLevel:"",source:p.gift?"もらいもの":"購入",price:Number(p.price)||0,createdAt:p.date||todayString()});}
 }
 
-/* 家族シェア用テキスト出力（予想金額付き買い物リスト）・予定・ToDo連携 */
 function formatShoppingChecklistText(withPrice=false){
   const rem=shopping.filter(x=>!x.checked);if(!rem.length)return"";
   const order=["🥩 肉・魚","🥬 野菜・その他","🥚 卵・豆腐・乳製品","🍚 お米・パン・麺","🧂 調味料・乾物・缶詰"],grp={};order.forEach(g=>grp[g]=[]);
@@ -3557,10 +3916,7 @@ document.getElementById("pushStaplesToShoppingBtn")?.addEventListener("click",()
   });
   persistAll();renderShopping();renderHome();alert(cnt?`定番品 ${cnt}品を買い物リストに追加しました！`:"追加対象の新しい定番品はありませんでした。");
 });
-<!-- === 修正版 PART 9/10 ここまで === -->
 
-<!-- === 修正版 PART 10/10 ここから === -->
-/* 節約カウンター・冷蔵庫使い切り提案・おみくじ */
 function addSavedMoney(amt){
   const v=Math.max(0,Math.round(Number(amt)||0));if(!v)return;
   const ym=todayString().slice(0,7);savedMoney.total=(Number(savedMoney.total)||0)+v;savedMoney.months=savedMoney.months||{};savedMoney.months[ym]=(Number(savedMoney.months[ym])||0)+v;
@@ -3600,7 +3956,6 @@ document.getElementById("homeOmikujiBtn")?.addEventListener("click",()=>{
   }
 });
 
-/* カレンダー・1週間栄養グラフ・不足リカバリー提案・家族LINE出力 */
 const JP_EVENTS={"01-01":["🎍","お正月・お雑煮"],"01-07":["🌿","七草がゆ"],"02-03":["👹","節分・恵方巻"],"03-03":["🎎","ひな祭り・ちらし寿司"],"05-05":["🎏","こどもの日・柏餅"],"07-24":["🐟","土用の丑・うなぎ"],"09-15":["🌕","十五夜・月見団子"],"10-31":["🎃","ハロウィン・かぼちゃ"],"12-22":["❄️","冬至・かぼちゃ"],"12-24":["🎄","クリスマス・チキン"],"12-25":["🎄","クリスマス"],"12-31":["🍜","大晦日・年越しそば"]};
 function getWeekDates(anchor){const base=new Date(anchor);base.setHours(0,0,0,0);const start=new Date(base);start.setDate(base.getDate()-base.getDay());const list=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);list.push({d,dk:dateKey(d)});}return list;}
 function buildNutritionAdvice(avg,pfc,targetKcal,targetSalt){
@@ -3634,10 +3989,10 @@ function addRecommendedDishToDate(dishName,targetDk){
   const dk=targetDk||todayString();let plan=mealPlans.find(p=>p.date===dk);
   if(!plan){
     const ppl=Number(document.getElementById("mealPeople")?.value)||4,wr=PRESET_RECIPES[0];
-    plan={id:uid(),date:dk,people:ppl,theme:"和食",menu:{breakfast:{},lunch:{},dinner:{"主食":{...wr,people:ppl,budget:estimateCostForPeople(wr,ppl)}}}};
+    plan={id:uid(),date:dk,people:ppl,theme:"和食",menu:{breakfast:{},lunch:{},dinner:{"主食":{...wr,basePeople:4,people:ppl,budget:estimateCostForPeople(wr,ppl)}}}};
     mealPlans.push(plan);
   }
-  const ppl=plan.people||4,dish={...base,people:ppl,budget:estimateCostForPeople(base,ppl),nutrition:getRecipeNutrition(base)};
+  const ppl=plan.people||4,dish={...base,basePeople:getRecipeBasePeople(base),people:ppl,budget:estimateCostForPeople(base,ppl),nutrition:getRecipeNutrition(base)};
   plan.menu=plan.menu||{};plan.menu.dinner=plan.menu.dinner||{};
   const slotCat=["主菜","副菜","小鉢","汁物"].includes(dish.category)?dish.category:"副菜";
   if(slotCat==="副菜"&&plan.menu.dinner["副菜"]&&!plan.menu.dinner["小鉢"])plan.menu.dinner["小鉢"]=dish;
@@ -3645,19 +4000,20 @@ function addRecommendedDishToDate(dishName,targetDk){
   persistAll();renderAll();alert(`「${dish.name}」を ${formatDateJP(dk)} の夕食に追加しました！`);
 }
 function renderWeeklyNutrition(){
-  const week=getWeekDates(nutWeekAnchor),wTitle=document.getElementById("nutWeekTitle");
+  const week=getWeekDates(nutWeekAnchor),wTitle=document.getElementById("nutWeekTitle"),selDk=dateKey(selectedCalendarDate);
   if(wTitle)wTitle.textContent=`${week[0].d.getMonth()+1}/${week[0].d.getDate()} 〜 ${week[6].d.getMonth()+1}/${week[6].d.getDate()}（1人分の栄養バランス）`;
   const wdays=["日","月","火","水","木","金","土"],rows=week.map((w,i)=>{const plan=mealPlans.find(x=>x.date===w.dk);return{...w,wd:wdays[i],plan,dn:plan?getDayNutritionSummary(plan):null};});
   const activeRows=rows.filter(r=>r.dn&&r.dn.total.kcal>0),calBox=document.getElementById("calendarWeeklyNutrition"),homeBox=document.getElementById("homeWeeklyNutrition");
-  if(!activeRows.length){const empty=`<p class="muted">この週（${week[0].d.getMonth()+1}/${week[0].d.getDate()}〜）の保存献立はまだありません。</p>`;if(calBox)calBox.innerHTML=empty;if(homeBox)homeBox.innerHTML=empty;return;}
+  const periodBar=`<div class="row" style="margin:6px 0 8px;gap:5px"><button type="button" class="mini-btn primary" onclick="openPeriodNutritionModal('week','${selDk}')">📊 朝昼夕・週・月・年別を比較</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('month','${selDk}')">🗓 今月の平均</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('monthlyCmp','${selDk}')">📈 月ごと比較</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('yearlyCmp','${selDk}')">📆 年ごと比較</button></div>`;
+  if(!activeRows.length){const empty=`${periodBar}<p class="muted">この週（${week[0].d.getMonth()+1}/${week[0].d.getDate()}〜）の保存献立はまだありません。</p>`;if(calBox)calBox.innerHTML=empty;if(homeBox)homeBox.innerHTML=empty;return;}
   const tot=sumNutrition(activeRows.map(r=>r.dn.total)),cnt=activeRows.length;
   const avg={kcal:Math.round(tot.kcal/cnt),protein:Number((tot.protein/cnt).toFixed(1)),fat:Number((tot.fat/cnt).toFixed(1)),carbs:Number((tot.carbs/cnt).toFixed(1)),salt:Number((tot.salt/cnt).toFixed(1)),veg:Math.round(tot.veg/cnt),calcium:Math.round(tot.calcium/cnt),iron:Number((tot.iron/cnt).toFixed(1))};
   const pfc=calcPFCRatio(avg),targetKcal=Number(familyProfile?.targetKcal)||2000,targetSalt=Number(familyProfile?.targetSalt)||7.5,maxChartKcal=Math.max(targetKcal+400,2400,...rows.map(r=>r.dn?.total.kcal||0)),targetBottomPct=Math.min(96,Math.round((targetKcal/maxChartKcal)*100));
-  const chartHTML=`<div class="week-bar-chart"><div class="week-target-line" style="bottom:${(36+targetBottomPct*1.02).toFixed(1)}px"><span class="week-target-lbl">目標 ${targetKcal}kcal</span></div>${rows.map(r=>{const totK=r.dn?.total.kcal||0,bPct=Math.round(((r.dn?.breakfast.kcal||0)/maxChartKcal)*100),lPct=Math.round(((r.dn?.lunch.kcal||0)/maxChartKcal)*100),dPct=Math.round(((r.dn?.dinner.kcal||0)/maxChartKcal)*100),isSel=r.dk===dateKey(selectedCalendarDate);return`<div class="week-bar-col" style="cursor:pointer" onclick="selectCalendarDate('${r.dk}')"><div class="week-bar-val">${totK?totK:"-"}</div><div class="week-bar-track" style="${isSel?"outline:2px solid var(--terra)":""}"><div class="week-seg-b" style="height:${bPct}%"></div><div class="week-seg-l" style="height:${lPct}%"></div><div class="week-seg-d" style="height:${dPct}%"></div></div><div class="week-bar-day" style="${r.wd==="日"?"color:#b44d2a":r.wd==="土"?"color:#455b75":""}">${r.d.getDate()}(${r.wd})</div><div class="week-bar-sub">${r.dn?`菜${r.dn.total.veg}g`:""}</div></div>`;}).join("")}</div><div class="row small" style="justify-content:center;gap:12px;margin-bottom:6px"><span><span class="pfc-dot" style="background:#e7c578"></span>朝</span><span><span class="pfc-dot" style="background:#7ea06f"></span>昼</span><span><span class="pfc-dot" style="background:#c77d63"></span>夕</span><span>（棒をタップでその日を表示）</span></div>`;
+  const chartHTML=`<div class="week-bar-chart"><div class="week-target-line" style="bottom:${(36+targetBottomPct*1.02).toFixed(1)}px"><span class="week-target-lbl">目標 ${targetKcal}kcal</span></div>${rows.map(r=>{const totK=r.dn?.total.kcal||0,bPct=Math.round(((r.dn?.breakfast.kcal||0)/maxChartKcal)*100),lPct=Math.round(((r.dn?.lunch.kcal||0)/maxChartKcal)*100),dPct=Math.round(((r.dn?.dinner.kcal||0)/maxChartKcal)*100),isSel=r.dk===selDk;return`<div class="week-bar-col" style="cursor:pointer" onclick="selectCalendarDate('${r.dk}')"><div class="week-bar-val">${totK?totK:"-"}</div><div class="week-bar-track" style="${isSel?"outline:2px solid var(--terra)":""}"><div class="week-seg-b" style="height:${bPct}%"></div><div class="week-seg-l" style="height:${lPct}%"></div><div class="week-seg-d" style="height:${dPct}%"></div></div><div class="week-bar-day" style="${r.wd==="日"?"color:#b44d2a":r.wd==="土"?"color:#455b75":""}">${r.d.getDate()}(${r.wd})</div><div class="week-bar-sub">${r.dn?`菜${r.dn.total.veg}g`:""}</div></div>`;}).join("")}</div><div class="row small" style="justify-content:center;gap:12px;margin-bottom:6px"><span><span class="pfc-dot" style="background:#e7c578"></span>朝</span><span><span class="pfc-dot" style="background:#7ea06f"></span>昼</span><span><span class="pfc-dot" style="background:#c77d63"></span>夕</span><span>（棒をタップでその日を表示）</span></div>`;
   const tom=new Date();tom.setDate(tom.getDate()+1);const tomDk=dateKey(tom);
   const rec=getNutritionRecoveryCandidates(avg,pfc,targetSalt);
   const recoveryHTML=rec?`<div class="recovery-box"><strong>🥦 不足を補うおすすめリカバリー料理（アレルギー考慮済み）</strong><div style="margin-top:5px">${rec.items.map(it=>`<div class="expiry-row"><span><strong>${escapeHTML(it.r.name)}</strong> <span class="small">(${escapeHTML(it.reason||"バランス補完")})</span></span><button type="button" class="mini-btn primary" data-dish-name="${escapeHTML(it.r.name)}" onclick="addRecommendedDishToDate(this.dataset.dishName,'${tomDk}')">➕ 明日の夕飯に追加</button></div>`).join("")}</div></div>`:"";
-  const statsHTML=`<div class="week-nut-summary"><div class="week-nut-stat"><span class="lbl">平均カロリー</span><strong>${avg.kcal}kcal</strong></div><div class="week-nut-stat"><span class="lbl">たんぱく質</span><strong>${avg.protein}g</strong></div><div class="week-nut-stat"><span class="lbl">脂質</span><strong>${avg.fat}g</strong></div><div class="week-nut-stat"><span class="lbl">炭水化物</span><strong>${avg.carbs}g</strong></div><div class="week-nut-stat"><span class="lbl">平均塩分</span><strong>${avg.salt}g</strong></div><div class="week-nut-stat"><span class="lbl">平均野菜</span><strong>${avg.veg}g</strong></div></div><div class="nut-box"><div class="row" style="justify-content:space-between"><strong class="small">⚖️ 週間平均 PFCバランス</strong><span class="small">${cnt}日分の平均</span></div>${renderPFCBarHTML(avg)}</div><div class="notice" style="margin-top:8px">🩺 <strong>週間バランス診断：</strong>${escapeHTML(buildNutritionAdvice(avg,pfc,targetKcal,targetSalt))}</div>${recoveryHTML}`;
+  const statsHTML=`${periodBar}<div class="week-nut-summary"><div class="week-nut-stat"><span class="lbl">平均カロリー</span><strong>${avg.kcal}kcal</strong></div><div class="week-nut-stat"><span class="lbl">たんぱく質</span><strong>${avg.protein}g</strong></div><div class="week-nut-stat"><span class="lbl">脂質</span><strong>${avg.fat}g</strong></div><div class="week-nut-stat"><span class="lbl">炭水化物</span><strong>${avg.carbs}g</strong></div><div class="week-nut-stat"><span class="lbl">平均塩分</span><strong>${avg.salt}g</strong></div><div class="week-nut-stat"><span class="lbl">平均野菜</span><strong>${avg.veg}g</strong></div></div><div class="nut-box"><div class="row" style="justify-content:space-between"><strong class="small">⚖️ 週間平均 PFCバランス</strong><span class="small">${cnt}日分の平均</span></div>${renderPFCBarHTML(avg)}</div><div class="notice" style="margin-top:8px">🩺 <strong>週間バランス診断：</strong>${escapeHTML(buildNutritionAdvice(avg,pfc,targetKcal,targetSalt))}</div>${recoveryHTML}`;
   if(calBox)calBox.innerHTML=statsHTML+chartHTML;if(homeBox)homeBox.innerHTML=statsHTML;
 }
 document.getElementById("prevNutWeek")?.addEventListener("click",()=>{nutWeekAnchor.setDate(nutWeekAnchor.getDate()-7);renderWeeklyNutrition();});
@@ -3733,13 +4089,12 @@ function renderSelectedDayMenu(){
     const dn=getDayNutritionSummary(plan),thBadge=plan.theme?`<span class="tag" style="background:#fff0e5;border-color:#e8baa0;color:#b44d2a">${escapeHTML(plan.theme)}</span>`:"";
     const daySlots=[["breakfast","🌅 朝食","朝"],["lunch","☀️ 昼食","昼"],["dinner","🌙 夕食","夕"]].map(([k,lbl,sh])=>({key:k,label:lbl,short:sh,items:MEAL_CATEGORIES.filter(c=>plan.menu?.[k]?.[c]).map(c=>({cat:c,r:plan.menu[k][c]}))})).filter(s=>s.items.length);
     const dayRegId=registerDayNutEntry(formatDateJP(date)+"の献立",plan.people,daySlots);
-    let html=`${evBanner}${diaryHTML}<div class="row"><p class="small" style="margin:0">${formatDateJP(date)} ・ ${Number(plan.people||1)}人分</p>${thBadge}</div>${renderNutritionBadgeHTML(dn.total,true,"1日の栄養合計（1人分）")}<button type="button" class="mini-btn primary" style="margin-bottom:6px" onclick="openDayNutritionModal('${dayRegId}')">📊 1品別の栄養表・一覧・レーダーチャート</button>`;
+    let html=`${evBanner}${diaryHTML}<div class="row"><p class="small" style="margin:0">${formatDateJP(date)} ・ ${Number(plan.people||1)}人分</p>${thBadge}</div>${renderNutritionBadgeHTML(dn.total,true,"1日の栄養合計（1人分）")}<div class="row" style="margin-bottom:6px;gap:5px"><button type="button" class="mini-btn primary" onclick="openDayNutritionModal('${dayRegId}')">📊 1品別の栄養表・一覧・レーダーチャート</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('breakfast','${date}')">🌅 朝</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('lunch','${date}')">☀️ 昼</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('dinner','${date}')">🌙 夕</button><button type="button" class="mini-btn" onclick="openPeriodNutritionModal('week','${date}')">📊 週・月・年比較</button></div>`;
     Object.entries(labels).forEach(([k,lbl])=>{const sn=dn[k],peers=MEAL_CATEGORIES.map(c=>plan.menu?.[k]?.[c]).filter(Boolean);html+=`<h3>${lbl} <span class="small">（${sn.kcal}kcal・P${sn.protein}g・F${sn.fat}g・C${sn.carbs}g・塩${sn.salt}g）</span></h3>`;let any=false;MEAL_CATEGORIES.forEach(c=>{if(plan.menu?.[k]?.[c]){html+=renderDishItemHTML(c,plan.menu[k][c],null,peers);any=true;}});if(!any)html+=`<p class="muted">未登録</p>`;});
     t.innerHTML=html;
   });
 }
 
-/* ホーム・食材費（安全な底値計算）・お弁当・日記 */
 function renderHome(){
   const today=todayString(),ym=today.slice(0,7),mTotal=purchases.filter(p=>String(p.date||"").slice(0,7)===ym).reduce((s,p)=>s+(Number(p.price)||0),0);
   const hc=document.getElementById("homeCost");if(hc)hc.innerHTML=`<strong class="home-cost-number">${formatYen(mTotal)}</strong><span class="muted"> 今月の購入分</span>`;
@@ -3773,7 +4128,6 @@ function renderCosts(){
   document.getElementById("costChart").innerHTML=keys.length?keys.map(k=>`<div class="cost-bar-row"><span>${k}</span><div class="cost-bar"><span style="width:${grp[k]/max*100}%"></span></div><strong>${formatYen(grp[k])}</strong></div>`).join(""):"<p class='muted'>集計できる購入記録がありません。</p>";
 }
 
-/* お弁当機能 */
 const BENTO_SPOIL_RE=/(マヨネーズ|マヨ|ポテトサラダ|コールスロー|きゅうり|トマト|レタス|半熟|温泉|刺身|たたき)/;
 const BENTO_GAP_PRESETS=[
   {color:"赤",name:"ミニトマト",category:"隙間おかず",time:2,budget:120,ingredients:"ミニトマト 8個",steps:"ヘタを取ってよく洗い、キッチンペーパーで水気をしっかり拭いて詰めます。",memo:"赤色が入りお弁当が一気に華やぎます（夏場はピック等で別添え推奨）。"},
@@ -3817,7 +4171,7 @@ function pickSingleBentoCourse(people,maxCost,maxTime,wanted,avoid,summerSafe,us
   if(!fallback.length)return null;
   fallback.sort((a,b)=>(countWantedMatches(b,wanted)-countWantedMatches(a,wanted))*20+(recipeUsesInventory(b).length-recipeUsesInventory(a).length)*10+(Number(b.rating||3)-Number(a.rating||3))*2+(Math.random()-0.5)*14);
   const pick=fallback[Math.floor(Math.random()*Math.min(4,fallback.length))];
-  return{...pick,people,budget:estimateCostForPeople(pick,people),nutrition:getRecipeNutrition(pick)};
+  return{...pick,basePeople:getRecipeBasePeople(pick),people,budget:estimateCostForPeople(pick,people),nutrition:getRecipeNutrition(pick)};
 }
 function renderBentoCurrent(){
   const box=document.getElementById("bentoResult"),saveCtrls=document.getElementById("bentoSaveControls");
@@ -3849,7 +4203,7 @@ function addBentoGapItem(gapName){
   if(!currentBentoResult)return;const g=BENTO_GAP_PRESETS.find(x=>x.name===gapName);if(!g)return;
   if(currentBentoResult.items.some(x=>x.name===g.name))return alert("すでに追加されています！");
   const ppl=currentBentoResult.people||4;
-  currentBentoResult.items.push({...g,id:uid(),bentoType:"隙間おかず",people:ppl,budget:Math.round(g.budget*ppl/4),nutrition:calcNutritionFromIngredients(g.ingredients,4,g.name,"副菜")});
+  currentBentoResult.items.push({...g,id:uid(),bentoType:"隙間おかず",basePeople:4,people:ppl,budget:Math.round(g.budget*ppl/4),nutrition:calcNutritionFromIngredients(g.ingredients,4,g.name,"副菜")});
   renderBentoCurrent();
 }
 function swapBentoDish(idx){
@@ -3875,12 +4229,12 @@ document.getElementById("makeBento")?.addEventListener("click",()=>{
 
   prepStocks.filter(p=>selPrep.includes(p.id)).forEach(p=>{
     if(!used.has(p.name)){
-      const ref=[...recipes,...PRESET_RECIPES].find(x=>x.name===p.name),base=ref?{...ref}:{name:p.name,category:"副菜",time:5,ingredients:"",steps:"保存容器から取り出してしっかり再加熱し、冷ましてから詰めます。"};
-      picks.push({...base,bentoType:`つくりおき(${p.method})`,budget:0,nutrition:getRecipeNutrition(base)});used.add(p.name);savedEst+=120*people;prepUsages.push({id:p.id,servings:people});
+      const ref=[...recipes,...PRESET_RECIPES].find(x=>x.name===p.name),base=ref?{...ref}:{name:p.name,category:"副菜",time:5,basePeople:4,ingredients:"",steps:"保存容器から取り出してしっかり再加熱し、冷ましてから詰めます。"};
+      picks.push({...base,basePeople:getRecipeBasePeople(base),people,bentoType:`つくりおき(${p.method})`,budget:0,nutrition:getRecipeNutrition(base)});used.add(p.name);savedEst+=120*people;prepUsages.push({id:p.id,servings:people});
     }
   });
   Object.values(dinner).filter(r=>r&&selLeft.includes(String(r.id))).forEach(r=>{
-    if(!used.has(r.name)&&isRecipeAllergySafe(r,avoid)){picks.push({...r,bentoType:"前日の夕食",budget:0,nutrition:getRecipeNutrition(r)});used.add(r.name);savedEst+=150*people;}
+    if(!used.has(r.name)&&isRecipeAllergySafe(r,avoid)){picks.push({...r,basePeople:getRecipeBasePeople(r),people,bentoType:"前日の夕食",budget:0,nutrition:getRecipeNutrition(r)});used.add(r.name);savedEst+=150*people;}
   });
   if(includeRice&&!picks.some(x=>x.category==="主食")){
     const rice=pickSingleBentoCourse(people,Math.max(100,tot-usedCost),maxTime,wanted,avoid,summerSafe,used,r=>r.category==="主食");
@@ -3917,16 +4271,19 @@ document.getElementById("makeWeekBento")?.addEventListener("click",()=>{
   }
   currentWeekBentoResult=weekPlans;
   const box=document.getElementById("bentoWeekResult");if(!box)return;
-  box.innerHTML=`<div class="notice" style="background:#f5f9fc;border-color:#b9d2e6"><strong>📅 今週5日分のお弁当プラン（${people}人分・アレルギー考慮済み）</strong>${weekPlans.map(w=>`<div class="expiry-row"><div><strong>${w.day}</strong>：${w.items.map(x=>escapeHTML(x.name)).join("・")}<div class="small">${w.nut.kcal}kcal ／ 約${formatYen(w.cost)}</div></div></div>`).join("")}<button type="button" class="mini-btn primary full" onclick="pushWeekBentoToShopping()">🛒 5日分のお弁当食材を買い物リストに追加</button></div>`;
+  box.innerHTML=`<div class="notice" style="background:#f5f9fc;border-color:#b9d2e6"><strong>📅 今週5日分のお弁当プラン（${people}人分・アレルギー考慮済み）</strong>${weekPlans.map(w=>`<div class="expiry-row"><div><strong>${w.day}</strong>：${w.items.map(x=>escapeHTML(x.name)).join("・")}<div class="small">${w.nut.kcal}kcal ／ 1人約${formatYen(Math.round(w.cost/people))} (計${formatYen(w.cost)})</div></div></div>`).join("")}<button type="button" class="mini-btn primary full" onclick="pushWeekBentoToShopping()">🛒 5日分のお弁当食材を買い物リストに追加</button></div>`;
 });
 function pushWeekBentoToShopping(){
   if(!currentWeekBentoResult.length)return;
   const counts=new Map();
-  currentWeekBentoResult.forEach(w=>w.items.forEach(r=>extractIngredients(r.ingredients).forEach(l=>{
-    const it=parseIngredientLine(l);if(!it||!it.name||IGNORE_FOODS.has(it.name)||PANTRY_SEASONING_RE.test(it.name)||it.amount<=0)return;
-    const key=it.name;if(!counts.has(key))counts.set(key,{name:it.name,amount:0,unit:it.unit||"個"});
-    counts.get(key).amount+=it.amount;
-  })));
+  currentWeekBentoResult.forEach(w=>w.items.forEach(r=>{
+    const scaledIng=scaleIngredientsText(r.ingredients||"",getRecipeBasePeople(r),Number(r.people||4));
+    extractIngredients(scaledIng).forEach(l=>{
+      const it=parseIngredientLine(l);if(!it||!it.name||IGNORE_FOODS.has(it.name)||PANTRY_SEASONING_RE.test(it.name)||it.amount<=0)return;
+      const key=it.name;if(!counts.has(key))counts.set(key,{name:it.name,amount:0,unit:it.unit||"個"});
+      counts.get(key).amount+=it.amount;
+    });
+  }));
   let added=0;
   counts.forEach(v=>{
     if(!shopping.some(x=>!x.checked&&canonFoodName(x.name)===v.name)){
@@ -3941,11 +4298,12 @@ document.getElementById("saveBento")?.addEventListener("click",async()=>{
   const memo=document.getElementById("bentoMemo")?.value.trim()||"",f=document.getElementById("bentoPhoto")?.files[0];
   let photo=null;if(f){const raw=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});photo=await compressImageDataUrl(raw,800,0.75);}
   currentBentoResult.memo=memo;if(photo)currentBentoResult.photo=photo;
-  if(Array.isArray(currentBentoResult.prepUsages)){
+  if(Array.isArray(currentBentoResult.prepUsages)&&currentBentoResult.prepUsages.length){
     currentBentoResult.prepUsages.forEach(u=>{const ps=prepStocks.find(x=>x.id===u.id);if(ps){ps.servings=Math.max(0,Number(ps.servings||0)-Number(u.servings||0));}});
     prepStocks=prepStocks.filter(p=>Number(p.servings)>0);
+    currentBentoResult.prepUsages=[];
   }
-  bentoHistory.push(currentBentoResult);if(currentBentoResult.savedEst)addSavedMoney(currentBentoResult.savedEst);
+  bentoHistory.push({...currentBentoResult,id:uid()});if(currentBentoResult.savedEst){addSavedMoney(currentBentoResult.savedEst);currentBentoResult.savedEst=0;}
   persistAll();if(document.getElementById("bentoMemo"))document.getElementById("bentoMemo").value="";if(document.getElementById("bentoPhoto"))document.getElementById("bentoPhoto").value="";
   renderAll();alert("お弁当を保存し、つくりおき残数・節約額を更新しました！");
 });
@@ -3954,7 +4312,6 @@ function renderBentoHistory(){document.getElementById("bentoHistory").innerHTML=
 function deleteBento(id){if(confirm("削除しますか？")){bentoHistory=bentoHistory.filter(x=>x.id!==id);persistAll();renderBentoHistory();}}
 function renderCookingHistory(){document.getElementById("cookingHistory").innerHTML=cookingHistory.length?cookingHistory.slice().reverse().map(i=>`<div class="result"><strong>${escapeHTML(i.name||"料理")}</strong><p class="small">${formatDateJP(i.date)}</p></div>`).join(""):"<p class='muted'>調理履歴はまだありません。</p>";}
 
-/* ごはん日記（写真軽量保存） */
 document.getElementById("saveDiaryBtn")?.addEventListener("click",async()=>{
   const date=document.getElementById("diaryDate")?.value||todayString(),title=document.getElementById("diaryTitle")?.value.trim(),memo=document.getElementById("diaryMemo")?.value.trim(),f=document.getElementById("diaryPhoto")?.files[0];
   if(!title)return alert("作ったごはん・タイトルを入力してください。");
@@ -3964,7 +4321,6 @@ document.getElementById("saveDiaryBtn")?.addEventListener("click",async()=>{
 function deleteDiary(id){if(confirm("この日記を削除しますか？")){mealDiaries=mealDiaries.filter(d=>d.id!==id);persistAll();renderAll();}}
 function renderDiaries(){const box=document.getElementById("diaryList");if(!box)return;box.innerHTML=mealDiaries.length?mealDiaries.map(d=>`<div class="recipe-scrap-card"><div class="row" style="justify-content:space-between"><strong>📔 ${escapeHTML(d.title)}</strong><span class="small">${formatDateJP(d.date)}</span></div>${d.photo?`<img class="photo" src="${d.photo}" alt="日記写真">`:""}${d.memo?`<p class="notice">${escapeHTML(d.memo)}</p>`:""}<button type="button" class="mini-btn" style="margin-top:6px" onclick="deleteDiary('${d.id}')">削除</button></div>`).join(""):"<p class='muted'>ごはん日記はまだありません。</p>";}
 
-/* 旬・知識百科・味付け早見表58種 */
 const MONTH_SHUN={1:{shun:"大根・白菜・ほうれん草・ぶり・たら・りんご"},2:{shun:"菜の花・ねぎ・ブロッコリー・かき・わかめ・いちご"},3:{shun:"新玉ねぎ・たけのこ・キャベツ・あさり・鯛・いちご"},4:{shun:"アスパラガス・春キャベツ・新じゃが・かつお・たけのこ"},5:{shun:"そら豆・スナップえんどう・新ごぼう・あじ・かつお"},6:{shun:"きゅうり・トマト・なす・ピーマン・いわし・梅"},7:{shun:"とうもろこし・ズッキーニ・ゴーヤ・冬瓜・うなぎ・桃"},8:{shun:"なす・オクラ・かぼちゃ・枝豆・すいか・もも"},9:{shun:"さつまいも・里芋・きのこ類・さんま・鮭・ぶどう"},10:{shun:"栗・かぼちゃ・しめじ・秋鮭・さば・りんご"},11:{shun:"大根・ごぼう・れんこん・白菜・たら・みかん"},12:{shun:"白菜・ほうれん草・ねぎ・ぶり・かき・ゆず"}};
 const RECIPE_TRIVIA=[
   {title:"だしと旨みの相乗効果",body:"かつお節（イノシン酸）と昆布（グルタミン酸）、干ししいたけ（グアニル酸）を組み合わせると、単体で使うより何倍も強い旨みを感じられます。",search:"煮物"},
@@ -3987,7 +4343,7 @@ const HOME_KNOWLEDGE_100=[
 ];
 const MEAL_KNOWLEDGE_100=[
   {title:"筑前煮（がめ煮）の由来",body:"福岡の郷土料理。色々な具材を「がめくりこむ（寄せ集める）」博多弁が語源。一度冷ますと味が染みて美味しくなります。"},
-  {title:"治部煮（じぶに）の知恵",body:"金沢名物。鶏肉に小麦粉をまぶして煮ることで、肉の旨みを閉じ閉じつつ煮汁にとろみがつく先人の知恵です。"},
+  {title:"治部煮（じぶに）の知恵",body:"金沢名物。鶏肉に小麦粉をまぶして煮ることで、肉の旨みを閉じつつ煮汁にとろみがつく先人の知恵です。"},
   {title:"山梨「ほうとう」がトロトロな理由",body:"麺を下ゆでせず打ち粉がついたまま煮込むため、小麦粉とかぼちゃが溶け出して冷めにくい極上のとろみになります。"},
   {title:"宮崎「冷や汁」の先人の知恵",body:"農作業の合間に冷たいだし味噌と魚をほぐしてご飯にかけるだけで即座に栄養と水分補給ができるよう生まれました。"},
   {title:"「肉じゃが」誕生の物語",body:"海軍の料理人が洋食のビーフシチューを日本の醤油と砂糖で再現しようとして生まれた家庭料理の代表です。"}
@@ -4040,7 +4396,6 @@ document.getElementById("tastePeople")?.addEventListener("change",renderTasteGui
 document.getElementById("tasteFavorites")?.addEventListener("change",renderTasteGuide);
 document.querySelectorAll("[data-taste-filter]").forEach(b=>b.addEventListener("click",()=>{tasteFilter=b.dataset.tasteFilter;document.querySelectorAll("[data-taste-filter]").forEach(x=>x.classList.toggle("active",x===b));renderTasteGuide();}));
 
-/* 家族構成・アレルギー設定・バックアップ */
 function loadFamilyProfileSettings(){
   if(document.getElementById("famAdults"))document.getElementById("famAdults").value=familyProfile.adults??2;
   if(document.getElementById("famTeens"))document.getElementById("famTeens").value=familyProfile.teens??0;
@@ -4091,13 +4446,13 @@ document.getElementById("importData")?.addEventListener("change",async e=>{
     if(typeof d.fabIconType==="string"){fabIconType=d.fabIconType;localStorage.setItem("uchiFabIconType",fabIconType);}
     if(typeof d.fabIconText==="string"){fabIconText=d.fabIconText;localStorage.setItem("uchiFabIconText",fabIconText);}
     if(typeof d.fabCustomName==="string"){fabCustomName=d.fabCustomName;localStorage.setItem("uchiFabCustomName",fabCustomName);}
-    persistAll();loadFamilyProfileSettings();renderAll();renderTasteGuide();updateFabDisplay();alert("バックアップを読み込みました！");
+    sanitizeData();persistAll();loadFamilyProfileSettings();renderAll();renderTasteGuide();updateFabDisplay();alert("バックアップを読み込みました！");
   }catch(err){alert("読み込みに失敗しました："+err.message);}finally{e.target.value="";}
 });
 
 function renderAll(){
   [renderAllergyUI,renderBargains,renderSeasonColumns,updateMealBudgetStatus,renderTimers,renderCatalog,renderRecipeRanking,()=>renderRecipes(document.getElementById("recipeSearch")?.value||""),renderVariations,renderReceiptBatch,renderPrepStocks,renderInventory,renderHomePantryMatches,renderDiaries,renderMealHistory,renderBentoHistory,renderCookingHistory,renderPrepChoicesForBento,renderLeftoverChoices,renderBentoCurrent,renderCalendar,renderWeeklyNutrition,renderSelectedDayMenu,renderStapleItems,renderShopping,renderCosts,renderHome,renderMenuOrderSettings]
-    .forEach(fn=>{try{fn();}catch(_){}});
+    .forEach(fn=>{try{fn();}catch(e){console.error("renderAll error:",e);}});
 }
 document.getElementById("prevMonth")?.addEventListener("click",()=>changeCalendarMonth(-1));
 document.getElementById("nextMonth")?.addEventListener("click",()=>changeCalendarMonth(1));
